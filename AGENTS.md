@@ -45,7 +45,7 @@ Short study notes about community articles (blog posts, X articles…), in `src/
 
 - The page starts with `<DigestVerdict />` ("Should you read it?"): TL;DR, who it is for / not for, takeaways, reading times and a **freshness status** (`current` / `partly-outdated` / `outdated`) with the date it was checked and why.
 - Sections, in order: `## In a nutshell` → `## Key ideas` (numbered `### 1. …` in the article's own order, so each idea can be traced back to the original) → `## Concepts` (optional) → `## Fact check` (what holds up, what is opinion, what changed since publication; verify claims against primary sources, never from memory) → `## Check yourself` (`<Quiz set="digests/<slug>" />`, 3–5 questions with `idea` instead of `lo`) → `<DigestSource />`.
-- Publishing: a digest summarizes someone else's work, so until its author agrees to publication it stays `draft: true` (built in dev, excluded from the public site) **and** its `.mdx` and question `.json` are listed in `.gitignore` (kept out of the public repository).
+- Publishing: a digest summarizes someone else's work. By default, until its author agrees to publication it stays `draft: true` (built in dev, excluded from the public site) **and** its `.mdx` and question `.json` are listed in `.gitignore` (kept out of the public repository). The repository owner may decide to publish one anyway; then the credit line (`<DigestVerdict />`), `<DigestSource />` and the removal policy on the About page must stay in place.
 - Copyright: write everything in our own words. Never copy the article's text, images or code at length; short quotes only, attributed. Always link the original and credit the author (`<DigestSource />`). Keep source texts in `sources/digests/` (git-ignored).
 
 ## MDX gotchas

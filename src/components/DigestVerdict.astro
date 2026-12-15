@@ -20,6 +20,11 @@ const { source } = digest;
 ---
 
 <section class="digest-verdict not-content" aria-label="Should you read it?">
+	<p class="dv-credit">
+		Study notes on <a href={source.url} rel="noopener noreferrer" target="_blank">an article by {source.author}{source.handle && ` (${source.handle})`}</a>
+		on {source.platform}. All credit for the original ideas goes to the author. This summary and its questions are
+		our own. <a href={source.url} rel="noopener noreferrer" target="_blank">Read the original →</a>
+	</p>
 	<h2 class="dv-title">Should you read it?</h2>
 	<p class="dv-tldr">{digest.tldr}</p>
 
@@ -62,6 +67,13 @@ const { source } = digest;
 		padding: 1rem 1.25rem;
 		background: var(--sl-color-accent-low);
 		margin-block: 1rem 2rem;
+	}
+	.dv-credit {
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+		border-bottom: 1px solid var(--sl-color-gray-5);
+		padding-bottom: 0.6rem;
+		margin: 0 0 0.75rem;
 	}
 	.dv-title {
 		font-size: var(--sl-text-h4);

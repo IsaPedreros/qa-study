@@ -28,9 +28,5 @@ Thumbs.db
 sources/*
 !sources/README.md
 
-# Article digests waiting for the author's permission: kept local only (also `draft: true`).
-# Remove a digest's two lines here once its author agrees to publication.
-src/content/docs/digests/harness-memory-loops-graphs.mdx
-src/data/questions/digests/harness-memory-loops-graphs.json
-src/content/docs/digests/harness-engineering-agent-teams.mdx
-src/data/questions/digests/harness-engineering-agent-teams.json
+# Article digests kept local only (also mark them `draft: true`): list their .mdx and
+# question .json here while they should not be published.
