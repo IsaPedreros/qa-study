@@ -1,0 +1,158 @@
+{
+  "certification": "ctfl",
+  "lesson": 7,
+  "questions": [
+    {
+      "id": "ctfl-l7-q1",
+      "lo": "FL-2.2.1",
+      "k": "K2",
+      "stem": "An online shop sends orders to an external payment provider through its API. A test checks that the shop correctly handles the provider's responses, including timeouts. Which test level does this test MOST likely belong to?",
+      "options": {
+        "a": "Component testing",
+        "b": "Component integration testing",
+        "c": "System integration testing",
+        "d": "Acceptance testing"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "Component testing focuses on individual components in isolation, not on interfaces with external services.",
+        "b": "Component integration testing focuses on the interfaces between components **within** the system.",
+        "c": "System integration testing focuses on the interfaces between the system under test and other systems and external services, such as a payment provider.",
+        "d": "Acceptance testing focuses on validation and readiness for deployment, i.e., whether the system fulfills the users' business needs."
+      }
+    },
+    {
+      "id": "ctfl-l7-q2",
+      "lo": "FL-2.2.1",
+      "k": "K2",
+      "stem": "Which statement about component testing is CORRECT?",
+      "options": {
+        "a": "It focuses on the overall behavior of the entire system and is usually done by an independent test team.",
+        "b": "It focuses on testing components in isolation, often requires test harnesses or unit test frameworks, and is normally performed by developers.",
+        "c": "It is heavily dependent on the integration strategy, such as bottom-up or top-down.",
+        "d": "It focuses on validation and on demonstrating readiness for deployment."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This describes system testing.",
+        "b": "This matches the syllabus description of component (unit) testing.",
+        "c": "Dependence on the integration strategy is characteristic of component integration testing.",
+        "d": "This describes acceptance testing."
+      }
+    },
+    {
+      "id": "ctfl-l7-q3",
+      "lo": "FL-2.2.1",
+      "k": "K2",
+      "stem": "Which statement about acceptance testing is CORRECT?",
+      "options": {
+        "a": "It focuses on validation and on demonstrating readiness for deployment, and it should ideally be performed by the intended users.",
+        "b": "It focuses on the interfaces and interactions between components and depends on the integration strategy.",
+        "c": "It is normally performed by developers in their development environments, using unit test frameworks.",
+        "d": "User acceptance testing (UAT) is the only form of acceptance testing."
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "Acceptance testing focuses on validation and on demonstrating readiness for deployment (the system fulfills the users' business needs). Ideally, it is performed by the intended users.",
+        "b": "This describes component integration testing.",
+        "c": "This describes component testing.",
+        "d": "The main forms of acceptance testing are UAT, operational, contractual and regulatory acceptance testing, alpha testing and beta testing."
+      }
+    },
+    {
+      "id": "ctfl-l7-q4",
+      "lo": "FL-2.2.2",
+      "k": "K2",
+      "stem": "A tester verifies that the \"generate monthly report\" function produces a report within 3 seconds for 10,000 records. Which test type is this?",
+      "options": {
+        "a": "Functional testing",
+        "b": "Non-functional testing",
+        "c": "White-box testing",
+        "d": "Confirmation testing"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Functional testing checks **what** the function does (e.g., that the report content is correct), not how fast it does it.",
+        "b": "Checking that a function performs within a specified time is non-functional testing (performance efficiency). Many non-functional tests are derived from functional tests in exactly this way.",
+        "c": "White-box testing derives tests from the internal structure. The scenario is based on a time requirement, not on the code.",
+        "d": "Confirmation testing checks that a defect has been fixed. It is not one of the four test types described in section 2.2.2."
+      }
+    },
+    {
+      "id": "ctfl-l7-q5",
+      "lo": "FL-2.2.2",
+      "k": "K2",
+      "stem": "Which of the following is a non-functional quality characteristic according to ISO/IEC 25010, as listed in the syllabus?",
+      "options": {
+        "a": "Functional correctness",
+        "b": "Interaction capability",
+        "c": "Traceability",
+        "d": "Testability"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Functional correctness is one of the objectives of **functional** testing.",
+        "b": "Interaction capability is the newer name for usability, one of the non-functional quality characteristics listed in the syllabus.",
+        "c": "Traceability is a relationship between test basis and testware, not a quality characteristic in this list.",
+        "d": "Testability is not one of the characteristics listed in section 2.2.2."
+      }
+    },
+    {
+      "id": "ctfl-l7-q6",
+      "lo": "FL-2.2.2",
+      "k": "K2",
+      "stem": "Which statement about test types and test levels is CORRECT?",
+      "options": {
+        "a": "Non-functional testing can only be performed at the system test level.",
+        "b": "White-box testing can only be performed at the component test level.",
+        "c": "Functional, non-functional, black-box and white-box testing can all be applied at all test levels, although the focus differs.",
+        "d": "Each test level corresponds to exactly one test type."
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "Non-functional testing can start early, e.g., in reviews or component testing.",
+        "b": "White-box testing can be applied at all test levels. The structure can be code, architecture, work flows or data flows.",
+        "c": "The syllabus states that all four test types can be applied at all test levels, although the focus will be different.",
+        "d": "Levels and types are independent dimensions. Each level can use several test types."
+      }
+    },
+    {
+      "id": "ctfl-l7-q7",
+      "lo": "FL-2.2.3",
+      "k": "K2",
+      "stem": "A defect in the discount calculation has been fixed. The tester re-runs the test case that originally failed, and it now passes. Then the tester runs a set of existing tests on the checkout and invoicing features. Which statement BEST describes these activities?",
+      "options": {
+        "a": "Both activities are regression testing.",
+        "b": "The first activity is confirmation testing, and the second is regression testing.",
+        "c": "The first activity is regression testing, and the second is confirmation testing.",
+        "d": "Both activities are confirmation testing."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Re-running the originally failed test to check the fix is confirmation testing, not regression testing.",
+        "b": "Confirmation testing confirms that the original defect has been fixed. Regression testing confirms that the change caused no adverse consequences elsewhere, such as in checkout and invoicing.",
+        "c": "The definitions are swapped.",
+        "d": "Testing other features for side effects is regression testing."
+      }
+    },
+    {
+      "id": "ctfl-l7-q8",
+      "lo": "FL-2.2.3",
+      "k": "K2",
+      "stem": "Which statement about regression testing is CORRECT?",
+      "options": {
+        "a": "Regression testing is only needed when a defect is fixed, not when a new feature is added.",
+        "b": "Regression testing is limited to the component in which the change was made.",
+        "c": "An impact analysis is advisable to recognize the extent of regression testing, and regression tests are strong candidates for automation.",
+        "d": "Regression tests should be run only once per release, so automation is not worthwhile."
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "Changes are made to fix defects **or** to add features, and testing should include regression testing in both cases.",
+        "b": "Adverse consequences can affect the same component, other components, or even other connected systems, and also the environment.",
+        "c": "The syllabus advises an impact analysis first, and notes that regression test suites are run many times and grow, making them strong candidates for automation.",
+        "d": "Regression test suites are run many times, which is exactly why automation is recommended."
+      }
+    }
+  ]
+}

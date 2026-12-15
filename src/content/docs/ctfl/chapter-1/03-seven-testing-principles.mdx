@@ -1,0 +1,125 @@
+---
+title: 'Lesson 3 — The Seven Testing Principles'
+description: The seven general testing principles of the CTFL syllabus, what each one means in practice, and how to recognize them in exam scenarios.
+sidebar:
+  label: '3. Seven testing principles'
+  order: 3
+lesson:
+  certification: ctfl
+  number: 3
+  chapter: 1
+  los: ['FL-1.3.1']
+  sections: ['1.3']
+  minutes: 30
+  keywords:
+    - testing
+    - defect
+    - verification
+    - validation
+---
+
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Over the years, testers have found a few rules of thumb that apply to almost any testing situation. The syllabus calls them the **seven testing principles**. They explain, for example, why you can never prove that software is bug-free, why it pays to start early, and why running the same tests forever stops finding new defects.
+
+The exam almost always tests these principles with a **short story**. Your job is to recognize which principle the story illustrates. Learn each principle together with its "signature" situation.
+
+## 1.3 Testing principles
+
+### 1. Testing shows the presence, not the absence of defects
+
+- Testing **can show** that defects are present. It **cannot prove** that there are no defects.
+- Testing **reduces the probability** of defects remaining undiscovered.
+- Even if no defects are found, testing **cannot prove correctness**.
+
+**Signature situation:** someone asks testers to "certify that the software has no bugs" or concludes "no defects found, so the software is correct".
+
+### 2. Exhaustive testing is impossible
+
+- Testing everything (all combinations of inputs and preconditions) is not feasible, **except in trivial cases**.
+- Instead, focus test efforts with **test techniques** (chapter 4), **test case prioritization** (section 5.1.5) and **risk-based testing** (section 5.2).
+
+**Signature situation:** a form or system with a huge number of input combinations, and the question asks how to deal with it.
+
+### 3. Early testing saves time and money
+
+- Defects removed early **do not cause subsequent defects** in derived work products.
+- The **cost of quality** goes down because fewer failures occur later in the SDLC.
+- Both **static testing** (chapter 3) and **dynamic testing** (chapter 4) should **start as early as possible**.
+
+**Signature situation:** reviewing requirements or user stories before coding starts, and the cost of fixing defects late versus early.
+
+### 4. Defects cluster together
+
+- A **small number of components** usually contain **most of the defects** discovered, or are responsible for most operational failures.
+- This is an illustration of the **Pareto principle**.
+- Predicted and observed defect clusters are an important **input for risk-based testing**.
+
+**Signature situation:** "most defects were found in 2 out of 20 modules", followed by a question about where to focus testing.
+
+### 5. Tests wear out
+
+- If the **same tests are repeated many times**, they become **increasingly ineffective** at detecting **new** defects.
+- To overcome this, existing tests and test data may need to be **modified**, and **new tests** may need to be written.
+- **Exception:** in some cases repeating the same tests is beneficial, for example in **automated regression testing**.
+
+**Signature situation:** an unchanged test suite that has passed for months while new defects are found in production.
+
+:::note[Older name]
+Older versions of the syllabus called this principle the "pesticide paradox". The v4.0.1 name is **"Tests wear out"**. Use the current name in the exam.
+:::
+
+### 6. Testing is context dependent
+
+- There is **no single universally applicable approach** to testing.
+- Testing is done **differently in different contexts**.
+
+**Signature situation:** comparing how a safety-critical system and a simple marketing website should be tested.
+
+### 7. Absence-of-defects fallacy
+
+- It is a **fallacy (misconception)** to expect that software **verification** will ensure the success of a system.
+- Testing all specified requirements and fixing all defects could still produce a system that:
+  - does not fulfill users' needs and expectations,
+  - does not help achieve the customer's business goals,
+  - is inferior to competing systems.
+- In addition to **verification**, **validation** should also be carried out.
+
+**Signature situation:** "all requirements were tested and all defects fixed, but users rejected the system".
+
+### Summary table
+
+| # | Principle | One-line meaning |
+|---|---|---|
+| 1 | Testing shows the presence, not the absence of defects | You can find bugs, but never prove there are none |
+| 2 | Exhaustive testing is impossible | Use techniques, prioritization and risk to focus |
+| 3 | Early testing saves time and money | Start static and dynamic testing as early as possible |
+| 4 | Defects cluster together | A few components contain most defects (Pareto) |
+| 5 | Tests wear out | Repeated tests find fewer new defects, so update them |
+| 6 | Testing is context dependent | No single approach fits all |
+| 7 | Absence-of-defects fallacy | Verification alone does not make the system useful. Validate too |
+
+:::caution[Exam pitfalls]
+- **Principle 1 vs. principle 7.** Principle 1 is about **proving** there are no defects. Principle 7 is about a system that is **defect-free but still useless** (it does not meet users' needs or business goals).
+- **Principle 5 has an exception.** Repeating the same automated regression tests *can* be beneficial. An option saying "tests must never be repeated" is wrong.
+- **Principle 3 is not only about static testing.** Both static **and** dynamic testing should start early.
+- **Principle 2 does not say "test randomly" or "test less".** It says to **focus** the effort with techniques, prioritization and risk-based testing.
+:::
+
+## Key takeaways
+
+- Learn the **exact names** of the seven principles. The exam uses them as answer options.
+- Recognize each principle from its **signature situation**.
+- Principles 2 and 4 connect to **risk-based testing**. Principle 5 connects to **regression testing**. Principle 7 connects to **validation**.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-3" />
+
+<LessonComplete />

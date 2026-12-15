@@ -1,0 +1,139 @@
+{
+  "certification": "ctfl",
+  "lesson": 22,
+  "questions": [
+    {
+      "id": "ctfl-l22-q1",
+      "lo": "FL-5.3.1",
+      "k": "K1",
+      "stem": "Which of the following is a PRODUCT QUALITY metric?",
+      "options": {
+        "a": "Number of test cases run and not run",
+        "b": "Mean time to failure",
+        "c": "Defect detection percentage",
+        "d": "Cost of testing"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This is a **test progress** metric.",
+        "b": "Availability, response time and mean time to failure are listed as product quality metrics.",
+        "c": "This is a **defect** metric.",
+        "d": "This is a **cost** metric."
+      }
+    },
+    {
+      "id": "ctfl-l22-q2",
+      "lo": "FL-5.3.1",
+      "k": "K1",
+      "stem": "A test manager tracks the percentage of requirements that have at least one passed test case. Which category of metric is this?",
+      "options": {
+        "a": "Coverage metric",
+        "b": "Risk metric",
+        "c": "Project progress metric",
+        "d": "Cost metric"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "Requirements coverage is listed as an example of a coverage metric.",
+        "b": "Risk metrics include the residual risk level.",
+        "c": "Project progress metrics include task completion, resource usage and test effort.",
+        "d": "Cost metrics include the cost of testing and the organizational cost of quality."
+      }
+    },
+    {
+      "id": "ctfl-l22-q3",
+      "lo": "FL-5.3.2",
+      "k": "K2",
+      "stem": "Which of the following is typically included in a test COMPLETION report but NOT in a test progress report?",
+      "options": {
+        "a": "Test metrics",
+        "b": "Impediments for testing and their workarounds",
+        "c": "Lessons learned that are relevant to the testing",
+        "d": "Testing planned for the next period"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "Test metrics appear in both types of reports.",
+        "b": "Impediments and workarounds appear in both types of reports.",
+        "c": "Lessons learned are part of a typical test completion report. They are not in the list of test progress report contents.",
+        "d": "Testing planned for the next period is typical of a **progress** report."
+      }
+    },
+    {
+      "id": "ctfl-l22-q4",
+      "lo": "FL-5.3.2",
+      "k": "K2",
+      "stem": "What is the main purpose of a test progress report?",
+      "options": {
+        "a": "To support ongoing test control by providing enough information to modify the test schedule, resources or test plan when needed",
+        "b": "To summarize a completed test level once, following a set template",
+        "c": "To record the steps needed to reproduce a failure",
+        "d": "To define the test objectives and the test approach"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "Test progress reports support ongoing test control and must provide enough information to make modifications when there are deviations from the plan or changed circumstances.",
+        "b": "This describes a **test completion report**.",
+        "c": "This is part of a **defect report**.",
+        "d": "This is part of the **test plan**."
+      }
+    },
+    {
+      "id": "ctfl-l22-q5",
+      "lo": "FL-5.3.3",
+      "k": "K2",
+      "stem": "A test team is distributed across three countries with large time differences. Which approach to communicating test status is MOST appropriate?",
+      "options": {
+        "a": "Relying only on spontaneous verbal communication during the day",
+        "b": "Using more formal communication, such as dashboards and written reports, tailored to the different stakeholders",
+        "c": "Sending the same detailed technical report to every stakeholder",
+        "d": "Communicating test status only at the end of the project"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Face-to-face communication is often not possible for distributed teams, so relying only on it is not appropriate.",
+        "b": "More formal communication may be more appropriate for distributed teams, and communication should be tailored to stakeholders' different interests.",
+        "c": "Different stakeholders are interested in different information, so communication should be tailored.",
+        "d": "Test progress should be communicated regularly to support test control."
+      }
+    },
+    {
+      "id": "ctfl-l22-q6",
+      "lo": "FL-5.3.3",
+      "k": "K2",
+      "stem": "An Agile team wants all team members to see, at any time, which tasks are in progress and how much work remains in the sprint. Which means of communicating test status BEST fits this need?",
+      "options": {
+        "a": "A formal test completion report at the end of each release",
+        "b": "Dashboards such as task boards and burn-down charts",
+        "c": "A defect report for each open task",
+        "d": "A monthly email to senior management"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "A completion report is created once at the end. It does not show status at any time during the sprint.",
+        "b": "Dashboards (e.g., CI/CD dashboards, task boards, burn-down charts) are listed as a way to communicate test status, and they give the whole team continuous visibility.",
+        "c": "Defect reports document anomalies, not the status of tasks.",
+        "d": "A monthly email is too infrequent and targets a different audience."
+      }
+    },
+    {
+      "id": "ctfl-l22-q7",
+      "lo": "FL-5.3.2",
+      "k": "K2",
+      "stem": "The test environment is delivered two weeks late. The test manager adjusts the test schedule accordingly. Which test activity does this action belong to?",
+      "options": {
+        "a": "Test monitoring",
+        "b": "Test control",
+        "c": "Test completion",
+        "d": "Test analysis"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Monitoring gathers the information (e.g., that the environment is late), but adjusting the schedule is a corrective action.",
+        "b": "Adjusting the test schedule to address a delay in the delivery of the test environment is one of the examples of control directives.",
+        "c": "Test completion consolidates information at milestones.",
+        "d": "Test analysis identifies and prioritizes test conditions."
+      }
+    }
+  ]
+}

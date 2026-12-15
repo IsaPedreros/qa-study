@@ -1,0 +1,101 @@
+{
+  "certification": "ctfl",
+  "lesson": 24,
+  "questions": [
+    {
+      "id": "ctfl-l24-q1",
+      "lo": "FL-6.1.1",
+      "k": "K2",
+      "stem": "A team needs to simulate 10,000 concurrent users to check the response time of a web application. Which type of test tool BEST supports this?",
+      "options": {
+        "a": "Test management tool",
+        "b": "Static testing tool",
+        "c": "Non-functional testing tool",
+        "d": "Collaboration tool"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "Test management tools help manage requirements, tests, defects and configuration. They do not generate load.",
+        "b": "Static testing tools support reviews and static analysis without executing the software.",
+        "c": "Non-functional testing tools allow the tester to perform non-functional testing that is difficult or impossible to perform manually, such as simulating 10,000 users.",
+        "d": "Collaboration tools facilitate communication."
+      }
+    },
+    {
+      "id": "ctfl-l24-q2",
+      "lo": "FL-6.1.1",
+      "k": "K2",
+      "stem": "Which statement about test tools is CORRECT according to the syllabus?",
+      "options": {
+        "a": "Only commercial tools specifically designed for testing count as test tools.",
+        "b": "Containerization tools and virtual machines support scalability and deployment standardization.",
+        "c": "Test design and test implementation tools mainly measure code coverage.",
+        "d": "DevOps tools are used only by operations staff, not for testing."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Any tool that assists in testing is a test tool. Even a spreadsheet is a test tool in the context of testing.",
+        "b": "The syllabus lists tools supporting scalability and deployment standardization, e.g., virtual machines and containerization tools.",
+        "c": "Coverage measurement is facilitated by **test execution and test coverage** tools. Test design and implementation tools generate test cases, test data and test procedures.",
+        "d": "DevOps tools support the delivery pipeline, automated builds and CI/CD, which include testing."
+      }
+    },
+    {
+      "id": "ctfl-l24-q3",
+      "lo": "FL-6.2.1",
+      "k": "K1",
+      "stem": "Which of the following is a potential BENEFIT of test automation?",
+      "options": {
+        "a": "It removes the need for human critical thinking in testing.",
+        "b": "It prevents simple human errors through greater consistency and repeatability.",
+        "c": "It guarantees success as soon as the tool is acquired.",
+        "d": "It eliminates the effort needed to maintain test scripts."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Relying on a tool too much and ignoring human critical thinking is listed as a **risk**.",
+        "b": "Prevention of simple human errors through greater consistency and repeatability is a listed benefit.",
+        "c": "Simply acquiring a tool does not guarantee success.",
+        "d": "Maintaining test scripts requires effort, and underestimating it is a risk."
+      }
+    },
+    {
+      "id": "ctfl-l24-q4",
+      "lo": "FL-6.2.1",
+      "k": "K1",
+      "stem": "Which of the following is a potential RISK of test automation?",
+      "options": {
+        "a": "More time for testers to design new, deeper and more effective tests",
+        "b": "Reduced test execution times providing faster feedback",
+        "c": "Dependency on a tool vendor that may go out of business or provide poor support",
+        "d": "Easier access to information about test progress and failure rates"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "This is a **benefit** of test automation.",
+        "b": "This is a **benefit** of test automation.",
+        "c": "Dependency on the tool vendor (which may go out of business, retire or sell the tool, or provide poor support) is a listed risk.",
+        "d": "This is a **benefit** of test automation."
+      }
+    },
+    {
+      "id": "ctfl-l24-q5",
+      "lo": "FL-6.2.1",
+      "k": "K1",
+      "stem": "A team decides to automate a set of tests that check the visual appeal of a new design, which requires human judgment. Which risk of test automation does this illustrate?",
+      "options": {
+        "a": "Using a test tool when manual testing is more appropriate",
+        "b": "The automation tool is not compatible with the development platform",
+        "c": "Using open-source software that may be abandoned",
+        "d": "Choosing a tool that does not comply with safety standards"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "Judging visual appeal requires human judgment, so automating it is an example of using a test tool when manual testing is more appropriate.",
+        "b": "Nothing in the scenario mentions platform compatibility.",
+        "c": "Nothing in the scenario mentions open-source software.",
+        "d": "Nothing in the scenario mentions regulatory or safety standards."
+      }
+    }
+  ]
+}

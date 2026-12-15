@@ -1,0 +1,139 @@
+{
+  "certification": "ctfl",
+  "lesson": 1,
+  "questions": [
+    {
+      "id": "ctfl-l1-q1",
+      "lo": "FL-1.1.1",
+      "k": "K1",
+      "stem": "Which of the following is a typical test objective?",
+      "options": {
+        "a": "Fixing the defects found during test execution",
+        "b": "Building confidence in the quality of the test object",
+        "c": "Proving that the test object contains no defects",
+        "d": "Identifying the developer responsible for each defect"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Fixing defects is part of **debugging**, which is a separate activity from testing.",
+        "b": "Building confidence in the quality of the test object is one of the typical test objectives listed in the syllabus.",
+        "c": "Testing can show that defects are present, but it cannot prove that there are no defects (testing principle 1).",
+        "d": "Assigning blame is not a test objective. Defects should be communicated constructively (see lesson 5)."
+      }
+    },
+    {
+      "id": "ctfl-l1-q2",
+      "lo": "FL-1.1.1",
+      "k": "K1",
+      "stem": "Which of the following statements about testing is CORRECT?",
+      "options": {
+        "a": "Testing consists only of running the software and checking the test results.",
+        "b": "Testing involves checking whether the system meets the specified requirements, but checking users' needs is the responsibility of the business.",
+        "c": "Testing involves verification and also validation, i.e., checking whether the system meets users' and other stakeholders' needs in its operational environment.",
+        "d": "Testing is a purely technical activity, so it does not need to be planned or estimated."
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "This is a common misconception. Testing also includes other activities, such as planning, analysis and design, and static testing does not run the software at all.",
+        "b": "This describes only verification. The syllabus states that testing also involves validation, which checks users' and stakeholders' needs.",
+        "c": "Testing involves verification (are the specified requirements met?) and validation (are users' and stakeholders' needs met in the operational environment?).",
+        "d": "Testing is not only a technical activity. It must be properly planned, managed, estimated, monitored and controlled."
+      }
+    },
+    {
+      "id": "ctfl-l1-q3",
+      "lo": "FL-1.1.1",
+      "k": "K1",
+      "stem": "Test objectives can vary depending on the context. Which of the following is an example of a contextual factor that can influence the test objectives?",
+      "options": {
+        "a": "The time to market of the product",
+        "b": "The number of defects that the developers expect to fix",
+        "c": "The programming language used to write the test scripts",
+        "d": "The order in which the testers joined the project"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "The syllabus lists business-related factors such as corporate structure, competitive considerations and time to market as part of the context that influences test objectives.",
+        "b": "This is not one of the context factors mentioned in the syllabus (work product, test level, risks, SDLC, business context).",
+        "c": "The scripting language is an implementation detail of the tests. It does not determine *why* we test.",
+        "d": "This has no relation to the test objectives."
+      }
+    },
+    {
+      "id": "ctfl-l1-q4",
+      "lo": "FL-1.1.2",
+      "k": "K2",
+      "stem": "Which of the following statements BEST describes the difference between testing and debugging?",
+      "options": {
+        "a": "Testing finds the causes of failures and removes them, while debugging triggers failures by executing the software.",
+        "b": "Dynamic testing can trigger failures that are caused by defects, while debugging is concerned with finding, analyzing and eliminating the causes of those failures.",
+        "c": "Debugging is a test activity performed by testers during test execution, so testing and debugging cannot be separated.",
+        "d": "Testing and debugging are the same activity, performed at different test levels."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "The roles are reversed. Testing triggers failures (or finds defects directly). Debugging finds and removes their causes.",
+        "b": "This matches the syllabus: testing triggers failures (dynamic) or finds defects (static), and debugging finds, analyzes and eliminates the causes.",
+        "c": "The syllabus explicitly states that testing and debugging are **separate** activities. Debugging is described as a non-testing activity.",
+        "d": "They are different activities with different goals. They are not distinguished by test level."
+      }
+    },
+    {
+      "id": "ctfl-l1-q5",
+      "lo": "FL-1.1.2",
+      "k": "K2",
+      "stem": "During system testing, a tester observes that an online order shows an incorrect total. Which sequence of activities is MOST appropriate after this failure is reported?",
+      "options": {
+        "a": "Reproduction of the failure, diagnosis, fixing the defect, then confirmation testing and possibly regression testing",
+        "b": "Diagnosis, reproduction of the failure, confirmation testing, then fixing the defect",
+        "c": "Fixing the defect, reproduction of the failure, diagnosis, then regression testing",
+        "d": "Reproduction of the failure, fixing the defect, diagnosis, then confirmation testing"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "The typical debugging process is reproduction → diagnosis (finding the defect) → fixing. Confirmation testing then checks the fix, and regression testing may check for side effects.",
+        "b": "The failure must be reproduced before it can be diagnosed, and confirmation testing can only happen after the fix.",
+        "c": "You cannot fix a defect before you have reproduced the failure and found the defect.",
+        "d": "The defect must be diagnosed (found) before it can be fixed."
+      }
+    },
+    {
+      "id": "ctfl-l1-q6",
+      "lo": "FL-1.1.2",
+      "k": "K2",
+      "stem": "A review of a requirements specification identifies a contradiction between two requirements. Which statement about the related debugging is CORRECT?",
+      "options": {
+        "a": "The failure must first be reproduced, and then the defect must be diagnosed.",
+        "b": "Debugging is only concerned with removing the defect. No reproduction or diagnosis is needed because static testing finds defects directly.",
+        "c": "No debugging is needed, because defects in requirements do not have to be fixed.",
+        "d": "The defect can only be confirmed by running dynamic tests that reproduce the failure."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "A review is static testing. Static testing cannot cause failures, so there is no failure to reproduce.",
+        "b": "When static testing identifies a defect, debugging only needs to remove it. Reproduction and diagnosis are not needed.",
+        "c": "Defects in requirements should be removed. Otherwise they often lead to defects in work products derived later.",
+        "d": "Static testing finds the defect directly in the work product. No failure needs to be reproduced."
+      }
+    },
+    {
+      "id": "ctfl-l1-q7",
+      "lo": "FL-1.1.2",
+      "k": "K1",
+      "stem": "A developer has fixed a defect that caused a failure found by a tester. According to the syllabus, who should PREFERABLY perform the confirmation testing?",
+      "options": {
+        "a": "The developer who fixed the defect",
+        "b": "The same person who performed the initial test",
+        "c": "An independent test team from outside the organization",
+        "d": "A business representative during acceptance testing"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "The syllabus does not recommend the developer for confirmation testing. It recommends the person who performed the initial test.",
+        "b": "The syllabus states that confirmation testing is preferably done by the same person who performed the initial test.",
+        "c": "Independence has benefits (lesson 5), but it is not the recommendation for confirmation testing.",
+        "d": "Confirmation testing is done right after the fix. It is not tied to acceptance testing."
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "certification": "ctfl",
+  "lesson": 12,
+  "questions": [
+    {
+      "id": "ctfl-l12-q1",
+      "lo": "FL-4.2.2",
+      "k": "K3",
+      "stem": "A gym booking app lets members book a class for **1 to 20** participants (whole numbers). Any other number is rejected.\n\nWhich set of test inputs achieves 100% coverage with **2-value** boundary value analysis?",
+      "options": {
+        "a": "1, 20",
+        "b": "0, 1, 20, 21",
+        "c": "0, 1, 2, 19, 20, 21",
+        "d": "-1, 0, 21, 22"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "1 and 20 are only the boundary values of the valid partition. Their closest neighbors in the adjacent invalid partitions (0 and 21) are also boundary values and must be exercised.",
+        "b": "The partitions are ≤ 0, 1–20 and ≥ 21. The boundary values are 0, 1, 20 and 21, and in 2-value BVA each boundary value is paired with its closest neighbor in the adjacent partition, giving exactly these four coverage items.",
+        "c": "2 and 19 are neighbors added by **3-value** BVA. They are not needed for 2-value BVA.",
+        "d": "-1 and 22 are not boundary values. 1 and 20 are missing."
+      }
+    },
+    {
+      "id": "ctfl-l12-q2",
+      "lo": "FL-4.2.2",
+      "k": "K3",
+      "stem": "An insurance form accepts a driver's age from **18 to 75** years (whole numbers). The tester has executed test cases with the ages **18, 30, 75 and 80**.\n\nWhat **2-value** BVA coverage has been achieved?",
+      "options": {
+        "a": "25%",
+        "b": "50%",
+        "c": "75%",
+        "d": "100%"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This would mean only 1 of 4 coverage items was exercised, but both 18 and 75 were tested.",
+        "b": "The boundary values are 17, 18, 75 and 76 (4 coverage items). Only 18 and 75 were exercised. 30 and 80 are not boundary values. 2 ÷ 4 = 50%.",
+        "c": "This counts 3 coverage items, probably treating 80 as a boundary value. The boundary value of the upper invalid partition is 76, not 80.",
+        "d": "17 and 76 were not exercised, so coverage is not complete."
+      }
+    },
+    {
+      "id": "ctfl-l12-q3",
+      "lo": "FL-4.2.2",
+      "k": "K3",
+      "stem": "A loyalty program gives a discount for orders of **100 to 500** points (whole numbers). Orders outside this range get no discount.\n\nWhich of the following test inputs is a coverage item for **3-value** BVA but **NOT** for 2-value BVA?",
+      "options": {
+        "a": "99",
+        "b": "100",
+        "c": "101",
+        "d": "501"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "99 is the boundary value (maximum) of the partition below 100, so it is a coverage item in both versions.",
+        "b": "100 is a boundary value, so it is a coverage item in both 2-value and 3-value BVA.",
+        "c": "101 is a neighbor of the boundary value 100 inside the same partition. 3-value BVA adds both neighbors of each boundary value, but 2-value BVA only adds the neighbor in the adjacent partition (99). So 101 is only a 3-value coverage item.",
+        "d": "501 is the boundary value (minimum) of the partition above 500, so it is a coverage item in both versions."
+      }
+    },
+    {
+      "id": "ctfl-l12-q4",
+      "lo": "FL-4.2.2",
+      "k": "K3",
+      "stem": "A requirement states: \"Free delivery applies when the order total is **more than** 50.00 EUR\". Totals are entered with two decimal places.\n\nWhich pair of values represents a boundary value and its closest neighbor in the adjacent partition (2-value BVA)?",
+      "options": {
+        "a": "49.99 and 50.00",
+        "b": "50.00 and 50.01",
+        "c": "50.00 and 51.00",
+        "d": "49.00 and 50.00"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "\"More than 50.00\" means 50.00 is still in the no-free-delivery partition. 49.99 and 50.00 are in the same partition.",
+        "b": "The partitions are ≤ 50.00 (no free delivery) and ≥ 50.01 (free delivery). 50.00 is the maximum of the first partition and 50.01 is the minimum of the second, so they are a boundary value and its closest neighbor in the adjacent partition.",
+        "c": "The step size is 0.01, so the closest neighbor of 50.00 is 50.01, not 51.00.",
+        "d": "Both values are in the same partition (≤ 50.00), and 49.00 is not a boundary value."
+      }
+    },
+    {
+      "id": "ctfl-l12-q5",
+      "lo": "FL-4.2.2",
+      "k": "K2",
+      "stem": "Which statement about boundary value analysis is CORRECT?",
+      "options": {
+        "a": "BVA can be applied to any equivalence partition, including unordered sets such as a list of supported countries.",
+        "b": "3-value BVA is more rigorous than 2-value BVA, because it may detect defects that 2-value BVA overlooks.",
+        "c": "In 2-value BVA, each boundary value has three coverage items.",
+        "d": "BVA mainly targets defects in the middle of a partition."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "BVA can only be used for ordered partitions.",
+        "b": "The syllabus states that 3-value BVA is more rigorous and gives the example of `x ≤ 10` implemented as `x = 10`, which only 3-value BVA (x = 9) is likely to detect.",
+        "c": "In 2-value BVA there are two coverage items per boundary value. Three is 3-value BVA.",
+        "d": "BVA targets the boundaries, because developers are more likely to make errors there."
+      }
+    },
+    {
+      "id": "ctfl-l12-q6",
+      "lo": "FL-4.2.2",
+      "k": "K3",
+      "stem": "The requirement \"if (temperature ≤ 30) then fan = OFF\" was implemented by mistake as \"if (temperature = 30) then fan = OFF\". Temperatures are whole numbers.\n\nWhich test input is MOST likely to detect this defect?",
+      "options": {
+        "a": "29",
+        "b": "30",
+        "c": "31",
+        "d": "100"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "With 29, the correct code turns the fan OFF, but the faulty code (only for exactly 30) does not. 29 is a neighbor added by 3-value BVA, which is why 3-value BVA is more rigorous.",
+        "b": "With 30, both the correct and the faulty code turn the fan OFF, so the defect is not revealed.",
+        "c": "With 31, both the correct and the faulty code keep the fan ON, so the defect is not revealed.",
+        "d": "100 is far from the boundary and gives the same result in both versions of the code."
+      }
+    }
+  ]
+}

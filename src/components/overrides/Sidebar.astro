@@ -1,0 +1,161 @@
+---
+/**
+ * Starlight Sidebar override: renders the default sidebar and decorates it on the client with
+ * the reader's progress (from localStorage):
+ *  - lesson links get a status icon (○ pending, ✓ completed)
+ *  - chapter and certification groups get a "done / planned" counter
+ * Registered in astro.config.mjs -> starlight({ components: { Sidebar } }).
+ */
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+import { getCollection } from 'astro:content';
+import { getCertification, progressStorageKey } from '../../lib/certifications';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const lessonPages = await getCollection('docs', (e) => Boolean(e.data.lesson));
+const certIds = [...new Set(lessonPages.map((e) => e.data.lesson!.certification))];
+
+const index = {
+	lessons: lessonPages.map((e) => ({
+		href: `${base}/${e.id}/`,
+		cert: e.data.lesson!.certification,
+		number: e.data.lesson!.number,
+		chapter: e.data.lesson!.chapter,
+	})),
+	certs: Object.fromEntries(
+		certIds.map((id) => {
+			const cert = getCertification(id);
+			const byChapter: Record<number, number> = {};
+			for (const l of cert.lessons) byChapter[l.chapter] = (byChapter[l.chapter] ?? 0) + 1;
+			return [id, { storageKey: progressStorageKey(id), total: cert.lessons.length, byChapter }];
+		}),
+	),
+};
+---
+
+<Default><slot /></Default>
+
+<script type="application/json" id="qa-study-lesson-index" set:html={JSON.stringify(index)} />
+
+<script>
+	interface LessonLink {
+		href: string;
+		cert: string;
+		number: number;
+		chapter: number;
+	}
+	interface Index {
+		lessons: LessonLink[];
+		certs: Record<string, { storageKey: string; total: number; byChapter: Record<number, number> }>;
+	}
+
+	const index: Index = JSON.parse(document.getElementById('qa-study-lesson-index')!.textContent!);
+	const normalize = (href: string) => new URL(href, location.href).pathname.replace(/\/?$/, '/');
+	const byHref = new Map(index.lessons.map((l) => [normalize(l.href), l]));
+
+	function completed(cert: string): Set<number> {
+		try {
+			return new Set(JSON.parse(localStorage.getItem(index.certs[cert].storageKey) ?? '[]'));
+		} catch {
+			return new Set();
+		}
+	}
+
+	function decorate() {
+		const sidebar = document.querySelector('nav.sidebar, #starlight__sidebar') ?? document;
+		const done = new Map(Object.keys(index.certs).map((c) => [c, completed(c)]));
+
+		// 1. Status icon on every lesson link
+		const lessonAnchors: { a: HTMLAnchorElement; lesson: LessonLink }[] = [];
+		sidebar.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((a) => {
+			const lesson = byHref.get(normalize(a.getAttribute('href')!));
+			if (!lesson) return;
+			lessonAnchors.push({ a, lesson });
+			const isDone = done.get(lesson.cert)!.has(lesson.number);
+			let status = a.querySelector<HTMLElement>('.lesson-status');
+			if (!status) {
+				status = document.createElement('span');
+				status.className = 'lesson-status';
+				a.prepend(status);
+			}
+			status.textContent = isDone ? '✓' : '';
+			status.classList.toggle('is-done', isDone);
+			status.title = isDone ? 'Completed' : 'Not completed yet';
+			a.setAttribute('data-lesson-done', String(isDone));
+		});
+
+		// 2. "done / planned" counter on groups that contain lessons
+		sidebar.querySelectorAll<HTMLDetailsElement>('details').forEach((details) => {
+			const inside = lessonAnchors.filter(({ a }) => details.contains(a));
+			if (inside.length === 0) return;
+			const cert = inside[0].lesson.cert;
+			const isCertGroup = details.querySelector('details') !== null;
+			const chapter = inside[0].lesson.chapter;
+			const planned = isCertGroup ? index.certs[cert].total : index.certs[cert].byChapter[chapter];
+			const doneCount = [...done.get(cert)!].filter(
+				(n) => isCertGroup || index.lessons.some((l) => l.cert === cert && l.number === n && l.chapter === chapter),
+			).length;
+
+			const label = details.querySelector(':scope > summary .group-label');
+			if (!label) return;
+			let counter = label.querySelector<HTMLElement>('.group-progress');
+			if (!counter) {
+				counter = document.createElement('span');
+				counter.className = 'group-progress';
+				label.append(counter);
+			}
+			counter.textContent = `${doneCount}/${planned}`;
+			counter.title = `${doneCount} of ${planned} lessons completed`;
+			counter.classList.toggle('is-done', doneCount === planned);
+		});
+	}
+
+	decorate();
+	// Re-run when the reader marks a lesson as complete on the current page, or in another tab.
+	window.addEventListener('qa-study:progress', decorate);
+	window.addEventListener('storage', decorate);
+</script>
+
+<style is:global>
+	/* Keep wrapped lesson labels aligned to the right of the status icon */
+	a:has(> .lesson-status) {
+		display: flex;
+		align-items: flex-start;
+	}
+	.lesson-status {
+		display: inline-grid;
+		place-items: center;
+		flex-shrink: 0;
+		width: 1.05rem;
+		height: 1.05rem;
+		margin-top: 0.15em;
+		margin-inline-end: 0.45rem;
+		border: 1.5px solid var(--sl-color-gray-4);
+		border-radius: 999px;
+		font-size: 0.7rem;
+		font-weight: 700;
+		line-height: 1;
+		vertical-align: -0.15em;
+	}
+	.lesson-status.is-done {
+		border-color: var(--sl-color-green);
+		background: var(--sl-color-green);
+		color: var(--sl-color-black);
+	}
+	a[aria-current='page'] .lesson-status:not(.is-done) {
+		border-color: currentColor;
+	}
+	.group-progress {
+		margin-inline-start: 0.5rem;
+		font-size: var(--sl-text-xs);
+		font-weight: 600;
+		color: var(--sl-color-gray-3);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 999px;
+		padding: 0 0.45rem;
+		vertical-align: 0.1em;
+	}
+	.group-progress.is-done {
+		color: var(--sl-color-green-high);
+		border-color: var(--sl-color-green);
+	}
+</style>

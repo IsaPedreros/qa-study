@@ -1,0 +1,93 @@
+---
+/**
+ * Traceability matrix: every learning objective of the syllabus -> lesson page -> practice questions.
+ * An LO is "covered" when a published lesson lists it and it has enough questions
+ * (at least 1, or 3 for K3 learning objectives).
+ * Usage in MDX: <SyllabusCoverage certification="ctfl" />
+ */
+import { getCertification } from '../lib/certifications';
+import { getPublishedLessons, getQuestionCountByLo } from '../lib/lesson-index';
+
+interface Props {
+	certification: string;
+}
+
+const cert = getCertification(Astro.props.certification);
+const published = await getPublishedLessons(cert.id);
+const questionCounts = await getQuestionCountByLo(cert.id);
+const minQuestions = (k: string) => (k === 'K3' ? 3 : 1);
+
+const rows = cert.learningObjectives.map((lo) => {
+	const planned = cert.lessons.find((l) => l.los.includes(lo.id));
+	const page = [...published.values()].find((p) => p.entry.data.lesson!.los.includes(lo.id));
+	const questions = questionCounts.get(lo.id) ?? 0;
+	const covered = Boolean(page) && questions >= minQuestions(lo.k);
+	return { lo, planned, page, questions, covered };
+});
+const coveredCount = rows.filter((r) => r.covered).length;
+const unplanned = rows.filter((r) => !r.planned);
+---
+
+<div class="coverage not-content">
+	<p>
+		<strong>{coveredCount} / {rows.length}</strong> learning objectives covered
+		({Math.round((coveredCount / rows.length) * 100)}%).
+		{unplanned.length > 0 && <strong class="coverage-warn"> {unplanned.length} LO(s) are not assigned to any lesson!</strong>}
+	</p>
+	<table>
+		<thead>
+			<tr>
+				<th scope="col">LO</th>
+				<th scope="col">K</th>
+				<th scope="col">Learning objective</th>
+				<th scope="col">Lesson</th>
+				<th scope="col">Questions</th>
+				<th scope="col">Status</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				rows.map((r) => (
+					<tr class={r.covered ? 'is-covered' : ''}>
+						<td><code>{r.lo.id}</code></td>
+						<td>{r.lo.k}</td>
+						<td>{r.lo.text}</td>
+						<td>
+							{r.page ? (
+								<a href={r.page.href}>{r.planned?.number}</a>
+							) : (
+								(r.planned?.number ?? '—')
+							)}
+						</td>
+						<td>
+							{r.questions} / {minQuestions(r.lo.k)}
+						</td>
+						<td>{r.covered ? '✓ Covered' : r.page ? 'Needs questions' : 'Pending'}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>
+
+<style>
+	.coverage table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--sl-text-sm);
+	}
+	.coverage th,
+	.coverage td {
+		border-bottom: 1px solid var(--sl-color-gray-5);
+		padding: 0.35rem 0.5rem;
+		text-align: start;
+		vertical-align: top;
+	}
+	.coverage tr.is-covered td:last-child {
+		color: var(--sl-color-green-high);
+		font-weight: 600;
+	}
+	.coverage-warn {
+		color: var(--sl-color-red-high);
+	}
+</style>

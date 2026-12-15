@@ -1,0 +1,139 @@
+{
+  "certification": "ctfl",
+  "lesson": 3,
+  "questions": [
+    {
+      "id": "ctfl-l3-q1",
+      "lo": "FL-1.3.1",
+      "k": "K2",
+      "stem": "A regression test suite has been run unchanged for two years. It always passes, yet customers keep reporting new defects in production. Which testing principle BEST explains this situation?",
+      "options": {
+        "a": "Exhaustive testing is impossible",
+        "b": "Tests wear out",
+        "c": "Defects cluster together",
+        "d": "Absence-of-defects fallacy"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This principle is about the impossibility of testing all combinations. It does not explain why the same tests stop finding new defects.",
+        "b": "If the same tests are repeated many times, they become increasingly ineffective at detecting new defects. The tests and test data need to be modified and new tests written.",
+        "c": "Nothing in the scenario says that the defects are concentrated in a few components.",
+        "d": "This principle is about a verified system that still does not meet users' needs. The scenario is about undetected defects."
+      }
+    },
+    {
+      "id": "ctfl-l3-q2",
+      "lo": "FL-1.3.1",
+      "k": "K2",
+      "stem": "A system was tested against all its specified requirements and every defect found was fixed. After the release, most users stopped using it because it did not support the way they actually work. Which testing principle does this illustrate?",
+      "options": {
+        "a": "Testing shows the presence, not the absence of defects",
+        "b": "Early testing saves time and money",
+        "c": "Absence-of-defects fallacy",
+        "d": "Testing is context dependent"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "This principle is about the impossibility of proving that there are no defects. The problem here is that a verified system does not meet users' needs.",
+        "b": "The scenario says nothing about when testing started.",
+        "c": "It is a fallacy to expect that verification alone ensures success. A system can meet all specified requirements and still not fulfill users' needs, so validation is also needed.",
+        "d": "The scenario does not compare different contexts or approaches."
+      }
+    },
+    {
+      "id": "ctfl-l3-q3",
+      "lo": "FL-1.3.1",
+      "k": "K2",
+      "stem": "During the last three releases, about 80% of the defects were found in 2 of the 15 modules of an application. How should the test manager MOST appropriately use this information?",
+      "options": {
+        "a": "As an input for risk-based testing, focusing more test effort on these two modules",
+        "b": "As evidence that the other 13 modules contain no defects and need no further testing",
+        "c": "As a reason to repeat exactly the same tests on these two modules in every release",
+        "d": "As proof that exhaustive testing of the two modules is now possible"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "Defects cluster together. Predicted and observed defect clusters are an important input for risk-based testing.",
+        "b": "Testing cannot prove the absence of defects (principle 1), so the other modules still need testing.",
+        "c": "Repeating the same tests makes them less effective at finding new defects (tests wear out).",
+        "d": "Exhaustive testing is not feasible except in trivial cases, whatever the number of defects."
+      }
+    },
+    {
+      "id": "ctfl-l3-q4",
+      "lo": "FL-1.3.1",
+      "k": "K2",
+      "stem": "After a test cycle in which no failures were observed, a project manager asks the test team to sign a statement that the software is free of defects. Which testing principle explains why the team should NOT sign it?",
+      "options": {
+        "a": "Testing shows the presence, not the absence of defects",
+        "b": "Tests wear out",
+        "c": "Defects cluster together",
+        "d": "Early testing saves time and money"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "Testing can show that defects are present but cannot prove that there are none. Even if no defects are found, testing cannot prove correctness.",
+        "b": "This principle is about repeated tests becoming ineffective, not about proving correctness.",
+        "c": "This principle is about the distribution of defects across components.",
+        "d": "This principle is about the timing of testing."
+      }
+    },
+    {
+      "id": "ctfl-l3-q5",
+      "lo": "FL-1.3.1",
+      "k": "K2",
+      "stem": "A company develops both an insulin pump controller and a promotional mobile game. The test approaches for the two products differ greatly in rigor and documentation. Which testing principle does this reflect?",
+      "options": {
+        "a": "Exhaustive testing is impossible",
+        "b": "Testing is context dependent",
+        "c": "Absence-of-defects fallacy",
+        "d": "Defects cluster together"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "The scenario is not about the number of possible test combinations.",
+        "b": "There is no single universally applicable approach to testing. Testing is done differently in different contexts, such as a safety-critical device and a game.",
+        "c": "The scenario is not about verified systems that fail to meet users' needs.",
+        "d": "The scenario is not about where the defects are located."
+      }
+    },
+    {
+      "id": "ctfl-l3-q6",
+      "lo": "FL-1.3.1",
+      "k": "K2",
+      "stem": "Which statement about the principle \"Early testing saves time and money\" is CORRECT?",
+      "options": {
+        "a": "Only static testing should start early. Dynamic testing must wait until the system is complete.",
+        "b": "Defects removed early in the process will not cause subsequent defects in derived work products, which reduces the cost of quality.",
+        "c": "Early testing makes later test levels unnecessary.",
+        "d": "Early testing means executing as many tests as possible on the first build."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "The syllabus says that both static testing and dynamic testing should be started as early as possible.",
+        "b": "This is the core idea of the principle: early removal prevents defects in derived work products, and fewer failures later reduce the cost of quality.",
+        "c": "The principle does not say that later testing becomes unnecessary.",
+        "d": "Early testing is about starting test activities early in the SDLC, not about the number of tests on the first build."
+      }
+    },
+    {
+      "id": "ctfl-l3-q7",
+      "lo": "FL-1.3.1",
+      "k": "K2",
+      "stem": "A registration form has 12 fields, and each field accepts hundreds of possible values. The team cannot test all combinations. According to the testing principles, what should the team do?",
+      "options": {
+        "a": "Test a random sample of combinations, since all combinations are equally important",
+        "b": "Use test techniques, test case prioritization and risk-based testing to focus the test effort",
+        "c": "Postpone testing until there is enough time to test all combinations",
+        "d": "Skip testing the form, since complete testing is not possible"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "The principle recommends focusing the effort, not random sampling, and combinations are not equally important.",
+        "b": "Exhaustive testing is impossible. Test techniques, test case prioritization and risk-based testing should be used to focus test efforts.",
+        "c": "Exhaustive testing is not feasible except in trivial cases, so waiting would not help. It also contradicts early testing.",
+        "d": "The impossibility of exhaustive testing is a reason to focus testing, not to skip it."
+      }
+    }
+  ]
+}

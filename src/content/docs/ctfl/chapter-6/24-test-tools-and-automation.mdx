@@ -1,0 +1,85 @@
+---
+title: 'Lesson 24 — Test Tools and Test Automation'
+description: The categories of test tools and how they support testing, and the benefits and risks of test automation.
+sidebar:
+  label: '24. Test tools & automation'
+  order: 24
+lesson:
+  certification: ctfl
+  number: 24
+  chapter: 6
+  los: ['FL-6.1.1', 'FL-6.2.1']
+  sections: ['6.1', '6.2']
+  minutes: 20
+  keywords:
+    - test automation
+---
+
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Tools support almost every test activity: managing tests, reviewing, generating data, running tests, measuring coverage, load testing and more. Even a **spreadsheet** counts as a test tool when it is used for testing.
+
+But **buying a tool does not guarantee success**. Test automation brings real **benefits** (speed, consistency, objective measures) and real **risks** (unrealistic expectations, maintenance cost, vendor dependency). The exam expects you to recall both lists.
+
+This is the shortest chapter (20 minutes, 2 exam questions), so it is a good one to secure.
+
+## 6.1 Tool support for testing
+
+Test tools support and facilitate many test activities. Examples include, but are not limited to:
+
+| Tool category | How it supports testing |
+|---|---|
+| **Test management tools** | Increase **test process efficiency** by facilitating management of the SDLC, requirements, tests, defects and configuration |
+| **Static testing tools** | Support the tester in performing **reviews and static analysis** |
+| **Test design and test implementation tools** | Facilitate **generation of test cases, test data and test procedures** |
+| **Test execution and test coverage tools** | Facilitate **automated test execution** and **coverage measurement** |
+| **Non-functional testing tools** | Allow non-functional testing that is **difficult or impossible to perform manually** |
+| **DevOps tools** | Support the **DevOps delivery pipeline**, workflow tracking, **automated build** processes and **CI/CD** |
+| **Collaboration tools** | Facilitate **communication** |
+| **Tools supporting scalability and deployment standardization** | E.g., **virtual machines**, **containerization** tools |
+| **Any other tool that assists in testing** | E.g., a **spreadsheet** is a test tool in the context of testing |
+
+:::caution[Exam pitfall: match the tool to its purpose]
+- **Coverage measurement** belongs with **test execution and test coverage tools**.
+- **Generating test data** belongs with **test design and test implementation tools**.
+- **Load or performance testing** belongs with **non-functional testing tools**: hard or impossible to do manually.
+- **Containers and VMs** support **scalability and deployment standardization**.
+:::
+
+## 6.2 Benefits and risks of test automation
+
+**Simply acquiring a tool does not guarantee success.** Each new tool requires **effort** to achieve real and lasting benefits (e.g., for tool introduction, maintenance and training). There are also **risks**, which need **analysis and mitigation**.
+
+| Potential benefits | Potential risks |
+|---|---|
+| **Time saved** by reducing repetitive manual work (e.g., running regression tests, re-entering the same test data, comparing expected vs. actual results, checking against coding standards) | **Unrealistic expectations** about the benefits of a tool (including functionality and ease of use) |
+| **Prevention of simple human errors** through greater **consistency and repeatability** (tests consistently derived from requirements, test data created systematically, tests executed in the same order and with the same frequency) | **Inaccurate estimations** of the time, costs and effort required to introduce a tool, maintain test scripts and change the existing manual test process |
+| **More objective assessment** (e.g., coverage) and measures that are **too complicated for humans to determine** | Using a test tool when **manual testing is more appropriate** |
+| **Easier access to information** about testing for test management and reporting (statistics, graphs, aggregated data about progress, failure rates, execution duration) | **Relying on a tool too much**, e.g., ignoring the need for human **critical thinking** |
+| **Reduced test execution times**, giving **earlier defect detection**, **faster feedback** and **faster time to market** | **Dependency on the tool vendor**, which may go out of business, retire the tool, sell it to another vendor or provide poor support |
+| **More time for testers** to design new, deeper and more effective tests | Using **open-source software** that may be **abandoned** (no more updates) or whose internal components may need **frequent updates** |
+| | The automation tool is **not compatible with the development platform** |
+| | Choosing an unsuitable tool that **does not comply with regulatory requirements and/or safety standards** |
+
+:::tip[Memory hook]
+Benefits: automation is **faster**, more **consistent**, more **objective**, more **informative**, and frees testers' **time**. Risks: **expectations**, **estimates**, **wrong use**, **over-reliance**, **vendor or open-source dependency**, **compatibility** and **compliance**.
+:::
+
+## Key takeaways
+
+- Tool categories: **test management**, **static testing**, **test design and implementation**, **test execution and coverage**, **non-functional**, **DevOps**, **collaboration**, **scalability and deployment** (VMs, containers), and **any other tool**, even a spreadsheet.
+- Acquiring a tool **does not guarantee success**. Introduction, maintenance and training take effort.
+- **Benefits:** time saved, fewer human errors, objective measures, easier access to information, faster execution and feedback, more time for better tests.
+- **Risks:** unrealistic expectations, inaccurate estimates, automating what should be manual, over-reliance, vendor and open-source dependency, incompatibility, non-compliance.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-24" />
+
+<LessonComplete />

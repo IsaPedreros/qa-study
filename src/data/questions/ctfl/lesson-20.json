@@ -1,0 +1,101 @@
+{
+  "certification": "ctfl",
+  "lesson": 20,
+  "questions": [
+    {
+      "id": "ctfl-l20-q1",
+      "lo": "FL-5.1.6",
+      "k": "K1",
+      "stem": "According to the test pyramid model, what is TRUE about the tests in the top layer compared with those in the bottom layer?",
+      "options": {
+        "a": "They are smaller, more isolated and faster.",
+        "b": "They are slower, less isolated, check larger pieces of functionality, and fewer of them are needed.",
+        "c": "They are more numerous, because they check larger pieces of functionality.",
+        "d": "They have higher granularity and higher isolation."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This describes the **bottom** layer.",
+        "b": "The higher the layer, the lower the granularity and isolation and the higher the execution time. Top-layer tests check large pieces of functionality, so only a few are needed.",
+        "c": "Usually just a few high-level tests are needed for a reasonable level of coverage.",
+        "d": "Both granularity and isolation decrease as you move up the pyramid."
+      }
+    },
+    {
+      "id": "ctfl-l20-q2",
+      "lo": "FL-5.1.6",
+      "k": "K1",
+      "stem": "What does the test pyramid model mainly support?",
+      "options": {
+        "a": "The calculation of the risk level of product risks",
+        "b": "The team in test automation and in test effort allocation",
+        "c": "The selection of review types",
+        "d": "The writing of defect reports"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Risk levels are determined from risk likelihood and risk impact (section 5.2).",
+        "b": "The test pyramid supports the team in test automation and test effort allocation, showing that different test objectives are supported by different levels of automation.",
+        "c": "Review types are covered in chapter 3.",
+        "d": "Defect reports are covered in section 5.5."
+      }
+    },
+    {
+      "id": "ctfl-l20-q3",
+      "lo": "FL-5.1.7",
+      "k": "K2",
+      "stem": "In which testing quadrant are exploratory testing, usability testing and user acceptance testing placed?",
+      "options": {
+        "a": "Q1: technology facing, support the team",
+        "b": "Q2: business facing, support the team",
+        "c": "Q3: business facing, critique the product",
+        "d": "Q4: technology facing, critique the product"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "Q1 contains component tests and component integration tests.",
+        "b": "Q2 contains functional tests, examples, user story tests, UX prototypes, API testing and simulations.",
+        "c": "Q3 (business facing, critique the product) contains exploratory testing, usability testing and user acceptance testing. These tests are user-oriented and often manual.",
+        "d": "Q4 contains smoke tests and non-functional tests **except usability**."
+      }
+    },
+    {
+      "id": "ctfl-l20-q4",
+      "lo": "FL-5.1.7",
+      "k": "K2",
+      "stem": "A team adds automated performance tests and security scans to its delivery pipeline. In which testing quadrant do these tests belong?",
+      "options": {
+        "a": "Q1",
+        "b": "Q2",
+        "c": "Q3",
+        "d": "Q4"
+      },
+      "answer": ["d"],
+      "rationale": {
+        "a": "Q1 contains component tests and component integration tests that support the team.",
+        "b": "Q2 contains business-facing tests that check the acceptance criteria.",
+        "c": "Q3 contains user-oriented tests such as exploratory testing, usability testing and UAT.",
+        "d": "Q4 (technology facing, critique the product) contains smoke tests and non-functional tests except usability. These tests are often automated."
+      }
+    },
+    {
+      "id": "ctfl-l20-q5",
+      "lo": "FL-5.1.7",
+      "k": "K2",
+      "stem": "Which statement about the testing quadrants is CORRECT?",
+      "options": {
+        "a": "Q1 tests should be automated and included in the continuous integration process.",
+        "b": "Q2 tests are technology facing and critique the product.",
+        "c": "The quadrants model is used only by testers, not by developers or business representatives.",
+        "d": "The quadrants show that every test type is equally relevant to every test level."
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "Q1 contains component and component integration tests, which should be automated and included in the CI process.",
+        "b": "Q2 is business facing and supports the team.",
+        "c": "The model provides a way to differentiate and describe test types to all stakeholders, including developers, testers and business representatives.",
+        "d": "The model helps to understand that some test types are more relevant to certain test levels than others."
+      }
+    }
+  ]
+}

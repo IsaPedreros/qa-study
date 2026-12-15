@@ -1,0 +1,158 @@
+{
+  "certification": "ctfl",
+  "lesson": 21,
+  "questions": [
+    {
+      "id": "ctfl-l21-q1",
+      "lo": "FL-5.2.1",
+      "k": "K1",
+      "stem": "Using a quantitative approach, risk likelihood and risk impact are rated on a scale from 1 (low) to 5 (high). Which of the following risks has the HIGHEST risk level?",
+      "options": {
+        "a": "Likelihood 5, impact 1",
+        "b": "Likelihood 2, impact 4",
+        "c": "Likelihood 3, impact 3",
+        "d": "Likelihood 1, impact 5"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "5 × 1 = 5.",
+        "b": "2 × 4 = 8.",
+        "c": "In the quantitative approach, the risk level is likelihood × impact: 3 × 3 = 9, the highest of the four.",
+        "d": "1 × 5 = 5."
+      }
+    },
+    {
+      "id": "ctfl-l21-q2",
+      "lo": "FL-5.2.1",
+      "k": "K1",
+      "stem": "Which two factors express the risk level?",
+      "options": {
+        "a": "Risk likelihood and risk impact",
+        "b": "Test effort and test coverage",
+        "c": "Defect severity and defect priority",
+        "d": "Project budget and project schedule"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "A risk is characterized by its likelihood (probability of occurrence) and its impact (harm). Together they express the risk level.",
+        "b": "These are planning and monitoring measures, not risk factors.",
+        "c": "These are attributes of defect reports (section 5.5).",
+        "d": "These may be affected by project risks, but they are not the factors of the risk level."
+      }
+    },
+    {
+      "id": "ctfl-l21-q3",
+      "lo": "FL-5.2.2",
+      "k": "K2",
+      "stem": "Which of the following is a PRODUCT risk?",
+      "options": {
+        "a": "The test environment may be delivered two weeks late.",
+        "b": "The third-party company that supports the test tool may go bankrupt.",
+        "c": "The mobile app may show inadequate response times when many users are logged in.",
+        "d": "The project may suffer from scope creep."
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "A delay in a work product delivery is an organizational issue, i.e., a **project** risk.",
+        "b": "Bankruptcy of a supporting company is a supplier issue, i.e., a **project** risk.",
+        "c": "Inadequate response time relates to a product quality characteristic (performance efficiency), so it is a product risk.",
+        "d": "Scope creep is listed as a technical issue, which is a **project** risk."
+      }
+    },
+    {
+      "id": "ctfl-l21-q4",
+      "lo": "FL-5.2.2",
+      "k": "K2",
+      "stem": "Two experienced testers leave the team in the middle of a project and cannot be replaced quickly. What kind of risk has materialized, and what is its likely consequence?",
+      "options": {
+        "a": "A product risk that may result in incorrect calculations",
+        "b": "A project risk (people issue) that may impact the project schedule, budget or scope",
+        "c": "A product risk that may cause damage to third parties",
+        "d": "A project risk (supplier issue) that only affects the test tools"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Staffing problems are related to the management of the project, not directly to the quality characteristics of the product.",
+        "b": "Shortage of staff is a people issue, which is a project risk. Project risks may impact the schedule, budget or scope.",
+        "c": "Damage to third parties is a consequence of product risks.",
+        "d": "Supplier issues concern third parties such as vendors. This is a people issue."
+      }
+    },
+    {
+      "id": "ctfl-l21-q5",
+      "lo": "FL-5.2.3",
+      "k": "K2",
+      "stem": "Product risk analysis has identified a high-level risk of incorrect interest calculations in a banking module. How may this result influence testing?",
+      "options": {
+        "a": "The module can be excluded from the test scope, because the risk is already known.",
+        "b": "More thorough test techniques and higher coverage may be chosen for the module, and its testing may be prioritized to find critical defects early.",
+        "c": "Testing of the module should be postponed until the end of the project.",
+        "d": "The risk analysis results have no influence on the test effort estimate."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "A known high risk is a reason to test **more**, not to exclude the module.",
+        "b": "Product risk analysis results are used to determine the test techniques and coverage, estimate the effort and prioritize testing so that critical defects are found as early as possible.",
+        "c": "Prioritizing by risk means testing high-risk areas **early**.",
+        "d": "Estimating the test effort required for each task is one of the uses of product risk analysis results."
+      }
+    },
+    {
+      "id": "ctfl-l21-q6",
+      "lo": "FL-5.2.3",
+      "k": "K2",
+      "stem": "What does product risk analysis consist of, according to the syllabus?",
+      "options": {
+        "a": "Risk mitigation and risk monitoring",
+        "b": "Risk identification and risk assessment",
+        "c": "Risk acceptance and risk transfer",
+        "d": "Test monitoring and test control"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "These form **risk control**.",
+        "b": "Product risk analysis consists of risk identification (generating a comprehensive list of risks) and risk assessment (categorizing, determining likelihood, impact and level, prioritizing, proposing ways to handle them).",
+        "c": "These are possible response options in risk control.",
+        "d": "These are test management activities (section 5.3), not risk analysis."
+      }
+    },
+    {
+      "id": "ctfl-l21-q7",
+      "lo": "FL-5.2.4",
+      "k": "K2",
+      "stem": "Which of the following is an action that mitigates a product risk BY TESTING?",
+      "options": {
+        "a": "Buying insurance against losses caused by failures in production",
+        "b": "Applying an appropriate level of independence of testing and appropriate test techniques for the risky area",
+        "c": "Accepting the risk and documenting the decision",
+        "d": "Preparing a contingency plan to roll back the release"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This is an example of **risk transfer**, not mitigation by testing.",
+        "b": "Applying an appropriate level of independence and appropriate test techniques and coverage are listed among the actions to mitigate product risks by testing.",
+        "c": "This is **risk acceptance**.",
+        "d": "This is a **contingency plan**, another response option that is not mitigation by testing."
+      }
+    },
+    {
+      "id": "ctfl-l21-q8",
+      "lo": "FL-5.2.4",
+      "k": "K2",
+      "stem": "What is the aim of risk monitoring?",
+      "options": {
+        "a": "To generate a comprehensive list of risks using brainstorming and workshops",
+        "b": "To ensure that the mitigation actions are effective, obtain further information to improve risk assessment, and identify emerging risks",
+        "c": "To calculate the risk level as likelihood multiplied by impact",
+        "d": "To transfer the risk to a third party"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This is **risk identification**.",
+        "b": "This is the aim of risk monitoring as described in the syllabus.",
+        "c": "This is part of **risk assessment** (quantitative approach).",
+        "d": "Risk transfer is a response option, not the aim of monitoring."
+      }
+    }
+  ]
+}

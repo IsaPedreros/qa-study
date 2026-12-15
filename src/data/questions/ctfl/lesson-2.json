@@ -1,0 +1,139 @@
+{
+  "certification": "ctfl",
+  "lesson": 2,
+  "questions": [
+    {
+      "id": "ctfl-l2-q1",
+      "lo": "FL-1.2.1",
+      "k": "K2",
+      "stem": "Which of the following is the BEST example of how testing contributes to the success of a project?",
+      "options": {
+        "a": "Testers make sure that the users' needs are considered throughout the development lifecycle, providing users with indirect representation on the project.",
+        "b": "Testers remove defects from the code, which directly improves the quality of the test object.",
+        "c": "Testing guarantees that the product will be released on time and within budget.",
+        "d": "Testing makes it unnecessary for project management to make release decisions."
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "Indirect representation of users is one of the contributions of testing listed in the syllabus. Involving real users is usually too costly or they are not available.",
+        "b": "Removing defects is debugging, a non-testing activity. Testing contributes to quality only indirectly.",
+        "c": "Testing helps to achieve the objectives within scope, time, quality and budget constraints, but it cannot guarantee them.",
+        "d": "Testing provides measures that **support** decisions such as the release decision. It does not replace them."
+      }
+    },
+    {
+      "id": "ctfl-l2-q2",
+      "lo": "FL-1.2.1",
+      "k": "K2",
+      "stem": "At the end of an iteration, the product owner uses the test results to decide whether the new version can be deployed to production. Which contribution of testing does this illustrate?",
+      "options": {
+        "a": "Testing provides a cost-effective means of removing defects.",
+        "b": "Testing provides a means of directly evaluating the quality of a test object, contributing to decisions such as the release decision.",
+        "c": "Testing provides users with direct representation on the development project.",
+        "d": "Testing is required to comply with regulatory standards."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Testing detects defects cost-effectively, but removing them is debugging. Also, the scenario is about a decision, not about defects.",
+        "b": "Test results directly evaluate quality and are used in project management decisions, such as the release decision in this scenario.",
+        "c": "Testers provide **indirect** representation of users, and the scenario is not about users' needs.",
+        "d": "Nothing in the scenario mentions contracts, laws or regulations."
+      }
+    },
+    {
+      "id": "ctfl-l2-q3",
+      "lo": "FL-1.2.2",
+      "k": "K1",
+      "stem": "Which statement CORRECTLY describes the relationship between testing and quality assurance (QA)?",
+      "options": {
+        "a": "QA is product-oriented and corrective, while testing is process-oriented and preventive.",
+        "b": "Testing and QA are two names for the same set of activities.",
+        "c": "Testing is product-oriented and corrective and is a form of quality control, while QA is process-oriented and preventive.",
+        "d": "QA is the responsibility of the QA team only, and testing is the responsibility of the test team only."
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "The characteristics are swapped.",
+        "b": "The syllabus explicitly states that testing and QA are not the same, even if people use the terms interchangeably.",
+        "c": "Testing is a product-oriented, corrective approach and a major form of quality control. QA is a process-oriented, preventive approach.",
+        "d": "QA is the responsibility of **everyone** on a project, and any stakeholder can use testing skills."
+      }
+    },
+    {
+      "id": "ctfl-l2-q4",
+      "lo": "FL-1.2.2",
+      "k": "K1",
+      "stem": "How are test results used in quality assurance (QA)?",
+      "options": {
+        "a": "To fix the defects found in the test object",
+        "b": "To provide feedback on how well the development and test processes are performing",
+        "c": "To decide which tester is responsible for each defect",
+        "d": "Test results are not used in QA, only in testing"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This is how test results are used in **testing**.",
+        "b": "In QA, test results provide feedback on how well the development and test processes are performing.",
+        "c": "This is not a use of test results described in the syllabus.",
+        "d": "The syllabus states that test results are used by **both** QA and testing."
+      }
+    },
+    {
+      "id": "ctfl-l2-q5",
+      "lo": "FL-1.2.3",
+      "k": "K2",
+      "stem": "Under time pressure, a developer misreads a requirement and implements a loyalty discount of 15% instead of 5%. Weeks later, a customer notices that they were charged too little. In this scenario, which of the following is the DEFECT?",
+      "options": {
+        "a": "The time pressure the developer was under",
+        "b": "The developer misreading the requirement",
+        "c": "The incorrect discount value in the code",
+        "d": "The customer being charged too little"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "Time pressure is a reason why the error was made. It is closer to a root cause than to a defect.",
+        "b": "Misreading the requirement is a human action that produced an incorrect result: this is the **error**.",
+        "c": "The wrong value in the code is the imperfection in the work product: this is the **defect**.",
+        "d": "The wrong charge is what is observed when the defective code is executed: this is the **failure**."
+      }
+    },
+    {
+      "id": "ctfl-l2-q6",
+      "lo": "FL-1.2.3",
+      "k": "K2",
+      "stem": "Which of the following statements about defects and failures is CORRECT?",
+      "options": {
+        "a": "Every defect results in a failure as soon as the code containing it is executed.",
+        "b": "Defects can only exist in source code.",
+        "c": "Failures can also be caused by environmental conditions, for example radiation causing defects in firmware.",
+        "d": "A failure is a human action that produces an incorrect result."
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "Some defects only result in a failure in specific circumstances, and some may never result in a failure.",
+        "b": "Defects can also be in documentation (e.g., a requirements specification or a test script) and in supporting work products such as build files.",
+        "c": "The syllabus states that errors and defects are not the only cause of failures. Environmental conditions such as radiation or electromagnetic fields can also cause them.",
+        "d": "A human action that produces an incorrect result is an **error**, not a failure."
+      }
+    },
+    {
+      "id": "ctfl-l2-q7",
+      "lo": "FL-1.2.3",
+      "k": "K2",
+      "stem": "A team analyzes several defects found in the last release. They discover that all of them were introduced by developers who had not received training on the new payment framework. What is the lack of training in this situation?",
+      "options": {
+        "a": "A failure",
+        "b": "A defect",
+        "c": "A root cause",
+        "d": "A test object"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "A failure is the observable incorrect behavior of the system. Lack of training is not observed when the software runs.",
+        "b": "A defect is an imperfection in a work product. Lack of training is not in a work product.",
+        "c": "A root cause is a fundamental reason for the occurrence of a problem. Addressing it (training the developers) can prevent similar defects in the future.",
+        "d": "A test object is the work product being tested."
+      }
+    }
+  ]
+}

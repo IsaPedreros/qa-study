@@ -1,0 +1,99 @@
+---
+title: 'Lesson 20 — Test Pyramid and Testing Quadrants'
+description: The test pyramid model and its layers, and the four testing quadrants and how they relate test levels and test types.
+sidebar:
+  label: '20. Test pyramid & quadrants'
+  order: 20
+lesson:
+  certification: ctfl
+  number: 20
+  chapter: 5
+  los: ['FL-5.1.6', 'FL-5.1.7']
+  sections: ['5.1.6', '5.1.7']
+  minutes: 25
+  keywords:
+    - test pyramid
+    - testing quadrants
+---
+
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Two popular models from Agile test management:
+
+- The **test pyramid** shows that you should have **many small, fast, isolated tests** at the bottom and **few big, slow, end-to-end tests** at the top. It helps decide where to put automation effort.
+- The **testing quadrants** sort tests along two questions: is the test **business-facing or technology-facing**? Does it **support the team** (guide development) or **critique the product** (judge it)? The answers give four quadrants, which help make sure no important kind of testing is forgotten.
+
+## 5.1 Test planning (continued)
+
+### 5.1.6 Test pyramid
+
+The **test pyramid** is a model showing that **different tests may have different granularity**. It supports the team in **test automation** and **test effort allocation**, by showing that different test objectives are supported by different levels of test automation.
+
+The layers represent **groups of tests**. The **higher the layer**:
+
+| Higher in the pyramid → | |
+|---|---|
+| Test **granularity** | **Lower** (tests check bigger pieces) |
+| Test **isolation** (independence from other parts of the system) | **Lower** |
+| Test **execution time** | **Higher** |
+
+| | Bottom layer | Top layer |
+|---|---|---|
+| Tests are | **Small, isolated, fast**, check a **small piece** of functionality | **Complex, high-level, end-to-end**, **slower**, check a **large piece** of functionality |
+| How many are needed for reasonable coverage | **A lot** | **Just a few** |
+
+**Layer names vary:**
+
+- Original model (Cohn 2009): **unit tests → service tests → UI tests**.
+- Another popular model: **unit (component) tests → integration (component integration) tests → end-to-end tests**.
+- Other test levels can also be used.
+
+:::caution[Exam pitfall: isolation goes down as you go up]
+The syllabus errata clarified this: **the higher the layer, the LOWER the test isolation**. Top-layer tests depend on many parts of the system. Bottom-layer tests are the most isolated.
+:::
+
+### 5.1.7 Testing quadrants
+
+The **testing quadrants**, defined by **Brian Marick**, group the **test levels** with the appropriate **test types, activities, test techniques and work products** in **Agile** software development. The model:
+
+- supports test management in **visualizing** them, to ensure that **all appropriate test types and test levels** are included in the SDLC,
+- helps understand that **some test types are more relevant to certain test levels**,
+- gives a way to **differentiate and describe test types to all stakeholders** (developers, testers and business representatives).
+
+**Two dimensions:**
+
+- **Business facing** vs. **technology facing**
+- **Support the team** (guide the development) vs. **critique the product** (measure its behavior against expectations)
+
+| | **Support the team** | **Critique the product** |
+|---|---|---|
+| **Business facing** | **Q2:** functional tests, examples, user story tests, user experience prototypes, API testing, simulations. They check the **acceptance criteria**. Manual or automated | **Q3:** exploratory testing, usability testing, user acceptance testing. **User-oriented**, often **manual** |
+| **Technology facing** | **Q1:** component tests, component integration tests. Should be **automated** and included in the **CI process** | **Q4:** smoke tests, non-functional tests (**except usability**). Often **automated** |
+
+:::tip[Memory hook]
+Read the quadrants like a clock starting at the bottom left: **Q1** (tech, support) = developer tests in CI. **Q2** (business, support) = acceptance-criteria tests. **Q3** (business, critique) = humans exploring and accepting. **Q4** (tech, critique) = automated smoke and non-functional checks.
+:::
+
+:::caution[Exam pitfalls]
+- **Usability testing is Q3**, not Q4. Q4 contains non-functional tests **except usability**.
+- **API testing is Q2** (business facing, supports the team), even though it sounds technical.
+- **Q1 and Q4 are technology facing.** Q1 supports the team, Q4 critiques the product.
+:::
+
+## Key takeaways
+
+- **Test pyramid:** granularity and isolation **decrease**, and execution time **increases**, as you go **up**. Many small fast tests at the bottom, few slow end-to-end tests at the top. Layer names vary (unit/service/UI, or unit/integration/end-to-end).
+- **Testing quadrants** (Brian Marick): **business vs. technology facing** × **support the team vs. critique the product**.
+- **Q1** component and component integration tests (automated, CI). **Q2** functional tests, examples, story tests, UX prototypes, API tests, simulations. **Q3** exploratory, usability, UAT (manual, user-oriented). **Q4** smoke and non-functional tests except usability (often automated).
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-20" />
+
+<LessonComplete />

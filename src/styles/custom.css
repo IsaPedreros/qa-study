@@ -1,0 +1,12 @@
+/* Site-wide tweaks on top of Starlight's default theme. */
+
+/* Keywords from the syllabus glossary are written in bold in lessons; give them a subtle accent. */
+.sl-markdown-content strong {
+	color: var(--sl-color-white);
+}
+
+/* Worked-example steps (<Steps>): the guide line should end at the last step,
+   not run on past it into the next section. */
+.sl-steps > li:last-child::after {
+	display: none;
+}

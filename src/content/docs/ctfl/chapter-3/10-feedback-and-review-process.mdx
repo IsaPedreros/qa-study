@@ -1,0 +1,139 @@
+---
+title: 'Lesson 10 — Feedback and Review Process'
+description: Benefits of early stakeholder feedback, the five activities of the review process, review roles, the four review types and the factors that make reviews successful.
+sidebar:
+  label: '10. Feedback & review process'
+  order: 10
+lesson:
+  certification: ctfl
+  number: 10
+  chapter: 3
+  los: ['FL-3.2.1', 'FL-3.2.2', 'FL-3.2.3', 'FL-3.2.4', 'FL-3.2.5']
+  sections: ['3.2']
+  minutes: 40
+  keywords:
+    - review
+    - anomaly
+    - informal review
+    - formal review
+    - walkthrough
+    - technical review
+    - inspection
+---
+
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+The earlier stakeholders give feedback, the cheaper it is to fix misunderstandings. **Reviews** are the structured way to get that feedback on work products.
+
+This lesson covers:
+
+- **why** early and frequent feedback matters,
+- the **five activities** of a review, from planning to reporting,
+- **who does what** in a review (six roles),
+- the **four review types**, from a quick informal look to a formal inspection,
+- what makes reviews **succeed**.
+
+Most of it is K1 (recall), so focus on memorizing the lists: the activities, the roles and the differences between review types.
+
+## 3.2 Feedback and review process
+
+### 3.2.1 Benefits of early and frequent stakeholder feedback
+
+- Early and frequent feedback allows **early communication of potential quality problems**.
+- With **little stakeholder involvement**, the product might not meet the stakeholders' **original or current vision**. Failing to deliver what they want can lead to **costly rework**, **missed deadlines**, **blame games** and even **complete project failure**.
+- **Frequent** feedback throughout the SDLC:
+  - **prevents misunderstandings** about requirements,
+  - ensures that **changes to requirements** are understood and implemented **earlier**,
+  - helps the team **understand what they are building**,
+  - lets the team **focus on the features that deliver the most value** and have the most positive impact on identified risks.
+
+### 3.2.2 Review process activities
+
+The **ISO/IEC 20246** standard defines a **generic review process**: a structured but flexible framework that can be **tailored** to a situation. The **more formal** the review, the **more tasks** of each activity are needed. Large work products may need the review process to be run **multiple times** to cover them completely.
+
+| Activity | What happens |
+|---|---|
+| **1. Planning** | Define the **scope** of the review: purpose, work product, quality characteristics to evaluate, areas of focus, **exit criteria**, supporting information (e.g., standards), effort and timeframes |
+| **2. Review initiation** | Make sure **everyone and everything is prepared**: every participant has **access** to the work product, **understands their role** and responsibilities, and receives everything needed |
+| **3. Individual review** | **Every reviewer** assesses the quality of the work product and identifies **anomalies, recommendations and questions**, using one or more **review techniques** (e.g., checklist-based or scenario-based reviewing). Reviewers **log** everything they identify |
+| **4. Communication and analysis** | Anomalies are **not necessarily defects**, so all of them are **analyzed and discussed**. For each one, decide its **status, ownership and required actions**. This typically happens in a **review meeting**, where participants also decide the **quality level** of the work product and the **follow-up actions**. A **follow-up review** may be needed |
+| **5. Fixing and reporting** | A **defect report** is created for every defect so corrective actions can be followed up. Once the **exit criteria** are reached, the work product can be **accepted**. The **review results are reported** |
+
+:::caution[Exam pitfall: anomaly vs. defect]
+Reviewers log **anomalies**. An anomaly is **not necessarily a defect**. Deciding which anomalies are real defects happens in **communication and analysis**, not in individual review.
+:::
+
+### 3.2.3 Roles and responsibilities in reviews
+
+| Role | Responsibility |
+|---|---|
+| **Manager** | Decides **what is to be reviewed** and provides **resources** (staff, time) |
+| **Author** | **Creates and fixes** the work product under review |
+| **Moderator** (also **facilitator**) | Ensures the **effective running of review meetings**: mediation, time management, a **safe review environment** where everyone can speak freely |
+| **Scribe** (also **recorder**) | **Collates anomalies** from reviewers and **records review information**, such as decisions and new anomalies found during the meeting |
+| **Reviewer** | **Performs reviews**. Can be someone working on the project, a subject matter expert or any other stakeholder |
+| **Review leader** | Takes **overall responsibility for the review**: decides **who** will be involved and organizes **when and where** it takes place |
+
+People may take on **several roles**. The ISO/IEC 20246 standard describes other, more detailed roles.
+
+:::caution[Exam pitfall: moderator vs. review leader vs. manager]
+- **Manager:** *what* to review, and *resources*.
+- **Review leader:** *who* takes part, *when* and *where*. Overall responsibility for the review.
+- **Moderator:** runs the *meeting* (mediation, time, safe environment).
+:::
+
+### 3.2.4 Review types
+
+Reviews range from **informal** to **formal**. The required level of formality depends on:
+
+- the **SDLC** being followed,
+- the **maturity** of the development process,
+- the **criticality and complexity** of the work product,
+- **legal or regulatory** requirements,
+- the need for an **audit trail**.
+
+The same work product can be reviewed with **different review types**, for example first informally and later more formally. The choice also depends on project needs, available resources, work product type and risks, business domain and company culture.
+
+| | Informal review | Walkthrough | Technical review | Inspection |
+|---|---|---|---|---|
+| Process | **No defined process**, **no formal documented output** | — | — | **Most formal** type. Follows the **complete generic process** |
+| Led by | — | The **author** | A **moderator** | — (the **author cannot be review leader or scribe**) |
+| Who reviews | Anyone | Reviewers (individual review beforehand is **optional**) | **Technically qualified** reviewers | Reviewers |
+| Main objective(s) | **Detecting anomalies** | Many: evaluating quality and building confidence, **educating reviewers**, **gaining consensus**, generating new ideas, motivating and enabling authors to improve, detecting anomalies | **Gain consensus and make decisions about a technical problem**. Also: detect anomalies, evaluate quality, build confidence, generate ideas, motivate authors | **Find the maximum number of anomalies**. Also: evaluate quality, build confidence, motivate authors |
+| Special features | — | — | — | **Metrics are collected** and used to improve the SDLC, including the inspection process |
+
+:::tip[Memory hook]
+**Walkthrough:** the **author walks** you through it. **Technical review:** **technical** experts decide a **technical** problem. **Inspection:** like a formal **inspector**: maximum anomalies, metrics, strict roles.
+:::
+
+### 3.2.5 Success factors for reviews
+
+- **Clear objectives and measurable exit criteria.** **Evaluating the participants must never be an objective.**
+- Choosing the **appropriate review type** for the objectives, the type of work product, the participants, the project needs and the context.
+- Reviewing **small chunks**, so reviewers don't lose concentration.
+- **Providing feedback** from reviews to stakeholders and authors so they can improve.
+- **Adequate preparation time** for participants.
+- **Management support** for the review process.
+- Making reviews **part of the organization's culture**, to promote learning and process improvement.
+- **Adequate training** for all participants so they know how to fulfill their role.
+- **Facilitating meetings.**
+
+## Key takeaways
+
+- Early and frequent **stakeholder feedback** prevents misunderstandings, avoids costly rework and helps focus on the most valuable features.
+- Review process (ISO/IEC 20246): **planning → initiation → individual review → communication and analysis → fixing and reporting**.
+- Roles: **manager, author, moderator (facilitator), scribe (recorder), reviewer, review leader**.
+- Review types: **informal** (anomalies, no process), **walkthrough** (led by the author, many objectives), **technical review** (qualified reviewers, moderator, technical decisions), **inspection** (most formal, maximum anomalies, metrics, author can't lead or scribe).
+- Success: clear objectives (**never evaluate participants**), right review type, small chunks, time, management support, culture, training.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-10" />
+
+<LessonComplete />

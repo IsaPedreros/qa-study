@@ -1,0 +1,218 @@
+---
+title: 'Lesson 11 — Test Techniques Overview and Equivalence Partitioning'
+description: The three families of test techniques (black-box, white-box, experience-based) and how to use equivalence partitioning to derive test cases.
+sidebar:
+  label: '11. Techniques overview & EP'
+  order: 11
+lesson:
+  certification: ctfl
+  number: 11
+  chapter: 4
+  los: ['FL-4.1.1', 'FL-4.2.1']
+  sections: ['4.1', '4.2.1']
+  minutes: 40
+  keywords:
+    - test technique
+    - black-box test technique
+    - white-box test technique
+    - experience-based test technique
+    - equivalence partitioning
+    - coverage
+    - coverage item
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Even a simple input field accepts far more values than anyone could ever test. **Test techniques** solve this problem. They give you a *systematic* way to choose a small set of test cases that is still good enough to find defects.
+
+The syllabus groups test techniques into three families:
+
+- **Black-box:** look only at *what the system should do* (the specification).
+- **White-box:** look at *how the system is built* (its internal structure).
+- **Experience-based:** use *what testers know* from experience.
+
+This lesson also introduces your first black-box technique, **equivalence partitioning (EP)**. The idea is simple. If the system treats a group of values in the same way, you only need to test one value from that group.
+
+## 4.1 Test techniques overview
+
+### What test techniques are for
+
+Test techniques support the tester in two activities:
+
+- **Test analysis**, which decides *what* to test.
+- **Test design**, which decides *how* to test it.
+
+They help you develop a **relatively small, but sufficient, set of test cases in a systematic way**. During analysis and design, they also help you to:
+
+- define **test conditions**,
+- identify **coverage items**,
+- identify **test data**.
+
+### The three families
+
+| | Black-box test techniques | White-box test techniques | Experience-based test techniques |
+|---|---|---|---|
+| **Also known as** | Specification-based techniques | Structure-based techniques | — |
+| **Based on** | The *specified behavior* of the test object, without reference to its internal structure | The test object's *internal structure and processing* | The *knowledge and experience* of testers |
+| **When can test cases be created?** | They do not depend on the implementation, so they can be created from the specification | Only *after* the design or implementation of the test object exists | Not specified in section 4.1 (see lesson 16) |
+| **If the implementation changes but the required behavior stays the same…** | The test cases are **still useful** | The test cases depend on the design, so they may need to change | — |
+| **Key characteristic** | Test cases are independent of how the software is implemented | Test cases are dependent on how the software is designed | Effectiveness depends heavily on the tester's skills. They can find defects that the other two families miss, so they are **complementary** to them |
+
+:::caution[Exam pitfall: synonyms]
+Exam questions often use the alternative names. **Specification-based = black-box**. **Structure-based = white-box**. Neither term is a separate fourth family.
+:::
+
+:::caution[Exam pitfall: "complementary" is not "replacement"]
+Experience-based techniques **complement** black-box and white-box techniques. Be suspicious of any option that says they replace the other techniques, or that they are only used when no specification exists.
+:::
+
+:::tip[Memory hook]
+Ask what each family *needs* to start. Black-box needs a **specification**. White-box needs the **design or code**. Experience-based needs an **experienced tester**.
+:::
+
+## 4.2.1 Equivalence partitioning
+
+### The idea
+
+**Equivalence partitioning (EP)** divides data into **equivalence partitions**. All elements of one partition are expected to be **processed in the same way** by the test object.
+
+The theory is this: if one value from a partition detects a defect, any other value from the same partition should detect it too. Therefore, **one test per partition is sufficient**.
+
+### What can be partitioned
+
+EP is not limited to input fields. Partitions can be identified for **any data element** related to the test object:
+
+- inputs
+- outputs
+- configuration items
+- internal values
+- time-related values
+- interface parameters
+
+### Rules for partitions
+
+- Partitions may be **continuous or discrete**, **ordered or unordered**, and **finite or infinite**.
+- Partitions **must not overlap**.
+- Partitions **must be non-empty sets**.
+
+EP is easy for simple test items. In practice, though, it is often hard to understand how the test object really treats different values, so partitioning should be done with care.
+
+### Valid and invalid partitions
+
+- A **valid partition** contains valid values.
+- An **invalid partition** contains invalid values.
+
+The definitions of "valid" and "invalid" **can vary between teams and organizations**:
+
+| Valid values may be… | Invalid values may be… |
+|---|---|
+| values that *should be processed* by the test object | values that *should be ignored or rejected* by the test object |
+| values whose processing *is defined* in the specification | values for which *no processing is defined* in the specification |
+
+### Coverage
+
+In EP, the **coverage items are the equivalence partitions**.
+
+- **100% coverage** requires test cases to exercise **all identified partitions, including invalid partitions**, covering each partition at least once.
+- **Coverage** = (number of partitions exercised by at least one test case ÷ total number of identified partitions) × 100%.
+
+### Multiple sets of partitions: Each Choice coverage
+
+Many test items have more than one parameter, so they have **several sets of partitions** (one set per parameter). A single test case then covers one partition from *each* set.
+
+The simplest coverage criterion here is **Each Choice coverage**. It requires test cases to exercise **each partition from each set of partitions at least once**. Each Choice coverage **does not take into account combinations of partitions**.
+
+:::note[Derived reasoning, not a syllabus rule]
+Every test case can cover one partition of every set at the same time. So the **minimum** number of test cases for Each Choice coverage equals the number of partitions in the **largest** set. You do not add the sets together, and you do not multiply them (multiplying gives all combinations, which Each Choice does not require).
+:::
+
+:::caution[Exam pitfalls in EP questions]
+- **Invalid partitions count.** 100% EP coverage is *not* reached by testing only valid partitions.
+- **Count partitions, not test cases.** Two test values from the same partition still cover only *one* coverage item.
+- **Read the specification precisely.** "Between 1 and 6", "up to 6" and "less than 6" produce different partitions.
+- **EP is not only for inputs.** Outputs, configuration items, time-related values and interface parameters can be partitioned too.
+- **Partitions never overlap.** If an option describes overlapping partitions, it is wrong.
+:::
+
+:::tip[Good practice (beyond section 4.2.1)]
+When you design *real* test cases, try to put **only one invalid value in each test case**. If one test case contains two invalid values and the system rejects the first one, the second invalid value is never really tested. This is called **defect masking**. The syllabus discusses defect masking explicitly for state transition testing (section 4.2.4). Many testers apply the same idea to EP.
+:::
+
+## Worked examples
+
+### Example 1: one input parameter
+
+> **Specification:** a cinema website calculates the ticket price from the customer's age, entered as a whole number (the field only accepts integers).
+> Ages 0–12 pay the *child* price, 13–64 pay the *adult* price and 65–120 pay the *senior* price. Any other age is rejected with an error message.
+
+<Steps>
+
+1. **Identify the data element.** Here it is the input *age*, an ordered set of integers.
+
+2. **Identify the partitions.** Make sure that every possible value belongs to exactly one partition:
+
+   | Partition | Values | Valid? | Expected result |
+   |---|---|---|---|
+   | P1 | age ≤ −1 | Invalid | Error message |
+   | P2 | 0 – 12 | Valid | Child price |
+   | P3 | 13 – 64 | Valid | Adult price |
+   | P4 | 65 – 120 | Valid | Senior price |
+   | P5 | age ≥ 121 | Invalid | Error message |
+
+   The partitions do not overlap and none of them is empty. ✓
+
+3. **Identify the coverage items.** In EP, the coverage items are the partitions, so there are **5 coverage items**.
+
+4. **Choose one value per partition.** For example: −3, 7, 30, 80 and 150. Any value inside each partition is equally good for EP.
+
+5. **Write the test cases with expected results.** For example, *age = 30 → adult price*. Five test cases give **100% EP coverage**.
+
+6. **Check a partial set.** If you only ran 7, 30 and 80, you would exercise 3 of 5 partitions, so coverage would be **60%**. All valid partitions are tested, but 100% coverage still needs the invalid ones.
+
+</Steps>
+
+### Example 2: several parameters (Each Choice coverage)
+
+> **Specification:** an online shop calculates the shipping cost from two inputs. *Membership* is Basic, Premium or Gold. *Destination* is Domestic or International.
+
+<Steps>
+
+1. **Identify the sets of partitions.**
+   - Membership: *Basic*, *Premium* and *Gold*. That is 3 partitions, discrete and unordered.
+   - Destination: *Domestic* and *International*. That is 2 partitions.
+
+2. **Apply Each Choice coverage.** Each partition of each set must appear in at least one test case.
+
+3. **Find the minimum.** The largest set has 3 partitions, so **3 test cases** are enough:
+
+   | Test case | Membership | Destination |
+   |---|---|---|
+   | TC1 | Basic | Domestic |
+   | TC2 | Premium | International |
+   | TC3 | Gold | Domestic |
+
+4. **Compare with all combinations.** Testing every combination would need 3 × 2 = 6 test cases. Each Choice coverage does **not** require combinations, so 6 is not the minimum.
+
+</Steps>
+
+## Key takeaways
+
+- Test techniques help you build a **small but sufficient** set of test cases **systematically**. They support test analysis (what) and test design (how).
+- **Black-box** (specification-based) techniques are based on specified behavior and are independent of the implementation.
+- **White-box** (structure-based) techniques are based on internal structure and can only be applied after design or implementation exists.
+- **Experience-based** techniques depend on the tester's skills and **complement** the other two families.
+- In **EP**, partitions are the coverage items. One value per partition is enough. 100% coverage includes **invalid** partitions.
+- **Each Choice coverage** exercises every partition of every set at least once and ignores combinations.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-11" />
+
+<LessonComplete />

@@ -1,0 +1,105 @@
+---
+/**
+ * Lesson header: chapter, learning objectives (with K-levels), study time and keywords.
+ * Reads the `lesson` frontmatter of the current page, so it takes no props.
+ */
+import { Badge } from '@astrojs/starlight/components';
+import { getCertification, getChapter, getLearningObjective } from '../lib/certifications';
+
+const lesson = Astro.locals.starlightRoute.entry.data.lesson;
+if (!lesson) {
+	throw new Error(`<LessonHeader /> used on a page without "lesson" frontmatter`);
+}
+
+const cert = getCertification(lesson.certification);
+const chapter = getChapter(lesson.certification, lesson.chapter);
+const los = lesson.los.map((id) => getLearningObjective(lesson.certification, id));
+const sections = lesson.sections ?? [...new Set(los.map((lo) => lo.section))];
+const kVariant = { K1: 'note', K2: 'tip', K3: 'caution', K4: 'danger' } as const;
+---
+
+<section class="lesson-header not-content" aria-label="Lesson overview">
+	<p class="lesson-meta">
+		<span>{cert.shortName} v{cert.syllabus.version}</span>
+		<span>Chapter {chapter.number}: {chapter.title}</span>
+		<span>Syllabus section{sections.length > 1 ? 's' : ''} {sections.join(', ')}</span>
+		<span>≈ {lesson.minutes} min</span>
+	</p>
+
+	<h2 class="lesson-header-title">Learning objectives</h2>
+	<ul class="lo-list">
+		{
+			los.map((lo) => (
+				<li>
+					<code>{lo.id}</code>
+					<Badge text={lo.k} variant={kVariant[lo.k]} />
+					<span>{lo.text}</span>
+				</li>
+			))
+		}
+	</ul>
+
+	{
+		lesson.keywords.length > 0 && (
+			<>
+				<h2 class="lesson-header-title">Keywords</h2>
+				<p class="keyword-list">
+					{lesson.keywords.map((kw) => (
+						<span class="keyword">{kw}</span>
+					))}
+				</p>
+			</>
+		)
+	}
+</section>
+
+<style>
+	.lesson-header {
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 1rem 1.25rem;
+		background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+		margin-block: 1rem 2rem;
+	}
+	.lesson-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+		margin: 0 0 0.75rem;
+	}
+	.lesson-header-title {
+		font-size: var(--sl-text-sm);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--sl-color-gray-2);
+		margin: 0.75rem 0 0.5rem;
+	}
+	.lo-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 0.4rem;
+	}
+	.lo-list li {
+		display: grid;
+		grid-template-columns: auto auto 1fr;
+		gap: 0.5rem;
+		align-items: baseline;
+	}
+	.keyword-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 0;
+	}
+	.keyword {
+		font-size: var(--sl-text-sm);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 999px;
+		padding: 0.1rem 0.6rem;
+		font-weight: 600;
+	}
+</style>

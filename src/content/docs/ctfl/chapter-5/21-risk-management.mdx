@@ -1,0 +1,149 @@
+---
+title: 'Lesson 21 — Risk Management'
+description: Risk likelihood, impact and level, project risks vs. product risks, product risk analysis and its influence on testing, and product risk control.
+sidebar:
+  label: '21. Risk management'
+  order: 21
+lesson:
+  certification: ctfl
+  number: 21
+  chapter: 5
+  los: ['FL-5.2.1', 'FL-5.2.2', 'FL-5.2.3', 'FL-5.2.4']
+  sections: ['5.2']
+  minutes: 40
+  keywords:
+    - risk
+    - risk level
+    - risk management
+    - risk analysis
+    - risk identification
+    - risk assessment
+    - risk control
+    - risk mitigation
+    - risk monitoring
+    - risk-based testing
+    - project risk
+    - product risk
+---
+
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+You can never test everything (principle 2), so you need a way to decide **where testing matters most**. **Risk** answers that question.
+
+- A risk is something bad that **might** happen. Its **level** depends on **how likely** it is and **how much harm** it would do.
+- **Project risks** threaten the project (late deliveries, staff shortages). **Product risks** threaten the product's quality (wrong calculations, slow response times).
+- **Product risk analysis** tells you **what to test, how much and in which order**. **Risk control** decides what to do about each risk.
+
+Using risk to select, prioritize and manage test activities is called **risk-based testing**.
+
+## 5.2 Risk management
+
+Organizations face many internal and external factors that make it uncertain whether and when they will achieve their objectives (ISO 31000). **Risk management** increases the likelihood of achieving objectives, improves product quality and increases stakeholders' confidence and trust.
+
+**Main risk management activities:**
+
+| Activity | Consists of |
+|---|---|
+| **Risk analysis** | **Risk identification** + **risk assessment** |
+| **Risk control** | **Risk mitigation** + **risk monitoring** |
+
+**Risk-based testing** is the test approach in which test activities are **selected, prioritized and managed** based on risk analysis and risk control.
+
+### 5.2.1 Risk definition and risk attributes
+
+A **risk** is a potential event, hazard, threat or situation whose occurrence causes an **adverse effect**. It has two factors:
+
+- **Risk likelihood:** the probability that the risk occurs, **greater than zero and less than one**.
+- **Risk impact (harm):** the consequences of the occurrence.
+
+Together they express the **risk level**. The **higher the risk level**, the **more important its treatment**.
+
+:::tip[Why "greater than zero and less than one"?]
+A likelihood of 0 means the event cannot happen, so it is not a risk. A likelihood of 1 means it is certain, so it is an **issue** (a fact), not a risk.
+:::
+
+### 5.2.2 Project risks and product risks
+
+| | Project risks | Product risks |
+|---|---|---|
+| Related to | The **management and control of the project** | The **product quality characteristics** (e.g., ISO 25010) |
+| Examples | **Organizational issues:** delays in work product deliveries, inaccurate estimates, cost cutting. **People issues:** insufficient skills, conflicts, communication problems, staff shortage. **Technical issues:** scope creep, poor tool support. **Supplier issues:** third-party delivery failure, bankruptcy of the supporting company | Missing or wrong functionality, incorrect calculations, runtime errors, poor architecture, inefficient algorithms, inadequate response time, poor user experience, security vulnerabilities |
+| Consequences if they occur | Impact on the project **schedule, budget or scope**, which affects the project's ability to achieve its objectives | User dissatisfaction. Loss of revenue, trust or reputation. Damage to third parties. High maintenance costs and help desk overload. Criminal penalties. In extreme cases, physical damage, injuries or even death |
+
+:::caution[Exam pitfall: which kind of risk?]
+Ask yourself: **"Is it about the project or about the product?"**
+- "The test environment will be delivered late" → **project** risk (organizational).
+- "The new tester has no experience with mobile apps" → **project** risk (people).
+- "Scope creep" and "poor tool support" → **project** risks (technical). Don't be fooled by the word "technical".
+- "The app may calculate interest incorrectly" → **product** risk.
+- "Response time may be too slow under load" → **product** risk.
+:::
+
+### 5.2.3 Product risk analysis
+
+**Goal:** provide **awareness of product risk** so the test effort can be focused in a way that **minimizes the residual level of product risk**. Ideally, it **begins early** in the SDLC.
+
+**Product risk analysis = risk identification + risk assessment.**
+
+- **Risk identification:** generate a **comprehensive list of risks**. Stakeholders can use techniques and tools such as **brainstorming, workshops, interviews or cause-effect diagrams**.
+- **Risk assessment:** **categorize** the identified risks, determine their **likelihood, impact and level**, **prioritize** them and **propose ways to handle** them. Categorization helps assign mitigation actions, because risks in the same category can usually be mitigated in a similar way.
+
+**Assessment approaches:**
+
+| Approach | How the risk level is determined |
+|---|---|
+| **Quantitative** | Risk level = **likelihood × impact** |
+| **Qualitative** | A **risk matrix** |
+| Mixed | A combination of both |
+
+**How product risk analysis influences thoroughness and test scope.** Its results are used to:
+
+- determine the **test scope**,
+- determine the particular **test levels** and propose **test types**,
+- determine the **test techniques** and the **coverage** to achieve,
+- **estimate the test effort** for each task,
+- **prioritize testing** to find **critical defects as early as possible**,
+- determine whether **activities in addition to testing** could reduce the risk.
+
+### 5.2.4 Product risk control
+
+**Product risk control** comprises all measures taken in response to identified and assessed product risks. It consists of:
+
+- **Risk mitigation:** implementing the actions proposed in risk assessment to **reduce the risk level**.
+- **Risk monitoring:** ensuring the **mitigation actions are effective**, obtaining further information to **improve risk assessment**, and identifying **emerging risks**.
+
+**Response options** once a risk has been analyzed:
+
+- **risk mitigation by testing**
+- **risk acceptance**
+- **risk transfer**
+- a **contingency plan**
+
+**Actions to mitigate product risks by testing:**
+
+- select **testers with the right experience and skills** for the risk type,
+- apply an appropriate **level of independence of testing**,
+- perform **reviews and static analysis**,
+- apply the appropriate **test techniques and coverage levels**,
+- apply the appropriate **test types** for the affected quality characteristics,
+- perform **dynamic testing, including regression testing**.
+
+## Key takeaways
+
+- **Risk level** = f(**likelihood**, **impact**). The higher the level, the more important the treatment.
+- **Project risks** (organizational, people, technical, supplier issues) affect **schedule, budget and scope**. **Product risks** affect **quality characteristics** and harm users, the business or third parties.
+- **Product risk analysis** = identification + assessment (**quantitative**: likelihood × impact; **qualitative**: risk matrix). It drives **scope, levels, types, techniques, coverage, effort and priority**.
+- **Risk control** = **mitigation** + **monitoring**. Response options: mitigation by testing, acceptance, transfer, contingency plan.
+- **Risk-based testing** selects, prioritizes and manages test activities based on risk.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-21" />
+
+<LessonComplete />

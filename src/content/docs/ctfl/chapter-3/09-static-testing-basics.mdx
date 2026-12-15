@@ -1,0 +1,134 @@
+---
+title: 'Lesson 9 — Static Testing Basics'
+description: What static testing is, which work products it can examine, why it is valuable, and how it differs from dynamic testing.
+sidebar:
+  label: '9. Static testing basics'
+  order: 9
+lesson:
+  certification: ctfl
+  number: 9
+  chapter: 3
+  los: ['FL-3.1.1', 'FL-3.1.2', 'FL-3.1.3']
+  sections: ['3.1']
+  minutes: 30
+  keywords:
+    - static testing
+    - dynamic testing
+    - static analysis
+    - review
+---
+
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+**Static testing** finds problems **without running the software**. People read and discuss work products (**reviews**), or tools check them automatically (**static analysis**).
+
+It can start as soon as there is something written down, such as a user story or a requirement, long before any code exists. That makes it one of the cheapest ways to catch defects. It also finds things that running tests never will, such as unreachable code or a contradiction in a requirements document.
+
+Static and dynamic testing are **complementary**, not competitors. This lesson explains what each one is good at.
+
+## 3.1 Static testing basics
+
+In **static testing**, the software under test **does not need to be executed**. Code, process specifications, system architecture specifications and other work products are evaluated through:
+
+- **manual examination**, e.g., **reviews**, or
+- **tool support**, e.g., **static analysis**.
+
+**Test objectives** of static testing include improving quality, detecting defects and assessing characteristics such as **readability, completeness, correctness, testability and consistency**. Static testing can be applied for **both verification and validation**.
+
+### Static testing in collaborative practices
+
+Testers, business representatives (product owner, business analyst, etc.) and developers work together in:
+
+- **example mapping**,
+- **collaborative user story writing**,
+- **backlog refinement** sessions.
+
+The goal is to make sure that user stories and related work products meet defined criteria, such as the **Definition of Ready**. Review techniques help ensure that user stories are **complete, understandable and include testable acceptance criteria**. By asking the right questions, testers **explore, challenge and help improve** the proposed user stories.
+
+### Static analysis
+
+- It can identify problems **before dynamic testing**, often with **less effort**: no test cases are needed, and **tools** are typically used.
+- It is often **incorporated into CI** frameworks.
+- It is largely used to detect **specific code defects**, but also to evaluate **maintainability** and **security**.
+- **Spelling checkers** and **readability tools** are also examples of static analysis tools.
+
+### 3.1.1 Work products examinable by static testing
+
+**Almost any work product** can be examined using static testing. Examples:
+
+- requirement specification documents
+- source code
+- test plans and test cases
+- product backlog items
+- test charters
+- project documentation
+- contracts
+- models
+
+| Technique | What it needs from the work product |
+|---|---|
+| **Review** | Any work product that **can be read and understood** |
+| **Static analysis** | A **structure** to check it against, e.g., **models, code or text with a formal syntax** |
+
+**Not appropriate for static testing:** work products that are **difficult for humans to interpret** and that **should not be analyzed by tools**, e.g., **third-party executable code**, for **legal reasons**.
+
+### 3.1.2 Value of static testing
+
+- **Early defect detection.** It detects defects in the **earliest phases** of the SDLC, fulfilling the principle of **early testing**.
+- **Defects that dynamic testing cannot find.** For example, **unreachable code**, **design patterns not implemented as desired** and **defects in non-executable work products**.
+- **Quality evaluation and confidence.** It evaluates the quality of work products and builds confidence in them. By verifying documented requirements, stakeholders can make sure that the requirements describe their **actual needs**.
+- **Shared understanding and communication.** Because it can be done early, it creates a **shared understanding** among stakeholders and **improves communication**. So it is recommended to involve a **wide variety of stakeholders**.
+- **Lower overall cost.** Reviews can be costly to implement, but **overall project costs are usually much lower** than without reviews, because less time and effort is spent fixing defects later.
+- **Efficiency for code.** **Certain** code defects are detected **more efficiently** by static analysis than by dynamic testing, usually resulting in **fewer code defects** and **lower overall development effort**.
+
+### 3.1.3 Differences between static testing and dynamic testing
+
+Static and dynamic testing **complement each other**. They have similar objectives, such as supporting the detection of defects in work products, but they also differ:
+
+| | Static testing | Dynamic testing |
+|---|---|---|
+| Executes the software? | No | Yes |
+| How defects are found | **Directly** finds defects | Causes **failures**. The associated defects are determined through **subsequent analysis** |
+| Applicable to | **Executable and non-executable** work products | **Only executable** work products |
+| Hard-to-reach code | May more easily detect defects on **rarely executed or hard-to-reach paths** | May struggle to reach these paths |
+| Quality characteristics it can measure | Characteristics that **do not depend on executing code**, e.g., **maintainability** | Characteristics that **depend on executing code**, e.g., **performance efficiency** |
+| Unique defect types | Some defect types can only be found by static testing | Some defect types can only be found by dynamic testing |
+
+**Typical defects that are easier or cheaper to find with static testing:**
+
+| Category | Examples |
+|---|---|
+| **Requirements defects** | Inconsistencies, ambiguities, contradictions, omissions, inaccuracies, duplications |
+| **Design defects** | Inefficient database structures, poor modularization |
+| **Certain coding defects** | Variables with undefined values, undeclared variables, unreachable or duplicated code, excessive code complexity |
+| **Deviations from standards** | Not following naming conventions in coding standards |
+| **Incorrect interface specifications** | Mismatched number, type or order of parameters |
+| **Specific security vulnerabilities** | Buffer overflows |
+| **Gaps or inaccuracies in test basis coverage** | Missing tests for an acceptance criterion |
+
+:::caution[Exam pitfalls]
+- **"Static testing finds failures"** is wrong. Static testing finds **defects** directly. Only dynamic testing causes **failures**.
+- **"Static analysis can be applied to any document"** is wrong. Static analysis needs a **formal structure**. *Reviews* can be applied to anything readable.
+- **Maintainability vs. performance efficiency.** Maintainability is measured with **static** testing, performance efficiency with **dynamic** testing.
+- **Static testing does not replace dynamic testing.** They are **complementary**.
+- **Not every code defect** is found more efficiently by static analysis. The syllabus says **"certain"** code defects.
+:::
+
+## Key takeaways
+
+- Static testing evaluates work products **without executing** them, through **reviews** (manual) or **static analysis** (tools). It supports both verification and validation.
+- **Almost any work product** can be reviewed. Static analysis needs a **formal structure**. Third-party executables are not appropriate (legal reasons).
+- Value: **early** defect detection, defects **dynamic testing can't find**, confidence, **shared understanding**, **lower overall costs**.
+- Static finds **defects directly**. Dynamic causes **failures** that are then analyzed. Static works on **non-executable** products and measures characteristics like **maintainability**.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-9" />
+
+<LessonComplete />

@@ -1,0 +1,120 @@
+{
+  "certification": "ctfl",
+  "lesson": 18,
+  "questions": [
+    {
+      "id": "ctfl-l18-q1",
+      "lo": "FL-5.1.1",
+      "k": "K2",
+      "stem": "Which of the following is a purpose of a test plan?",
+      "options": {
+        "a": "To record the actual results of each executed test case",
+        "b": "To serve as a means of communication with team members and other stakeholders",
+        "c": "To list the defects found during test execution",
+        "d": "To replace the test strategy of the organization"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Actual results are recorded in test logs during test execution.",
+        "b": "A test plan serves as a means of communication with team members and other stakeholders. It also documents the means and schedule, helps meet the established criteria, and demonstrates adherence to the test policy and test strategy.",
+        "c": "Defects are documented in defect reports.",
+        "d": "The test plan demonstrates that testing will adhere to the test strategy (or explains deviations). It does not replace it."
+      }
+    },
+    {
+      "id": "ctfl-l18-q2",
+      "lo": "FL-5.1.1",
+      "k": "K2",
+      "stem": "In which part of a test plan would you typically find the test levels, test techniques, entry and exit criteria, and the metrics to be collected?",
+      "options": {
+        "a": "Context of testing",
+        "b": "Stakeholders",
+        "c": "Test approach",
+        "d": "Communication"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "The context of testing includes the test scope, test objectives and test basis.",
+        "b": "The stakeholders section includes roles, responsibilities, relevance to testing, and hiring and training needs.",
+        "c": "The test approach includes test levels, test types, test techniques, test deliverables, entry and exit criteria, independence of testing, metrics, test data and environment requirements, and deviations from the policy and strategy.",
+        "d": "The communication section covers forms and frequency of communication and documentation templates."
+      }
+    },
+    {
+      "id": "ctfl-l18-q3",
+      "lo": "FL-5.1.2",
+      "k": "K1",
+      "stem": "How does a tester typically add value to ITERATION planning?",
+      "options": {
+        "a": "By defining and re-defining the product backlog for the whole release",
+        "b": "By breaking down user stories into tasks, particularly testing tasks, and estimating the test effort for them",
+        "c": "By writing the test completion report for the release",
+        "d": "By selecting the test tools for the whole organization"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Defining and re-defining the product backlog is part of **release** planning.",
+        "b": "In iteration planning, testers take part in detailed risk analysis, determine testability, break down stories into tasks (especially testing tasks), estimate test effort for all testing tasks, and refine functional and non-functional aspects.",
+        "c": "The test completion report is created during test completion, not iteration planning.",
+        "d": "This is not described as part of iteration planning."
+      }
+    },
+    {
+      "id": "ctfl-l18-q4",
+      "lo": "FL-5.1.3",
+      "k": "K2",
+      "stem": "Which of the following is a typical ENTRY criterion for system testing?",
+      "options": {
+        "a": "Statement coverage of at least 80% has been achieved.",
+        "b": "All smoke tests on the delivered build have passed.",
+        "c": "The number of unresolved critical defects is zero.",
+        "d": "All regression tests have been automated."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Achieved coverage is a measure of thoroughness, a typical **exit** criterion.",
+        "b": "The initial quality level of the test object (e.g., all smoke tests have passed) is a typical entry criterion.",
+        "c": "The number of unresolved defects is a measure of thoroughness, a typical **exit** criterion.",
+        "d": "\"All regression tests are automated\" is a binary yes/no criterion, a typical **exit** criterion."
+      }
+    },
+    {
+      "id": "ctfl-l18-q5",
+      "lo": "FL-5.1.3",
+      "k": "K2",
+      "stem": "The release date has arrived. Not all exit criteria are met: requirements coverage is 92% instead of the planned 100%. Under which condition can it be acceptable to end testing and release?",
+      "options": {
+        "a": "Never. Exit criteria must always be fully met before testing ends.",
+        "b": "If the stakeholders have reviewed and accepted the risk to go live without further testing.",
+        "c": "If the test manager decides it alone, without informing the stakeholders.",
+        "d": "Only if the remaining 8% of requirements are removed from the test plan after the release."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Running out of time or budget can be viewed as a valid exit criterion under certain conditions.",
+        "b": "The syllabus states that it can be acceptable to end testing without satisfying other exit criteria if the stakeholders have reviewed and accepted the risk.",
+        "c": "The stakeholders must review and accept the risk. It is not a decision for the test manager alone.",
+        "d": "Changing the plan after the fact to hide the gap is not a valid approach described in the syllabus."
+      }
+    },
+    {
+      "id": "ctfl-l18-q6",
+      "lo": "FL-5.1.3",
+      "k": "K2",
+      "stem": "In Agile software development, what are entry criteria that a user story must fulfill before development and/or testing activities start usually called?",
+      "options": {
+        "a": "Definition of Done",
+        "b": "Definition of Ready",
+        "c": "Acceptance criteria",
+        "d": "Test charter"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "The Definition of Done corresponds to **exit** criteria.",
+        "b": "Entry criteria that a user story must fulfill to start development and/or testing are called the Definition of Ready.",
+        "c": "Acceptance criteria are the conditions an implementation must meet to be accepted by stakeholders.",
+        "d": "A test charter contains test objectives for exploratory testing."
+      }
+    }
+  ]
+}

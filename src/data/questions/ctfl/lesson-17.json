@@ -1,0 +1,139 @@
+{
+  "certification": "ctfl",
+  "lesson": 17,
+  "questions": [
+    {
+      "id": "ctfl-l17-q1",
+      "lo": "FL-4.5.1",
+      "k": "K2",
+      "stem": "In the \"3 C's\" of user stories, what does \"Confirmation\" refer to?",
+      "options": {
+        "a": "The medium describing the user story, such as an index card",
+        "b": "The discussion explaining how the software will be used",
+        "c": "The acceptance criteria",
+        "d": "The product owner's formal sign-off of the release"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "This is the **Card**.",
+        "b": "This is the **Conversation**.",
+        "c": "Confirmation refers to the acceptance criteria.",
+        "d": "Release sign-off is not one of the 3 C's."
+      }
+    },
+    {
+      "id": "ctfl-l17-q2",
+      "lo": "FL-4.5.1",
+      "k": "K2",
+      "stem": "During backlog refinement, a business representative says she does not know how she would test a newly written user story. According to the syllabus, what might this indicate?",
+      "options": {
+        "a": "The user story should be implemented first and tested later.",
+        "b": "The user story may not be clear enough, may not reflect something valuable to her, or she may just need help in testing.",
+        "c": "Business representatives should not be involved in user story writing.",
+        "d": "The user story is too small and should be merged with others."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Postponing the problem contradicts collaborative user story writing and test-first approaches.",
+        "b": "The syllabus lists exactly these three possible meanings when a stakeholder does not know how to test a user story.",
+        "c": "Collaborative writing explicitly includes the business perspective.",
+        "d": "Being small is one of the INVEST qualities. Not knowing how to test a story says nothing about its size."
+      }
+    },
+    {
+      "id": "ctfl-l17-q3",
+      "lo": "FL-4.5.2",
+      "k": "K2",
+      "stem": "A team documents the acceptance criteria of a user story as a table that maps each input (order total) to the expected output (shipping fee). Which format is this?",
+      "options": {
+        "a": "Scenario-oriented",
+        "b": "Rule-oriented",
+        "c": "Given/When/Then",
+        "d": "Card-oriented"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Scenario-oriented acceptance criteria use formats such as Given/When/Then.",
+        "b": "Rule-oriented acceptance criteria include bullet point verification lists and tabulated forms of input-output mapping.",
+        "c": "Given/When/Then is the scenario-oriented format.",
+        "d": "\"Card-oriented\" is not a format of acceptance criteria. Card is one of the 3 C's."
+      }
+    },
+    {
+      "id": "ctfl-l17-q4",
+      "lo": "FL-4.5.2",
+      "k": "K2",
+      "stem": "Which of the following is a purpose of acceptance criteria?",
+      "options": {
+        "a": "Describing only the positive scenarios of the user story",
+        "b": "Defining the scope of the user story and allowing accurate planning and estimation",
+        "c": "Replacing the need for a Conversation about the user story",
+        "d": "Documenting the internal design of the feature"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Acceptance criteria describe both positive **and negative** scenarios.",
+        "b": "Defining the scope of the user story and allowing accurate planning and estimation are among the uses listed in the syllabus.",
+        "c": "Acceptance criteria are usually a **result** of the Conversation.",
+        "d": "Acceptance criteria describe the conditions to be accepted by stakeholders, not the internal design."
+      }
+    },
+    {
+      "id": "ctfl-l17-q5",
+      "lo": "FL-4.5.3",
+      "k": "K3",
+      "stem": "User story: \"As a library member, I want to renew a borrowed book online, so that I can keep it longer.\"\n\nAcceptance criteria:\n\n- AC1: A member can renew a book that is not reserved by another member. The due date is extended by 14 days.\n- AC2: A book reserved by another member cannot be renewed. The message \"Reserved by another member\" is shown.\n- AC3: A book can be renewed at most twice.\n\nUsing ATDD, which test case should the team write FIRST?",
+      "options": {
+        "a": "A member tries to renew a book reserved by another member and sees \"Reserved by another member\".",
+        "b": "A member renews a non-reserved book, and the due date is extended by 14 days.",
+        "c": "A member tries to renew a book for the third time and the renewal is rejected.",
+        "d": "The renewal page loads in under 2 seconds with 1,000 concurrent users."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This is a negative test case. In ATDD, negative tests come after the positive ones.",
+        "b": "Typically the first test cases are positive, confirming the correct behavior without exceptions or error conditions. This is the positive case of AC1.",
+        "c": "This is a negative test case (an error condition), which comes after the positive ones.",
+        "d": "Non-functional characteristics are covered last, and this performance requirement is not part of the acceptance criteria."
+      }
+    },
+    {
+      "id": "ctfl-l17-q6",
+      "lo": "FL-4.5.3",
+      "k": "K3",
+      "stem": "Using the library user story and acceptance criteria from the previous question, which proposed test case should NOT be included in the ATDD test cases?",
+      "options": {
+        "a": "A member renews a non-reserved book for the second time, and the due date is extended by 14 days.",
+        "b": "A member tries to renew a book reserved by another member and the renewal is rejected with the expected message.",
+        "c": "A member pays a late fee online for an overdue book.",
+        "d": "A member who has renewed a book twice tries a third renewal and the renewal is rejected."
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "This checks AC1 together with the limit of AC3 (second renewal still allowed). It is within the story.",
+        "b": "This checks AC2. It is within the story.",
+        "c": "Test cases must cover all the characteristics of the user story and should not go beyond it. Paying late fees is not part of this story or its acceptance criteria.",
+        "d": "This checks AC3. It is within the story."
+      }
+    },
+    {
+      "id": "ctfl-l17-q7",
+      "lo": "FL-4.5.3",
+      "k": "K3",
+      "stem": "User story: \"As a shopper, I want to apply a discount code at checkout, so that I pay less.\"\n\nAcceptance criterion (scenario-oriented): *Given* a cart total of 80 EUR *and* the valid code SAVE10, *When* the shopper applies the code, *Then* the total becomes 72 EUR.\n\nWhich test case BEST corresponds to this acceptance criterion?",
+      "options": {
+        "a": "Precondition: cart total 80 EUR. Input: apply code SAVE10. Expected postcondition: total 72 EUR.",
+        "b": "Precondition: cart total 80 EUR. Input: apply code SAVE10. Expected postcondition: total 70 EUR.",
+        "c": "Precondition: empty cart. Input: apply code SAVE10. Expected postcondition: error message.",
+        "d": "Precondition: cart total 80 EUR. Input: apply code EXPIRED5. Expected postcondition: total 80 EUR."
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "The test case expresses the criterion with its precondition (cart of 80 EUR), input (apply SAVE10) and postcondition (total 72 EUR), as ATDD recommends.",
+        "b": "The expected result contradicts the acceptance criterion, which states 72 EUR.",
+        "c": "This may be a useful negative test, but it does not correspond to the given criterion, and an empty cart is not mentioned in the story's criteria.",
+        "d": "This tests a different situation (an expired code) that is not described in the given criterion."
+      }
+    }
+  ]
+}

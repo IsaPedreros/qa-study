@@ -1,0 +1,139 @@
+{
+  "certification": "ctfl",
+  "lesson": 5,
+  "questions": [
+    {
+      "id": "ctfl-l5-q1",
+      "lo": "FL-1.5.1",
+      "k": "K2",
+      "stem": "According to the syllabus, which generic skill MAINLY increases the efficiency of testing, for example by using appropriate test tools?",
+      "options": {
+        "a": "Domain knowledge",
+        "b": "Technical knowledge",
+        "c": "Creativity",
+        "d": "Active listening"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Domain knowledge helps testers understand and communicate with end users and business representatives.",
+        "b": "The syllabus links technical knowledge to increasing the efficiency of testing, e.g., by using appropriate test tools.",
+        "c": "Creativity, together with analytical and critical thinking, increases the **effectiveness** of testing.",
+        "d": "Active listening is part of the communication skills needed to interact with stakeholders."
+      }
+    },
+    {
+      "id": "ctfl-l5-q2",
+      "lo": "FL-1.5.1",
+      "k": "K2",
+      "stem": "A developer reacts defensively when a tester reports several failures in a feature, saying that the tester is \"just trying to break things\". What is the MOST appropriate way for the tester to handle this?",
+      "options": {
+        "a": "Stop reporting minor failures to avoid further conflict",
+        "b": "Communicate information about the defects and failures in a constructive way",
+        "c": "Escalate every future defect directly to the developer's manager",
+        "d": "Report only failures found by automated tests, since they are objective"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Hiding information would undermine the purpose of testing (providing information to stakeholders).",
+        "b": "Testers are often the bearers of bad news, and test results may be perceived as criticism. The syllabus says that information about defects and failures should be communicated constructively.",
+        "c": "Escalating everything would make the relationship more adversarial. It is not what the syllabus recommends.",
+        "d": "Limiting reports to automated tests does not solve the communication problem and would hide relevant failures."
+      }
+    },
+    {
+      "id": "ctfl-l5-q3",
+      "lo": "FL-1.5.2",
+      "k": "K1",
+      "stem": "Which of the following is an advantage of the whole team approach?",
+      "options": {
+        "a": "It removes the need for testing skills in the team.",
+        "b": "It improves team dynamics and enhances communication and collaboration within the team.",
+        "c": "It makes the testers solely responsible for quality.",
+        "d": "It ensures the highest possible level of independence of testing."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Testing skills are still needed. Testers transfer testing knowledge to other team members.",
+        "b": "The whole team approach improves team dynamics, enhances communication and collaboration, and creates synergy.",
+        "c": "In the whole team approach, **everyone** is responsible for quality.",
+        "d": "Team members work closely together, which is the opposite of high independence. In some contexts, such as safety-critical ones, the whole team approach may not be appropriate for this reason."
+      }
+    },
+    {
+      "id": "ctfl-l5-q4",
+      "lo": "FL-1.5.2",
+      "k": "K1",
+      "stem": "In which situation might the whole team approach NOT be appropriate, according to the syllabus?",
+      "options": {
+        "a": "When the team members share the same virtual workspace",
+        "b": "When a high level of test independence is needed, for example in safety-critical situations",
+        "c": "When testers collaborate with business representatives on acceptance tests",
+        "d": "When developers and testers agree together on the test automation approach"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Sharing a workspace (physical or virtual) is part of the whole team approach.",
+        "b": "The syllabus states that, depending on the context, the whole team approach may not always be appropriate, e.g., in safety-critical situations where high independence may be needed.",
+        "c": "This is one of the ways testers contribute in a whole team approach.",
+        "d": "This is also one of the ways testers contribute in a whole team approach."
+      }
+    },
+    {
+      "id": "ctfl-l5-q5",
+      "lo": "FL-1.5.3",
+      "k": "K2",
+      "stem": "A mobile banking app is tested by a test team from another department of the same bank. According to the syllabus, what level of independence does this represent?",
+      "options": {
+        "a": "No independence",
+        "b": "Some independence",
+        "c": "High independence",
+        "d": "Very high independence"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "No independence means that the author tests their own work product.",
+        "b": "Some independence means testing by the author's peers from the same team.",
+        "c": "Testers from outside the author's team but within the organization provide high independence.",
+        "d": "Very high independence requires testers from outside the organization."
+      }
+    },
+    {
+      "id": "ctfl-l5-q6",
+      "lo": "FL-1.5.3",
+      "k": "K2",
+      "stem": "Which of the following is a DRAWBACK of independence of testing?",
+      "options": {
+        "a": "Independent testers recognize different kinds of failures than developers.",
+        "b": "Independent testers can challenge assumptions made during specification.",
+        "c": "Developers may lose a sense of responsibility for quality.",
+        "d": "Independent testers have different cognitive biases than the author."
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "This is a **benefit**: different backgrounds and perspectives help find different defects.",
+        "b": "This is a **benefit**: an independent tester can verify, challenge or disprove stakeholders' assumptions.",
+        "c": "The syllabus lists this as a drawback, together with isolation from the development team and being seen as a bottleneck.",
+        "d": "Different cognitive biases are the reason why independence makes testers more effective, so this is a benefit."
+      }
+    },
+    {
+      "id": "ctfl-l5-q7",
+      "lo": "FL-1.5.3",
+      "k": "K2",
+      "stem": "Which approach to independence of testing does the syllabus consider usually BEST for most projects?",
+      "options": {
+        "a": "All testing is done by testers from outside the organization.",
+        "b": "All testing is done by the developers, since they know the code best.",
+        "c": "Testing is carried out with multiple levels of independence, e.g., developers for component testing, the test team for system testing and business representatives for acceptance testing.",
+        "d": "Testing is done only by peers from the same team, to balance familiarity and independence."
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "Very high independence has drawbacks, such as isolation and communication problems. The syllabus recommends a mix.",
+        "b": "Developers can find many defects in their own code, but relying only on them gives no independence.",
+        "c": "The syllabus states that for most projects it is usually best to test with multiple levels of independence and gives this example.",
+        "d": "A single level of independence is not what the syllabus recommends."
+      }
+    }
+  ]
+}

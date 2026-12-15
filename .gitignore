@@ -1,0 +1,36 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables
+.env
+.env.production
+
+# Playwright MCP snapshots
+.playwright-mcp/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+
+# Source documents (syllabi, exam rules) are copyrighted by their owners:
+# keep them locally, never commit them. See sources/README.md.
+sources/*
+!sources/README.md
+
+# Article digests waiting for the author's permission: kept local only (also `draft: true`).
+# Remove a digest's two lines here once its author agrees to publication.
+src/content/docs/digests/harness-memory-loops-graphs.mdx
+src/data/questions/digests/harness-memory-loops-graphs.json
+src/content/docs/digests/harness-engineering-agent-teams.mdx
+src/data/questions/digests/harness-engineering-agent-teams.json

@@ -1,0 +1,177 @@
+{
+  "certification": "ctfl",
+  "lesson": 4,
+  "questions": [
+    {
+      "id": "ctfl-l4-q1",
+      "lo": "FL-1.4.1",
+      "k": "K2",
+      "stem": "In which test activity are test conditions defined and prioritized, taking the related risks into account?",
+      "options": {
+        "a": "Test planning",
+        "b": "Test analysis",
+        "c": "Test design",
+        "d": "Test implementation"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Test planning defines the test objectives and the approach, not the test conditions.",
+        "b": "Test analysis analyzes the test basis to identify testable features and defines and prioritizes the associated test conditions, taking risks into account. It answers \"what to test?\".",
+        "c": "Test design elaborates the test conditions (already defined) into test cases. It answers \"how to test?\".",
+        "d": "Test implementation creates the testware needed for execution, such as test procedures and test data."
+      }
+    },
+    {
+      "id": "ctfl-l4-q2",
+      "lo": "FL-1.4.1",
+      "k": "K2",
+      "stem": "A tester organizes test cases into test procedures, assembles them into test suites, arranges them in a test execution schedule and verifies that the test environment is set up correctly. Which test activity is the tester performing?",
+      "options": {
+        "a": "Test design",
+        "b": "Test implementation",
+        "c": "Test execution",
+        "d": "Test monitoring and test control"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Test design creates the test cases and **designs** the test environment, but it does not build the environment or create test procedures and suites.",
+        "b": "All the tasks described belong to test implementation: test procedures, test suites, the test execution schedule, and building and verifying the test environment.",
+        "c": "Test execution runs the tests and compares actual with expected results. The tasks described prepare for execution.",
+        "d": "Monitoring compares progress against the plan, and control takes corrective actions. Neither is described here."
+      }
+    },
+    {
+      "id": "ctfl-l4-q3",
+      "lo": "FL-1.4.1",
+      "k": "K2",
+      "stem": "Which of the following tasks is performed during test completion?",
+      "options": {
+        "a": "Comparing actual results with expected results and logging the test results",
+        "b": "Identifying coverage items and defining test data requirements",
+        "c": "Creating change requests or product backlog items for unresolved defects",
+        "d": "Comparing actual progress against the test plan"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "These are test execution tasks.",
+        "b": "These are test design tasks.",
+        "c": "In test completion, change requests or product backlog items are created for unresolved defects. Testware is archived, the environment is shut down, lessons learned are identified and a test completion report is created.",
+        "d": "This is test monitoring."
+      }
+    },
+    {
+      "id": "ctfl-l4-q4",
+      "lo": "FL-1.4.2",
+      "k": "K2",
+      "stem": "A team develops software for medical devices that must comply with strict legal regulations. How is this contextual factor MOST likely to influence the test process?",
+      "options": {
+        "a": "It will mainly influence the choice of programming language for the product.",
+        "b": "It will influence aspects such as the required level of coverage and the level of detail of the testware.",
+        "c": "It has no influence on testing, because test activities are the same in every context.",
+        "d": "It means that test planning can be skipped, because the regulations already define all tests."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "The question is about the influence on the test process, and the syllabus does not link regulations to the programming language.",
+        "b": "The business domain (criticality, legal regulations) is a contextual factor that influences issues such as the test strategy, test techniques, degree of automation, required coverage, level of detail of testware and test reporting.",
+        "c": "Testing is not performed in isolation. The way it is carried out depends on many contextual factors.",
+        "d": "Test planning is still needed: it decides which activities are included, how and when."
+      }
+    },
+    {
+      "id": "ctfl-l4-q5",
+      "lo": "FL-1.4.3",
+      "k": "K2",
+      "stem": "Which of the following work products is typically produced during test design?",
+      "options": {
+        "a": "Test logs",
+        "b": "Test charters",
+        "c": "Test execution schedule",
+        "d": "Risk register"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Test logs are test execution work products.",
+        "b": "Test design work products include (prioritized) test cases, test charters, coverage items, test data requirements and test environment requirements.",
+        "c": "The test execution schedule is a test implementation work product.",
+        "d": "The risk register is a test planning work product (often part of the test plan)."
+      }
+    },
+    {
+      "id": "ctfl-l4-q6",
+      "lo": "FL-1.4.3",
+      "k": "K2",
+      "stem": "A team creates stubs and drivers so that a component can be executed in isolation. To which test activity do these work products belong?",
+      "options": {
+        "a": "Test analysis",
+        "b": "Test design",
+        "c": "Test implementation",
+        "d": "Test completion"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "Test analysis produces test conditions and defect reports about the test basis.",
+        "b": "Test design produces test environment **requirements**, not the actual environment items.",
+        "c": "Stubs, drivers, simulators and service virtualizations are test environment items, which are test implementation work products.",
+        "d": "Test completion produces the test completion report, lessons learned, action items and change requests."
+      }
+    },
+    {
+      "id": "ctfl-l4-q7",
+      "lo": "FL-1.4.4",
+      "k": "K2",
+      "stem": "A test manager has established traceability between test results and the identified product risks. What does this traceability MAINLY allow the test manager to do?",
+      "options": {
+        "a": "Evaluate the level of residual risk in the test object",
+        "b": "Prove that the test object contains no defects",
+        "c": "Remove the need to define coverage criteria",
+        "d": "Automatically fix the defects related to each risk"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "The syllabus gives this example: traceability of test results to risks can be used to evaluate the level of residual risk in a test object.",
+        "b": "No testing activity can prove the absence of defects.",
+        "c": "Traceability supports coverage evaluation, and it is very useful if measurable coverage criteria are defined. It does not replace them.",
+        "d": "Traceability provides information. Fixing defects is debugging."
+      }
+    },
+    {
+      "id": "ctfl-l4-q8",
+      "lo": "FL-1.4.4",
+      "k": "K2",
+      "stem": "A requirement is about to change. Which benefit of good traceability is MOST relevant in this situation?",
+      "options": {
+        "a": "It makes it possible to determine the impact of the change on test cases and other testware.",
+        "b": "It guarantees that the change will not introduce new defects.",
+        "c": "It makes regression testing unnecessary after the change.",
+        "d": "It shortens the time needed for test execution."
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "Good traceability makes it possible to determine the impact of changes, for example which test cases relate to the changed requirement.",
+        "b": "Traceability cannot guarantee anything about new defects.",
+        "c": "Traceability helps decide **what** to retest, but it does not remove the need for regression testing.",
+        "d": "Execution time is not one of the benefits of traceability described in the syllabus."
+      }
+    },
+    {
+      "id": "ctfl-l4-q9",
+      "lo": "FL-1.4.5",
+      "k": "K2",
+      "stem": "Which statement about the roles in testing is CORRECT?",
+      "options": {
+        "a": "The testing role is mainly focused on test planning, test monitoring, test control and test completion.",
+        "b": "The test management role can only be performed by a person with the job title \"Test Manager\".",
+        "c": "One person can take on the testing role and the test management role at the same time.",
+        "d": "In Agile software development, the test management role does not exist."
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "These activities are the main focus of the **test management** role. The testing role focuses on analysis, design, implementation and execution.",
+        "b": "The test management role can be performed by a team leader, a test manager, a development manager, etc.",
+        "c": "The syllabus explicitly states that one person can take on both roles at the same time.",
+        "d": "In Agile, some test management tasks may be handled by the Agile team, but the role still exists."
+      }
+    }
+  ]
+}

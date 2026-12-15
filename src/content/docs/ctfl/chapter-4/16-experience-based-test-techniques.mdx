@@ -1,0 +1,152 @@
+---
+title: 'Lesson 16 — Experience-Based Test Techniques'
+description: Error guessing and fault attacks, exploratory testing and session-based testing, and checklist-based testing.
+sidebar:
+  label: '16. Experience-based techniques'
+  order: 16
+lesson:
+  certification: ctfl
+  number: 16
+  chapter: 4
+  los: ['FL-4.4.1', 'FL-4.4.2', 'FL-4.4.3']
+  sections: ['4.4']
+  minutes: 30
+  keywords:
+    - experience-based test technique
+    - error guessing
+    - exploratory testing
+    - checklist-based testing
+---
+
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Experienced testers know where software tends to break. **Experience-based techniques** turn that knowledge into tests:
+
+- **Error guessing:** "this kind of form usually fails with empty input, so let's try that."
+- **Exploratory testing:** learn the system while you test it, designing and running tests on the fly.
+- **Checklist-based testing:** follow a list of things worth checking, built from experience.
+
+These techniques find defects that systematic techniques can miss. They **complement** black-box and white-box techniques rather than replacing them.
+
+## 4.4 Experience-based test techniques
+
+Commonly used experience-based test techniques:
+
+- error guessing
+- exploratory testing
+- checklist-based testing
+
+### 4.4.1 Error guessing
+
+**Error guessing** anticipates the occurrence of **errors, defects and failures**, based on the tester's knowledge of:
+
+- **how the application has worked in the past**,
+- the **types of errors developers tend to make** and the defects that result from them,
+- the **types of failures that have occurred in other, similar applications**.
+
+Errors, defects and failures may in general be related to:
+
+| Area | Examples |
+|---|---|
+| **Input** | Correct input not accepted, parameters wrong or missing |
+| **Output** | Wrong format, wrong result |
+| **Logic** | Missing cases, wrong operator |
+| **Computation** | Incorrect operand, wrong computation |
+| **Interfaces** | Parameter mismatch, incompatible types |
+| **Data** | Incorrect initialization, wrong type |
+
+#### Fault attacks
+
+**Fault attacks** are a way to implement error guessing:
+
+1. Create or acquire a **list of possible errors, defects and failures**.
+2. Design tests that will **identify defects** associated with the errors, **expose the defects** or **cause the failures**.
+
+These lists can be built from **experience**, **defect and failure data**, or **common knowledge about why software fails**.
+
+### 4.4.2 Exploratory testing
+
+In **exploratory testing**, tests are **simultaneously designed, executed and evaluated** while the tester **learns about the test object**. It is used to:
+
+- learn more about the test object,
+- explore it more deeply with focused tests,
+- create tests for **untested areas**.
+
+#### Session-based testing
+
+Exploratory testing is sometimes structured with **session-based testing**:
+
+| Element | Description |
+|---|---|
+| **Time box** | Testing is performed within a **defined time box** |
+| **Test charter** | Contains **test objectives** that guide the testing |
+| **Debriefing** | The session is usually followed by a discussion between the tester and **stakeholders interested in the results** |
+| Test objectives | May be treated as **high-level test conditions** |
+| Coverage items | Identified and exercised **during** the session |
+| **Test session sheets** | May be used to document the **steps followed** and the **discoveries made** |
+
+#### When it is useful
+
+- When there are **few or inadequate specifications**.
+- When there is **significant time pressure** on testing.
+- To **complement** other, more formal test techniques.
+
+It is **more effective** when the tester is **experienced**, has **domain knowledge** and has a high degree of essential skills, such as **analytical skills, curiosity and creativeness**. Exploratory testing can **incorporate other test techniques**, e.g., equivalence partitioning.
+
+:::caution[Exam pitfall: exploratory ≠ unstructured]
+Exploratory testing **can be structured** (session-based: time box, charter, debriefing, session sheets) and **can use formal techniques** like EP. Options claiming it is "random", "undocumented" or "cannot use other techniques" are wrong.
+:::
+
+### 4.4.3 Checklist-based testing
+
+In **checklist-based testing**, the tester designs, implements and executes tests to cover **test conditions from a checklist**.
+
+**Building checklists:**
+
+- Checklists can be based on **experience**, **knowledge of what is important for the user**, or **an understanding of why and how software fails**.
+- They should **NOT** contain:
+  - items that can be **checked automatically**,
+  - items better suited as **entry criteria or exit criteria**,
+  - items that are **too general**.
+- Items are often phrased as a **question**. It should be possible to check each item **separately and directly**.
+- Items may refer to **requirements**, **graphical interface properties**, **quality characteristics** or other forms of test conditions.
+- Checklists can support various test types, including **functional and non-functional** testing (e.g., **10 heuristics for usability testing**).
+
+**Maintaining checklists:**
+
+- Some entries become **less effective over time**, because developers learn to avoid the same errors.
+- **New entries** may be needed to reflect newly found **high-severity defects**.
+- So checklists should be **regularly updated based on defect analysis**, but should not become **too long**.
+
+**Effect on testing:**
+
+- Without detailed test cases, checklist-based testing provides **guidelines** and **some degree of consistency**.
+- With **high-level** checklists, some **variability** in actual testing is likely, which gives **potentially greater coverage but less repeatability**.
+
+### Comparison
+
+| | Error guessing | Exploratory testing | Checklist-based testing |
+|---|---|---|---|
+| Based on | Knowledge of past behavior, typical developer errors, failures in similar applications | Learning about the test object while testing | Test conditions in a checklist |
+| Structured form | **Fault attacks** (list of possible errors, defects and failures) | **Session-based testing** (time box, charter, debriefing) | The checklist itself (questions checked separately and directly) |
+| Particularly useful when | Typical errors are known | Specifications are poor, time is short, or to complement formal techniques | Detailed test cases are missing but some consistency is needed |
+
+## Key takeaways
+
+- **Error guessing** anticipates errors, defects and failures from experience. **Fault attacks** are a structured way to do it, using a list of possible errors, defects and failures.
+- **Exploratory testing** designs, executes and evaluates tests **simultaneously** while learning. **Session-based testing** adds a **time box**, a **test charter** and a **debriefing**.
+- Exploratory testing is useful with **poor specifications** or **time pressure**, and works best with skilled, experienced testers.
+- **Checklist-based testing** covers test conditions from a checklist. Items should be **checkable separately and directly**, not automatable, not entry or exit criteria, and not too general. Update checklists through **defect analysis**.
+- High-level checklists give **more coverage but less repeatability**.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-16" />
+
+<LessonComplete />

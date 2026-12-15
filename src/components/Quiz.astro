@@ -1,0 +1,400 @@
+---
+/**
+ * Interactive practice questions for one lesson.
+ * Usage in MDX: <Quiz set="ctfl/lesson-11" />
+ * Questions live in src/data/questions/<set>.json and are validated by src/content.config.ts.
+ * Answers are stored in localStorage only (no backend).
+ *
+ * Flow: the reader picks an option -> the options are colored and a short verdict appears ->
+ * an "explanation" toggle reveals the rationale inside each option card.
+ */
+import { getEntry } from 'astro:content';
+import { Icon } from '@astrojs/starlight/components';
+import { renderBlocks, renderInline } from '../lib/mini-markdown';
+import { getLearningObjective, quizStorageKey } from '../lib/certifications';
+import { displayOrder, targetPositions } from '../lib/option-order';
+
+interface Props {
+	set: string;
+}
+
+const { set } = Astro.props;
+const entry = await getEntry('questions', set);
+if (!entry) throw new Error(`<Quiz />: question set "${set}" not found in src/data/questions`);
+
+const { certification, questions } = entry.data;
+const countWords = ['ZERO', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'];
+// Spread correct answers evenly over the displayed letters within this lesson
+const targets = targetPositions(set, questions.length);
+---
+
+<div class="quiz not-content" data-quiz data-storage-key={quizStorageKey(set)}>
+	<ol class="quiz-list">
+		{
+			questions.map((q, i) => {
+				// Certification questions trace to a learning objective; digest questions to a key idea
+				const lo = certification && q.lo ? getLearningObjective(certification, q.lo) : undefined;
+				return (
+					<li class="quiz-q" data-qid={q.id} data-answer={q.answer.join(',')}>
+						<p class="quiz-meta">
+							<strong>Question {i + 1}</strong>
+							{lo ? (
+								<span title={lo.text}>
+									{q.lo} ({q.k})
+								</span>
+							) : (
+								q.idea && <span>Key idea {q.idea}</span>
+							)}
+						</p>
+						<div class="quiz-stem" set:html={renderBlocks(q.stem)} />
+						<p class="quiz-instruction">
+							Select {countWords[q.answer.length]} option{q.answer.length > 1 ? 's' : ''}.
+						</p>
+						<div class="quiz-options" role="group" aria-label={`Options for question ${i + 1}`}>
+							{displayOrder(q.id, q.options, q.answer, targets[i]).map(({ key, label, text }) => {
+								const correct = q.answer.includes(key as (typeof q.answer)[number]);
+								return (
+									<div class="quiz-option" data-key={key} data-label={label}>
+										<button type="button" class="quiz-option-btn" aria-pressed="false">
+											<span class="quiz-key">{label})</span>
+											<span class="quiz-text" set:html={renderInline(text)} />
+											<span class="quiz-mark" aria-hidden="true">
+												{correct ? '✓' : '✗'}
+											</span>
+										</button>
+										<p class="quiz-why" hidden>
+											<strong class={correct ? 'is-correct' : 'is-incorrect'}>
+												{correct ? 'Correct:' : 'Incorrect:'}
+											</strong>{' '}
+											<span set:html={renderInline(q.rationale[key as keyof typeof q.rationale] ?? '')} />
+										</p>
+									</div>
+								);
+							})}
+						</div>
+						<div class="quiz-feedback" hidden>
+							<p class="quiz-verdict" aria-live="polite" />
+							<button type="button" class="quiz-explain-toggle" aria-expanded="false">
+								<Icon name="open-book" size="1.1em" />
+								<span data-explain-label>Show explanation</span>
+								<Icon name="down-caret" size="1.1em" class="quiz-caret" />
+							</button>
+						</div>
+					</li>
+				);
+			})
+		}
+	</ol>
+	<div class="quiz-summary">
+		<p>
+			Score: <strong data-quiz-score>0</strong> / {questions.length} correct ·
+			<span data-quiz-answered>0</span> answered
+		</p>
+		<button type="button" class="quiz-reset" data-quiz-reset>Reset answers</button>
+	</div>
+</div>
+
+<script>
+	type Saved = Record<string, string[]>;
+
+	function setupQuiz(root: HTMLElement) {
+		const storageKey = root.dataset.storageKey!;
+		const items = Array.from(root.querySelectorAll<HTMLElement>('.quiz-q'));
+		const scoreEl = root.querySelector<HTMLElement>('[data-quiz-score]')!;
+		const answeredEl = root.querySelector<HTMLElement>('[data-quiz-answered]')!;
+
+		const load = (): Saved => {
+			try {
+				return JSON.parse(localStorage.getItem(storageKey) ?? '{}');
+			} catch {
+				return {};
+			}
+		};
+		let saved = load();
+		const persist = () => localStorage.setItem(storageKey, JSON.stringify(saved));
+
+		const answerOf = (item: HTMLElement) => item.dataset.answer!.split(',');
+		const isCorrect = (item: HTMLElement, chosen: string[]) => {
+			const answer = answerOf(item);
+			return chosen.length === answer.length && answer.every((a) => chosen.includes(a));
+		};
+		const optionsOf = (item: HTMLElement) => Array.from(item.querySelectorAll<HTMLElement>('.quiz-option'));
+
+		function updateSummary() {
+			let score = 0;
+			let answered = 0;
+			for (const item of items) {
+				const chosen = saved[item.dataset.qid!];
+				if (chosen && chosen.length === answerOf(item).length) {
+					answered++;
+					if (isCorrect(item, chosen)) score++;
+				}
+			}
+			scoreEl.textContent = String(score);
+			answeredEl.textContent = String(answered);
+		}
+
+		function setExplanation(item: HTMLElement, open: boolean) {
+			const toggle = item.querySelector<HTMLButtonElement>('.quiz-explain-toggle')!;
+			toggle.setAttribute('aria-expanded', String(open));
+			toggle.querySelector('[data-explain-label]')!.textContent = open ? 'Hide explanation' : 'Show explanation';
+			item.querySelectorAll<HTMLElement>('.quiz-why').forEach((p) => (p.hidden = !open));
+		}
+
+		function reveal(item: HTMLElement, chosen: string[]) {
+			const answer = answerOf(item);
+			for (const option of optionsOf(item)) {
+				const key = option.dataset.key!;
+				const btn = option.querySelector('button')!;
+				btn.disabled = true;
+				btn.setAttribute('aria-pressed', String(chosen.includes(key)));
+				option.classList.toggle('is-selected', chosen.includes(key));
+				option.classList.toggle('is-correct', answer.includes(key));
+				option.classList.toggle('is-wrong', chosen.includes(key) && !answer.includes(key));
+			}
+			const ok = isCorrect(item, chosen);
+			const verdict = item.querySelector<HTMLElement>('.quiz-verdict')!;
+			// Show the displayed letters (options are reordered per question), in display order
+			const answerText = optionsOf(item)
+				.filter((o) => answer.includes(o.dataset.key!))
+				.map((o) => o.dataset.label)
+				.join(' and ');
+			verdict.textContent = ok ? '✓ Correct!' : `✗ Not quite. The correct answer is ${answerText}.`;
+			verdict.className = `quiz-verdict ${ok ? 'is-correct' : 'is-incorrect'}`;
+			item.querySelector<HTMLElement>('.quiz-feedback')!.hidden = false;
+			item.classList.add('is-answered');
+			setExplanation(item, false);
+		}
+
+		function resetItem(item: HTMLElement) {
+			item.classList.remove('is-answered');
+			item.querySelector<HTMLElement>('.quiz-feedback')!.hidden = true;
+			setExplanation(item, false);
+			for (const option of optionsOf(item)) {
+				option.classList.remove('is-selected', 'is-correct', 'is-wrong');
+				const btn = option.querySelector('button')!;
+				btn.disabled = false;
+				btn.setAttribute('aria-pressed', 'false');
+			}
+		}
+
+		for (const item of items) {
+			const qid = item.dataset.qid!;
+			const required = answerOf(item).length;
+			const previous = saved[qid];
+			if (previous && previous.length === required) reveal(item, previous);
+
+			for (const option of optionsOf(item)) {
+				const btn = option.querySelector('button')!;
+				btn.addEventListener('click', () => {
+					if (item.classList.contains('is-answered')) return;
+					const key = option.dataset.key!;
+					const chosen = new Set(saved[qid] ?? []);
+					if (chosen.has(key)) chosen.delete(key);
+					else chosen.add(key);
+					saved[qid] = [...chosen];
+					option.classList.toggle('is-selected', chosen.has(key));
+					btn.setAttribute('aria-pressed', String(chosen.has(key)));
+					if (chosen.size === required) reveal(item, saved[qid]);
+					persist();
+					updateSummary();
+				});
+			}
+
+			item.querySelector('.quiz-explain-toggle')!.addEventListener('click', (e) => {
+				const open = (e.currentTarget as HTMLElement).getAttribute('aria-expanded') !== 'true';
+				setExplanation(item, open);
+			});
+		}
+
+		root.querySelector('[data-quiz-reset]')!.addEventListener('click', () => {
+			saved = {};
+			localStorage.removeItem(storageKey);
+			items.forEach(resetItem);
+			updateSummary();
+		});
+
+		updateSummary();
+	}
+
+	document.querySelectorAll<HTMLElement>('[data-quiz]').forEach(setupQuiz);
+</script>
+
+<style>
+	.quiz-list {
+		list-style: none;
+		padding: 0;
+		margin: 1rem 0;
+		display: grid;
+		gap: 1.5rem;
+	}
+	.quiz-q {
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 1rem 1.25rem;
+	}
+	.quiz-meta {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+		margin: 0 0 0.5rem;
+	}
+	.quiz-stem :global(p),
+	.quiz-stem :global(ul) {
+		margin: 0 0 0.6rem;
+	}
+	.quiz-instruction {
+		font-size: var(--sl-text-sm);
+		font-style: italic;
+		margin: 0.25rem 0 0.6rem;
+	}
+	.quiz-options {
+		display: grid;
+		gap: 0.5rem;
+	}
+
+	/* Option card: the button is the clickable header, the rationale sits underneath. */
+	.quiz-option {
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.4rem;
+		overflow: hidden;
+	}
+	.quiz-option-btn {
+		display: flex;
+		align-items: baseline;
+		gap: 0.6rem;
+		width: 100%;
+		text-align: start;
+		font: inherit;
+		color: inherit;
+		background: transparent;
+		border: 0;
+		padding: 0.6rem 0.8rem;
+		cursor: pointer;
+	}
+	.quiz-option-btn:focus-visible {
+		outline: 2px solid var(--sl-color-accent);
+		outline-offset: -2px;
+	}
+	.quiz-option-btn:disabled {
+		cursor: default;
+	}
+	.quiz-option:has(.quiz-option-btn:hover:not(:disabled)) {
+		border-color: var(--sl-color-accent);
+	}
+	.quiz-option.is-selected {
+		border-color: var(--sl-color-accent);
+		background: var(--sl-color-accent-low);
+	}
+	.quiz-option.is-correct {
+		border-color: var(--sl-color-green);
+		background: var(--sl-color-green-low);
+	}
+	.quiz-option.is-wrong {
+		border-color: var(--sl-color-red);
+		background: var(--sl-color-red-low);
+	}
+	.quiz-key {
+		font-weight: 700;
+	}
+	.quiz-text {
+		flex: 1;
+	}
+	.quiz-mark {
+		display: none;
+		font-weight: 700;
+	}
+	.quiz-option.is-correct .quiz-mark,
+	.quiz-option.is-wrong .quiz-mark {
+		display: inline;
+	}
+	.quiz-option.is-correct .quiz-mark {
+		color: var(--sl-color-green-high);
+	}
+	.quiz-option.is-wrong .quiz-mark {
+		color: var(--sl-color-red-high);
+	}
+	.quiz-why {
+		margin: 0;
+		padding: 0.5rem 0.8rem 0.6rem 2.3rem;
+		border-top: 1px dashed var(--sl-color-gray-5);
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+	}
+	.quiz-option.is-correct .quiz-why,
+	.quiz-option.is-wrong .quiz-why {
+		color: var(--sl-color-white);
+	}
+
+	.quiz-feedback {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 0.5rem 1rem;
+		margin-top: 0.75rem;
+	}
+	.quiz-feedback[hidden] {
+		display: none;
+	}
+	.quiz-verdict {
+		font-weight: 700;
+		margin: 0;
+	}
+	.quiz-verdict.is-correct,
+	.quiz-why .is-correct {
+		color: var(--sl-color-green-high);
+	}
+	.quiz-verdict.is-incorrect,
+	.quiz-why .is-incorrect {
+		color: var(--sl-color-red-high);
+	}
+	.quiz-explain-toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font: inherit;
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+		color: var(--sl-color-accent-high);
+		background: transparent;
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 999px;
+		padding: 0.3rem 0.9rem;
+		cursor: pointer;
+	}
+	.quiz-explain-toggle:hover {
+		background: var(--sl-color-accent-low);
+	}
+	.quiz-explain-toggle :global(.quiz-caret) {
+		transition: transform 0.15s ease;
+	}
+	.quiz-explain-toggle[aria-expanded='true'] :global(.quiz-caret) {
+		transform: rotate(180deg);
+	}
+
+	.quiz-summary {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		border-top: 1px solid var(--sl-color-gray-5);
+		padding-top: 0.75rem;
+	}
+	.quiz-summary p {
+		margin: 0;
+	}
+	.quiz-reset {
+		font: inherit;
+		font-size: var(--sl-text-sm);
+		color: inherit;
+		background: transparent;
+		border: 1px solid var(--sl-color-gray-4);
+		border-radius: 0.4rem;
+		padding: 0.3rem 0.8rem;
+		cursor: pointer;
+	}
+</style>

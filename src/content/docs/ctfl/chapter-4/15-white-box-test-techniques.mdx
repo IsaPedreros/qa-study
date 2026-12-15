@@ -1,0 +1,138 @@
+---
+title: 'Lesson 15 — White-Box Test Techniques'
+description: Statement testing and statement coverage, branch testing and branch coverage, and the strengths and weaknesses of white-box testing.
+sidebar:
+  label: '15. White-box techniques'
+  order: 15
+lesson:
+  certification: ctfl
+  number: 15
+  chapter: 4
+  los: ['FL-4.3.1', 'FL-4.3.2', 'FL-4.3.3']
+  sections: ['4.3']
+  minutes: 35
+  keywords:
+    - white-box test technique
+    - statement coverage
+    - branch coverage
+    - coverage
+    - coverage item
+---
+
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Black-box techniques look at what the software **should** do. **White-box techniques** look at the **code itself** and ask: "which parts of the code have our tests actually run?"
+
+The syllabus covers the two simplest code-based techniques:
+
+- **Statement testing:** run every executable statement at least once.
+- **Branch testing:** take every branch, for example both the *true* and the *false* outcome of each `if`. It is stronger than statement testing.
+
+These LOs are **K2** (explain), not K3. You need to understand what each coverage means and how they relate, but you won't be asked to compute complex control flow graphs.
+
+## 4.3 White-box test techniques
+
+Because of their **popularity and simplicity**, the syllabus focuses on two **code-related** white-box techniques:
+
+- **statement testing**
+- **branch testing**
+
+More rigorous white-box techniques exist, used in safety-critical, mission-critical or high-integrity environments. There are also white-box techniques for higher test levels (e.g., API testing) or with coverage not related to code (e.g., neuron coverage in neural network testing). **These are not covered by the syllabus.**
+
+### 4.3.1 Statement testing and statement coverage
+
+- **Coverage items:** **executable statements**.
+- **Aim:** design test cases that exercise statements until an **acceptable level of coverage** is reached.
+- **Coverage** = statements exercised ÷ total executable statements × 100%.
+
+**What 100% statement coverage gives you:**
+
+- Every executable statement has been exercised **at least once**.
+- So every statement **with a defect** will be executed, which **may** cause a failure that shows the defect.
+
+**What it does NOT guarantee:**
+
+- Exercising a statement **will not detect defects in all cases**. For example, it may miss **data-dependent defects**, such as a division by zero that only fails when the denominator is zero.
+- It does **not ensure that all the decision logic has been tested**. For example, it may not exercise all **branches**.
+
+### 4.3.2 Branch testing and branch coverage
+
+- A **branch** is a **transfer of control between two nodes in the control flow graph**. The graph shows the possible sequences in which source code statements are executed.
+- A transfer of control can be **unconditional** (straight-line code) or **conditional** (a decision outcome).
+- **Coverage items:** **branches**.
+- **Coverage** = branches exercised ÷ total branches × 100%.
+
+**100% branch coverage** means that **all branches**, unconditional **and conditional**, are exercised. Conditional branches typically correspond to:
+
+- the **true or false** outcome of an `if...then` decision,
+- an **outcome of a switch/case** statement,
+- a decision to **exit or continue a loop**.
+
+**Limitation:** exercising a branch will not detect defects in all cases. For example, it may miss defects that require the **execution of a specific path** through the code.
+
+**Branch coverage subsumes statement coverage.** Any set of test cases that achieves **100% branch coverage also achieves 100% statement coverage**, but **not vice versa**.
+
+:::caution[Exam pitfalls]
+- **The direction of subsumption.** 100% branch ⇒ 100% statement. 100% statement does **not** imply 100% branch.
+- **"100% coverage = no defects" is always wrong.** Even 100% branch coverage can miss data-dependent and path-dependent defects.
+- **Branches include unconditional ones.** The syllabus counts both conditional and unconditional transfers of control.
+:::
+
+### Illustration: statement vs. branch coverage
+
+```js
+function shippingCost(total, express) {
+  let cost = 5;            // S1
+  if (total >= 100) {      // S2 (decision D1)
+    cost = 0;              // S3
+  }
+  if (express) {           // S4 (decision D2)
+    cost = cost + 10;      // S5
+  }
+  return cost;             // S6
+}
+```
+
+| Test cases | Statements exercised | Statement coverage | Decision outcomes exercised |
+|---|---|---|---|
+| TC1: total = 150, express = true | S1–S6 | **100%** (6/6) | D1 true, D2 true |
+| TC2: total = 50, express = false | S1, S2, S4, S6 | 67% (4/6) | D1 false, D2 false |
+| **TC1 + TC2** | S1–S6 | **100%** | **All true and false outcomes** |
+
+- **TC1 alone** already reaches **100% statement coverage**, but it never takes the *false* outcome of D1 or D2. If the code behaved wrongly when the order is under 100, TC1 would never show it.
+- **TC1 + TC2** exercise **every branch**, so together they achieve **100% branch coverage**, and therefore also 100% statement coverage.
+
+### 4.3.3 The value of white-box testing
+
+| Strength | Weakness |
+|---|---|
+| The **entire software implementation** is taken into account, which helps detect defects **even when the specification is vague, outdated or incomplete** | If the software **does not implement one or more requirements**, white-box testing **may not detect the resulting defects of omission** |
+
+More benefits:
+
+- White-box techniques can be used in **static testing**, e.g., during **dry runs of code**. They are well suited to reviewing **code not yet ready for execution**, **pseudocode** and other high-level or top-down logic that can be modeled with a **control flow graph**.
+- **Black-box testing alone does not measure actual code coverage.** White-box coverage measures provide an **objective measurement of coverage** and the information needed to **generate additional tests** that increase coverage, and so **increase confidence in the code**.
+
+:::tip[Memory hook]
+White-box testing can only test **what is there**. Missing code (a requirement nobody implemented) leaves no statement or branch to cover. That is why black-box and white-box testing complement each other.
+:::
+
+## Key takeaways
+
+- **Statement testing:** coverage items = **executable statements**. 100% means every statement ran at least once, but it may miss **data-dependent defects** and untested **decision logic**.
+- **Branch testing:** coverage items = **branches** (conditional and unconditional transfers of control). 100% means every branch was taken, but it may miss **path-specific** defects.
+- **Branch coverage subsumes statement coverage**, not vice versa.
+- Strength: covers the whole implementation, even with poor specifications. Weakness: cannot find **defects of omission**.
+- White-box techniques also work in **static testing** and give an **objective coverage measure**.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-15" />
+
+<LessonComplete />

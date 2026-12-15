@@ -1,0 +1,41 @@
+---
+/**
+ * "Source & credit" block shown at the end of every article digest.
+ * Digests are our own notes about someone else's work: always credit the author and link the original.
+ */
+const digest = Astro.locals.starlightRoute.entry.data.digest;
+if (!digest) throw new Error(`<DigestSource /> used on a page without "digest" frontmatter`);
+const { source } = digest;
+const published = source.published.toLocaleDateString('en-GB', {
+	day: 'numeric',
+	month: 'long',
+	year: 'numeric',
+	timeZone: 'UTC',
+});
+---
+
+<aside class="digest-source not-content" aria-label="Source and credit">
+	<p>
+		<strong>Original article:</strong>
+		<a href={source.url} rel="noopener noreferrer" target="_blank">{source.title}</a>, by {source.author}
+		{source.handle && ` (${source.handle})`}, {source.platform}, {published}.
+	</p>
+	<p>
+		This page contains our own study notes and practice questions about the article. It is not the article
+		itself and does not replace it. All credit for the original ideas goes to the author. Read the original for
+		the full argument and context.
+	</p>
+</aside>
+
+<style>
+	.digest-source {
+		font-size: var(--sl-text-sm);
+		border-top: 1px solid var(--sl-color-gray-5);
+		margin-top: 2.5rem;
+		padding-top: 1rem;
+		color: var(--sl-color-gray-2);
+	}
+	.digest-source p {
+		margin: 0 0 0.5rem;
+	}
+</style>

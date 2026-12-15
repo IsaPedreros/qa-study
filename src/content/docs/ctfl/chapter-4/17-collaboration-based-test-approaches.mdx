@@ -1,0 +1,172 @@
+---
+title: 'Lesson 17 — Collaboration-Based Test Approaches'
+description: Collaborative user story writing (3 C's, INVEST), acceptance criteria formats, and how to use acceptance test-driven development (ATDD) to derive test cases.
+sidebar:
+  label: '17. Collaboration-based approaches'
+  order: 17
+lesson:
+  certification: ctfl
+  number: 17
+  chapter: 4
+  los: ['FL-4.5.1', 'FL-4.5.2', 'FL-4.5.3']
+  sections: ['4.5']
+  minutes: 40
+  keywords:
+    - collaboration-based test approach
+    - acceptance criteria
+    - acceptance test-driven development
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+The techniques in the previous lessons are about **finding** defects. **Collaboration-based approaches** also try to **avoid** them in the first place, by getting business, development and testing to agree on what should be built **before** it is built.
+
+This lesson covers three steps that build on each other:
+
+1. **Writing user stories together**, so everyone shares the same vision.
+2. **Writing acceptance criteria**: the conditions a story must meet to be accepted.
+3. **ATDD**: turning those criteria into test cases **before** the code is written. This part is **K3**, so you must be able to derive test cases from a story.
+
+## 4.5 Collaboration-based test approaches
+
+Each technique in sections 4.2–4.4 has a particular objective with respect to **defect detection**. Collaboration-based approaches focus **also on defect avoidance** through **collaboration and communication**.
+
+### 4.5.1 Collaborative user story writing
+
+A **user story** represents a feature that will be **valuable to a user or purchaser** of a system.
+
+**The 3 C's** (the three critical aspects of a user story):
+
+| C | Meaning |
+|---|---|
+| **Card** | The **medium** describing the story (e.g., an index card, an entry in an electronic board) |
+| **Conversation** | Explains **how the software will be used** (documented or verbal) |
+| **Confirmation** | The **acceptance criteria** |
+
+**Most common format:**
+
+> As a **[role]**, I want **[goal to be accomplished]**, so that I can **[resulting business value for the role]**
+
+followed by the acceptance criteria.
+
+**Collaborative authorship** can use techniques such as **brainstorming** and **mind mapping**. It gives the team a **shared vision** of what should be delivered, by taking into account **three perspectives: business, development and testing**.
+
+**Good user stories are INVEST:**
+
+| Letter | Quality |
+|---|---|
+| **I** | Independent |
+| **N** | Negotiable |
+| **V** | Valuable |
+| **E** | Estimable |
+| **S** | Small |
+| **T** | Testable |
+
+If a stakeholder **does not know how to test** a user story, this may mean that:
+
+- the story is **not clear enough**, or
+- it does **not reflect something valuable** to them, or
+- the stakeholder simply **needs help in testing**.
+
+### 4.5.2 Acceptance criteria
+
+**Acceptance criteria** are the **conditions that an implementation of the user story must meet to be accepted** by stakeholders. They can be viewed as the **test conditions** that the tests should exercise. They are usually a **result of the Conversation**.
+
+**Acceptance criteria are used to:**
+
+- define the **scope** of the user story,
+- reach **consensus** among stakeholders,
+- describe both **positive and negative scenarios**,
+- serve as a **basis for user story acceptance testing** (ATDD),
+- allow accurate **planning and estimation**.
+
+**The two most common formats:**
+
+| Format | Example |
+|---|---|
+| **Scenario-oriented** | **Given/When/Then** format, as used in BDD |
+| **Rule-oriented** | **Bullet point verification list**, or **tabulated input-output mapping** |
+
+Teams may use **another, custom format**, as long as the acceptance criteria are **well-defined and unambiguous**.
+
+### 4.5.3 Acceptance test-driven development (ATDD)
+
+ATDD is a **test-first** approach: test cases are created **before implementing the user story**, by team members with **different perspectives** (e.g., customers, developers, testers). Test cases may be **manual or automated**.
+
+**The process:**
+
+1. **Specification workshop.** The user story and its acceptance criteria (if not yet defined) are **analyzed, discussed and written** by the team. **Incompleteness, ambiguities or defects** in the story are resolved here.
+2. **Create the test cases.** This can be done by the **whole team or by the tester individually**. The test cases are **based on the acceptance criteria** and can be seen as **examples** of how the software works. Since examples and tests are the same, the terms are often used **interchangeably**. Test techniques from sections 4.2–4.4 may be applied.
+
+**Order of test cases:**
+
+| Order | Type | Description |
+|---|---|---|
+| 1st | **Positive** tests | Confirm correct behavior **without exceptions or error conditions**: the sequence of activities when everything goes as expected |
+| 2nd | **Negative** tests | Error conditions and exceptions |
+| 3rd | **Non-functional** quality characteristics | E.g., performance efficiency, usability |
+
+**Rules for ATDD test cases:**
+
+- Express them in a way that **stakeholders understand**, typically natural-language sentences with the necessary **preconditions** (if any), **inputs** and **postconditions**.
+- They must **cover all the characteristics** of the user story and **should not go beyond the story**. The acceptance criteria may detail some of the issues described in the story.
+- **No two test cases should describe the same characteristics** of the user story.
+- When captured in a format supported by a **test automation framework**, developers can automate them by writing the supporting code as they implement the feature. The acceptance tests then become **executable requirements**.
+
+:::caution[Exam pitfalls]
+- **Order matters:** positive → negative → non-functional.
+- **Not beyond the story.** A test case for behavior that the story and its criteria don't mention is out of scope, even if it seems useful.
+- **No duplicates.** Two test cases checking the same characteristic break the rule.
+- **Scenario-oriented = Given/When/Then.** **Rule-oriented = bullet list or input-output table.** Don't swap them.
+- **Card / Conversation / Confirmation.** Confirmation = acceptance criteria, not "the product owner's sign-off".
+:::
+
+## Worked example: from user story to ATDD test cases
+
+> **User story:** As a **registered customer**, I want to **save items to a wish list**, so that I can **buy them later**.
+
+<Steps>
+
+1. **Specification workshop.** The team discusses the story and finds an ambiguity: is there a limit? The product owner decides on a **maximum of 50 items**. Guests cannot use the wish list.
+
+2. **Acceptance criteria (rule-oriented):**
+   - AC1: A logged-in customer can add a product to the wish list from the product page.
+   - AC2: A product appears only once in the wish list.
+   - AC3: The wish list holds at most 50 items. Adding a 51st shows the message "Wish list is full".
+   - AC4: Guests who try to add a product are asked to log in.
+
+   The same AC3 in **scenario-oriented** format: *Given a customer with 50 items in the wish list, When they add another product, Then the message "Wish list is full" is shown and the product is not added.*
+
+3. **Positive test cases first:**
+   - TC1 (AC1): *Given* a logged-in customer with an empty wish list, *when* they add "Blue Mug", *then* the wish list contains "Blue Mug".
+
+4. **Then negative test cases:**
+   - TC2 (AC2): adding "Blue Mug" twice leaves exactly one "Blue Mug" in the list.
+   - TC3 (AC3): with 50 items, adding one more shows "Wish list is full" and the list still has 50 items. (BVA from lesson 12 also suggests testing exactly 49 → 50.)
+   - TC4 (AC4): a guest who clicks "Add to wish list" is redirected to the login page.
+
+5. **Then non-functional aspects,** if the criteria define them. For example, if the team agreed that adding an item must respond within 1 second, TC5 checks that.
+
+6. **Check the rules.** Every characteristic of the story is covered (AC1–AC4). No test case covers the same characteristic twice. Nothing goes beyond the story: for example, a test for **sharing** the wish list by email would be **out of scope**.
+
+</Steps>
+
+## Key takeaways
+
+- Collaboration-based approaches aim at **defect avoidance**, not only detection.
+- User stories: **3 C's** (Card, Conversation, Confirmation), format "As a… I want… so that…", **INVEST**. Written collaboratively from the **business, development and testing** perspectives.
+- Acceptance criteria = conditions to be **accepted**. They define scope, build consensus, cover positive and negative scenarios, support ATDD and estimation. Formats: **scenario-oriented** (Given/When/Then) or **rule-oriented** (bullet list, input-output table).
+- **ATDD:** specification workshop → test cases from the acceptance criteria. **Positive → negative → non-functional.** Cover the whole story, **never beyond it**, **no duplicates**. Automated tests become **executable requirements**.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-17" />
+
+<LessonComplete />

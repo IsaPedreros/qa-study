@@ -1,0 +1,139 @@
+{
+  "certification": "ctfl",
+  "lesson": 14,
+  "questions": [
+    {
+      "id": "ctfl-l14-q1",
+      "lo": "FL-4.2.4",
+      "k": "K3",
+      "stem": "A smart lock has three states and the following valid transitions:\n\n- Locked —valid code→ Unlocked\n- Unlocked —lock→ Locked\n- Locked —tamper detected→ Alarm\n- Alarm —reset→ Locked\n\nTest cases always start in the state Locked and may be of any length. What is the MINIMUM number of test cases needed to achieve 100% valid transitions coverage?",
+      "options": {
+        "a": "1",
+        "b": "2",
+        "c": "3",
+        "d": "4"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "One sequence can exercise all four transitions: valid code (→ Unlocked), lock (→ Locked), tamper detected (→ Alarm), reset (→ Locked). A single test case may cover several transitions.",
+        "b": "Every transition leads to a state from which the remaining transitions can still be reached, so one test case is enough.",
+        "c": "Several test cases would only be needed if the transitions could not be chained into one sequence, but every path returns to Locked.",
+        "d": "4 is the number of valid transitions. One test case usually covers several transitions."
+      }
+    },
+    {
+      "id": "ctfl-l14-q2",
+      "lo": "FL-4.2.4",
+      "k": "K3",
+      "stem": "A support ticket system has the states New, Assigned, Resolved and Closed, and these valid transitions:\n\n- New —assign→ Assigned\n- Assigned —unassign→ New\n- Assigned —resolve→ Resolved\n- Resolved —reopen→ Assigned\n- Resolved —close→ Closed\n\nEach test case starts in New. Which single test case achieves 100% **all states** coverage?",
+      "options": {
+        "a": "assign, unassign, assign",
+        "b": "assign, resolve, reopen",
+        "c": "assign, resolve, close",
+        "d": "assign, resolve, reopen, resolve"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "This only exercises New and Assigned. Resolved and Closed are never reached.",
+        "b": "This exercises New, Assigned and Resolved, but never reaches Closed.",
+        "c": "New → Assigned → Resolved → Closed exercises all four states.",
+        "d": "This never reaches Closed, so only 3 of 4 states are exercised."
+      }
+    },
+    {
+      "id": "ctfl-l14-q3",
+      "lo": "FL-4.2.4",
+      "k": "K3",
+      "stem": "Using the support ticket system from the previous question (5 valid transitions), a tester executes one test case: **assign, resolve, reopen, resolve, close**.\n\nWhat valid transitions coverage does this test case achieve?",
+      "options": {
+        "a": "60%",
+        "b": "80%",
+        "c": "100%",
+        "d": "120%"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This counts only 3 transitions. The test exercises 4 different valid transitions.",
+        "b": "The test exercises assign, resolve, reopen and close (resolve twice, but it counts once). Only unassign is missing. 4 ÷ 5 = 80%.",
+        "c": "The transition Assigned —unassign→ New is not exercised.",
+        "d": "Coverage cannot exceed 100%. Each coverage item counts once, even if it is exercised several times."
+      }
+    },
+    {
+      "id": "ctfl-l14-q4",
+      "lo": "FL-4.2.4",
+      "k": "K3",
+      "stem": "A state table has 3 states (rows) and 3 events (columns). Four of the cells contain valid transitions, and the other cells are empty.\n\nHow many coverage items are there for **all transitions** coverage?",
+      "options": {
+        "a": "3",
+        "b": "4",
+        "c": "5",
+        "d": "9"
+      },
+      "answer": ["d"],
+      "rationale": {
+        "a": "3 is the number of states (or events), not the number of transitions.",
+        "b": "4 is the number of valid transitions, which are the coverage items for **valid transitions** coverage only.",
+        "c": "5 is the number of invalid transitions (empty cells) only.",
+        "d": "For all transitions coverage, the coverage items are all transitions shown in the state table: 4 valid + 5 invalid = 9 (all 3 × 3 cells)."
+      }
+    },
+    {
+      "id": "ctfl-l14-q5",
+      "lo": "FL-4.2.4",
+      "k": "K2",
+      "stem": "Which statement about state transition coverage criteria is CORRECT?",
+      "options": {
+        "a": "Achieving 100% all states coverage guarantees 100% valid transitions coverage.",
+        "b": "Achieving 100% valid transitions coverage guarantees 100% all states coverage.",
+        "c": "Valid transitions coverage requires attempting all invalid transitions.",
+        "d": "All transitions coverage is weaker than all states coverage."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "All states coverage is weaker. It can typically be achieved without exercising all transitions.",
+        "b": "The syllabus states that achieving full valid transitions coverage guarantees full all states coverage.",
+        "c": "Attempting invalid transitions is required for **all transitions** coverage, not valid transitions coverage.",
+        "d": "All transitions coverage is the strongest of the three. It guarantees both all states and valid transitions coverage."
+      }
+    },
+    {
+      "id": "ctfl-l14-q6",
+      "lo": "FL-4.2.4",
+      "k": "K2",
+      "stem": "When designing test cases for all transitions coverage, why should each test case attempt only ONE invalid transition?",
+      "options": {
+        "a": "To reduce the total number of test cases",
+        "b": "To avoid defect masking, i.e., one defect preventing the detection of another",
+        "c": "Because a state table can only contain one invalid transition per state",
+        "d": "Because invalid transitions do not count as coverage items"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Putting one invalid transition per test case usually **increases** the number of test cases.",
+        "b": "Testing only one invalid transition in a single test case helps to avoid defect masking.",
+        "c": "A state table can have many empty cells (invalid transitions) per state.",
+        "d": "For all transitions coverage, invalid transitions **are** coverage items."
+      }
+    },
+    {
+      "id": "ctfl-l14-q7",
+      "lo": "FL-4.2.4",
+      "k": "K2",
+      "stem": "Which statement about state diagrams and state tables is CORRECT?",
+      "options": {
+        "a": "A state table explicitly shows invalid transitions as empty cells, unlike a state diagram.",
+        "b": "In a state table, rows represent events and columns represent states.",
+        "c": "A state diagram and a state table model different behaviors and are not equivalent.",
+        "d": "A transition label always contains a guard condition."
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "In contrast to the state diagram, the state table explicitly shows invalid transitions, which are represented by empty cells.",
+        "b": "It is the other way round: rows represent states and columns represent events.",
+        "c": "A state table is a model equivalent to a state diagram.",
+        "d": "Guard conditions and actions can be omitted if they don't exist or are irrelevant."
+      }
+    }
+  ]
+}

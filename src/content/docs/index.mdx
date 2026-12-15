@@ -1,0 +1,67 @@
+---
+title: QA Study
+description: Free study notes for software testing certifications, based on the official syllabi.
+template: splash
+hero:
+  tagline: Free, syllabus-based study notes for software testing certifications. Study one short lesson a day, then check your understanding with exam-style questions that explain every answer.
+  actions:
+    - text: Start with ISTQB® CTFL v4.0.1
+      link: ctfl/
+      icon: right-arrow
+    - text: About & sources
+      link: about/
+      variant: minimal
+---
+
+import { Badge, Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## How each lesson works
+
+<CardGrid>
+	<Card title="1. In a nutshell" icon="open-book">
+		A short, plain-language summary of what the lesson is about and why it matters.
+	</Card>
+	<Card title="2. Deep dive" icon="document">
+		The syllabus content section by section, with keywords, comparison tables and common exam pitfalls.
+	</Card>
+	<Card title="3. Worked examples" icon="pencil">
+		For the "apply" (K3) learning objectives: step-by-step exercises before you practice on your own.
+	</Card>
+	<Card title="4. Practice questions" icon="approve-check">
+		Exam-style questions with the rationale for the correct answer and for every wrong option.
+	</Card>
+</CardGrid>
+
+## Study guides
+
+<CardGrid>
+	<Card title="ISTQB® Certified Tester Foundation Level (CTFL) v4.0.1" icon="star">
+		<Badge text="Available" variant="success" /> · Foundation Level
+
+		24 lessons that cover all 64 learning objectives of the syllabus. [Open the study guide →](ctfl/)
+	</Card>
+	<Card title="ISTQB® Advanced Level Test Analyst (CTAL-TA) v4.0" icon="document">
+		<Badge text="Coming soon" variant="note" /> · Advanced Level
+	</Card>
+	<Card title="ISTQB® Advanced Level Test Automation Engineering (CTAL-TAE) v2.0" icon="document">
+		<Badge text="Coming soon" variant="note" /> · Advanced Level
+	</Card>
+	<Card title="ISTQB® Certified Tester Testing with Generative AI (CT-GenAI) v1.0" icon="document">
+		<Badge text="Coming soon" variant="note" /> · Specialist
+	</Card>
+	<Card title="ISTQB® Advanced Level Test Management (CTAL-TM) v3.0" icon="document">
+		<Badge text="Coming soon" variant="note" /> · Advanced Level
+	</Card>
+</CardGrid>
+
+## Article digests
+
+<LinkCard
+	title="Article digests"
+	description="Short study notes on useful community articles, each with a “should you read it?” verdict and a freshness check."
+	href="digests/"
+/>
+
+:::note[Not official material]
+QA Study is an independent, free and non-commercial project. It is not affiliated with, endorsed by, or accredited by the ISTQB®. Always use the [official syllabus](https://www.istqb.org/) as your primary source. See [About & sources](about/).
+:::

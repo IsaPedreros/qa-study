@@ -1,0 +1,91 @@
+---
+title: 'Lesson 8 — Maintenance Testing'
+description: What maintenance testing is, what determines its scope, and the three groups of triggers for maintenance testing.
+sidebar:
+  label: '8. Maintenance testing'
+  order: 8
+lesson:
+  certification: ctfl
+  number: 8
+  chapter: 2
+  los: ['FL-2.3.1']
+  sections: ['2.3']
+  minutes: 20
+  keywords:
+    - maintenance testing
+    - regression testing
+---
+
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Software keeps changing after it goes live: bugs get fixed, features are added, platforms change, and one day the system is switched off. Testing those changes on a system that is **already in operation** is **maintenance testing**.
+
+It has two goals: check that the **change works**, and check that the **rest of the system**, usually most of it, **still works** (regression). How much testing you do depends on the risk and size of the change and on the size of the system.
+
+## 2.3 Maintenance testing
+
+### Categories of maintenance
+
+Maintenance can be:
+
+- **corrective** (fixing defects),
+- **adaptive** to changes in the environment,
+- aimed at improving **performance** or **maintainability**.
+
+So maintenance can involve **planned releases and deployments** and **unplanned ones (hot fixes)**.
+
+### What maintenance testing includes
+
+- **Impact analysis** may be done **before** a change is made, to help **decide whether the change should be made at all**, based on its potential consequences in other areas of the system.
+- Testing changes to an operational system includes both:
+  - evaluating the **success of the implementation of the change**, and
+  - checking for possible **regressions** in the parts of the system that remain unchanged, which is usually **most of the system**.
+
+### Scope of maintenance testing
+
+The scope typically depends on:
+
+| Factor | Effect |
+|---|---|
+| The **degree of risk** of the change | Riskier change → more testing |
+| The **size of the existing system** | Larger system → more potential regression areas |
+| The **size of the change** | Larger change → more to test |
+
+### Triggers for maintenance and maintenance testing
+
+| Trigger | Examples | Typical testing needs |
+|---|---|---|
+| **Modifications** | **Planned enhancements** (release-based), **corrective changes**, **hot fixes** | Test the change and check for regressions |
+| **Upgrades or migrations of the operational environment** | Moving from one platform to another | Tests associated with the **new environment** and with the **changed software**. **Data conversion** tests when data from another application is migrated into the system |
+| **Retirement** | An application reaches the **end of its life** | Testing of **data archiving** if long data retention periods are required. Testing of **restore and retrieval procedures** after archiving, in case data is needed during the archiving period |
+
+:::tip[Memory hook]
+The three triggers: **M**odify, **M**igrate, **R**etire.
+:::
+
+:::caution[Exam pitfalls]
+- **Retirement is a trigger too.** Switching a system off can require testing (data archiving, restore and retrieval). Don't dismiss it.
+- **Migration testing includes data conversion**, not only the new platform.
+- **Impact analysis can come *before* the change**, to decide whether to make it. It is not only used afterwards to choose regression tests.
+- Maintenance testing is not only about the change itself. **Regression testing of the unchanged parts** is a core part of it.
+:::
+
+## Key takeaways
+
+- **Maintenance testing** tests changes to a system **in operation**: the change itself **plus regression** of the unchanged parts.
+- Maintenance can be **corrective, adaptive, or for performance/maintainability**, and planned or unplanned (**hot fixes**).
+- **Impact analysis** can help decide whether a change should be made.
+- Scope depends on the **risk of the change**, the **size of the system** and the **size of the change**.
+- Triggers: **modifications**, **upgrades or migrations** of the environment (including **data conversion**), and **retirement** (data **archiving**, **restore and retrieval**).
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-8" />
+
+<LessonComplete />

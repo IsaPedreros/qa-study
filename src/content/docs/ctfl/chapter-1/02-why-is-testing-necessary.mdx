@@ -1,0 +1,131 @@
+---
+title: 'Lesson 2 — Why Is Testing Necessary?'
+description: How testing contributes to success, how testing differs from quality assurance, and the chain from root cause to error, defect and failure.
+sidebar:
+  label: '2. Why is testing necessary?'
+  order: 2
+lesson:
+  certification: ctfl
+  number: 2
+  chapter: 1
+  los: ['FL-1.2.1', 'FL-1.2.2', 'FL-1.2.3']
+  sections: ['1.2']
+  minutes: 30
+  keywords:
+    - quality
+    - quality assurance
+    - error
+    - defect
+    - failure
+    - root cause
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Why spend time and money on testing? Because it finds defects in a cost-effective way and tells decision-makers how good the product really is. It also speaks up for users who are not in the room.
+
+This lesson also untangles three ideas that are often confused:
+
+- **Testing vs. quality assurance (QA):** they are not the same thing.
+- **Error → defect → failure:** a person makes a mistake, the mistake leaves a defect in a work product, and the defect may later cause a visible failure.
+- **Root cause:** the deeper reason why the mistake happened in the first place.
+
+## 1.2 Why is testing necessary?
+
+Testing, as a form of **quality control**, helps to achieve the agreed test objectives within the set **scope, time, quality and budget** constraints.
+
+Testing's contribution is **not restricted to the test team**. Any stakeholder can use their testing skills to bring the project closer to success.
+
+### 1.2.1 Testing's contributions to success
+
+| Contribution | What it means |
+|---|---|
+| **Cost-effective detection of defects** | Testing finds defects, and debugging (a non-testing activity) removes them. So testing **indirectly** contributes to higher-quality test objects. |
+| **Direct evaluation of quality** | Testing measures the quality of the test object at various phases of the SDLC. These measures feed **project management decisions**, such as moving to the next phase or the **release decision**. |
+| **Indirect representation of users** | Testers make sure that users' needs are considered throughout the lifecycle. The alternative, involving a representative set of real users, is usually not possible because of **high costs and lack of availability**. |
+| **Compliance** | Testing may be required to meet **contractual or legal requirements** or **regulatory standards**. |
+
+:::caution[Exam pitfall: "indirectly"]
+Testing improves quality **indirectly**: it finds defects, but **removing them is debugging**. An option that says "testing directly improves the code by fixing defects" is wrong. Testing **directly evaluates** quality, though.
+:::
+
+### 1.2.2 Testing and quality assurance (QA)
+
+People often use "testing" and "QA" as synonyms, but **they are not the same**.
+
+| | Testing | Quality assurance (QA) |
+|---|---|---|
+| Orientation | **Product**-oriented | **Process**-oriented |
+| Approach | **Corrective** | **Preventive** |
+| Focus | Activities that support achieving appropriate levels of quality | Implementing and improving **processes** |
+| Underlying idea | Test the product to find and correct problems | If a good process is followed correctly, it generates a good product |
+| Scope | A major form of **quality control** | Applies to **both** the development and the testing processes |
+| Who | Testers and other stakeholders with testing skills | The responsibility of **everyone** on a project |
+| How test results are used | To **fix defects** | As **feedback** on how well the development and test processes perform |
+
+Testing is a **major form of quality control**. Other forms of quality control include formal methods (model checking and proof of correctness), simulation and prototyping.
+
+:::tip[Memory hook]
+**QA** = **Q**uality of the process, **A**head of time (preventive). **Testing** = the product, after the fact (corrective).
+:::
+
+### 1.2.3 Errors, defects, failures and root causes
+
+<Steps>
+
+1. **Root cause.** The fundamental reason for the occurrence of a problem, for example a situation that leads to an error.
+
+2. **Error (mistake).** A human action that produces an incorrect result. Reasons include **time pressure**, **complexity** of work products, processes, infrastructure or interactions, **fatigue**, or **lack of adequate training**.
+
+3. **Defect (fault, bug).** The imperfection the error leaves in a work product. Defects can be in **documentation** (a requirements specification, a test script), in **source code**, or in a **supporting work product** such as a build file.
+
+4. **Failure.** When a defect in code is executed, the system may **fail to do what it should** or **do something it shouldn't**.
+
+</Steps>
+
+Important details:
+
+- **Not every defect causes a failure.** Some defects always cause a failure when executed. Others only cause one in specific circumstances. Some may **never** cause a failure.
+- **Defects propagate.** Undetected defects in early work products (such as requirements) often lead to defective work products later in the lifecycle.
+- **Failures are not only caused by errors and defects.** **Environmental conditions** can also cause them, for example radiation or electromagnetic fields that cause defects in firmware.
+- **Root cause analysis** is typically performed when a failure occurs or a defect is identified. By addressing the root cause (for example, removing it), **similar failures or defects can be prevented** or become less frequent.
+
+#### Example: the whole chain
+
+| Term | In the example |
+|---|---|
+| Root cause | The team was never trained on the new tax rules |
+| Error | A developer misunderstands how the discount must be applied |
+| Defect | The code applies the discount *after* tax instead of *before* tax |
+| Failure | A customer is charged the wrong amount at checkout |
+
+:::caution[Exam pitfall: which is which?]
+- The **error** is something a **person does**.
+- The **defect** is something **in a work product** (code, document, build file).
+- The **failure** is something you **observe** when the software runs.
+- The **root cause** is **why** the error happened.
+
+Questions often describe a story and ask you to label one part of it. Find the human action (error), the flaw in the artifact (defect) and the observable wrong behavior (failure).
+:::
+
+## Key takeaways
+
+- Testing contributes to success through **cost-effective defect detection**, **direct quality evaluation** (for example, to support release decisions), **indirect user representation** and **compliance**.
+- Testing improves quality only **indirectly**. Fixing defects is debugging.
+- **Testing** is product-oriented and corrective (quality control). **QA** is process-oriented and preventive, and everyone is responsible for it.
+- **Error** (human mistake) → **defect** (in a work product) → **failure** (observed when executed). Not every defect leads to a failure.
+- Failures can also come from **environmental conditions**.
+- **Root cause analysis** helps prevent similar defects in the future.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-2" />
+
+<LessonComplete />

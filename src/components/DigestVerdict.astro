@@ -1,0 +1,107 @@
+---
+/**
+ * "Should you read it?" card shown at the top of every article digest.
+ * Lets the reader decide in under a minute whether the original article is worth their time:
+ * what it is really about, who it is for, what they will take away, and whether it is still current.
+ * Reads the `digest` frontmatter of the current page, so it takes no props.
+ */
+import { Badge } from '@astrojs/starlight/components';
+
+const digest = Astro.locals.starlightRoute.entry.data.digest;
+if (!digest) throw new Error(`<DigestVerdict /> used on a page without "digest" frontmatter`);
+
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const status = {
+	current: { text: '✓ Still current', variant: 'success' },
+	'partly-outdated': { text: '⚠ Partly outdated', variant: 'caution' },
+	outdated: { text: '✗ Outdated', variant: 'danger' },
+} as const;
+const { source } = digest;
+---
+
+<section class="digest-verdict not-content" aria-label="Should you read it?">
+	<h2 class="dv-title">Should you read it?</h2>
+	<p class="dv-tldr">{digest.tldr}</p>
+
+	<p class="dv-status">
+		<Badge text={status[digest.status].text} variant={status[digest.status].variant} />
+		<span>Checked on {fmt(digest.checked)}. {digest.statusNote}</span>
+	</p>
+
+	<div class="dv-columns">
+		<div>
+			<h3>Worth it if you…</h3>
+			<ul>{digest.forWho.map((item) => <li>{item}</li>)}</ul>
+		</div>
+		{
+			digest.notFor.length > 0 && (
+				<div>
+					<h3>Skip it if you…</h3>
+					<ul>{digest.notFor.map((item) => <li>{item}</li>)}</ul>
+				</div>
+			)
+		}
+	</div>
+
+	<h3>You will take away</h3>
+	<ul>{digest.takeaways.map((item) => <li>{item}</li>)}</ul>
+
+	<p class="dv-meta">
+		<span>
+			<a href={source.url} rel="noopener noreferrer" target="_blank">{source.title}</a>, by {source.author}
+			{source.handle && ` (${source.handle})`} on {source.platform}, published {fmt(source.published)}
+		</span>
+		<span>Original ≈ {digest.readingMinutes.original} min · This digest ≈ {digest.readingMinutes.digest} min</span>
+	</p>
+</section>
+
+<style>
+	.digest-verdict {
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 0.5rem;
+		padding: 1rem 1.25rem;
+		background: var(--sl-color-accent-low);
+		margin-block: 1rem 2rem;
+	}
+	.dv-title {
+		font-size: var(--sl-text-h4);
+		margin: 0 0 0.5rem;
+	}
+	.dv-tldr {
+		font-size: var(--sl-text-lg);
+		margin: 0 0 0.75rem;
+	}
+	.dv-status {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0.6rem;
+		align-items: baseline;
+		margin: 0 0 0.75rem;
+	}
+	.dv-columns {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+		gap: 0 1.5rem;
+	}
+	.digest-verdict h3 {
+		font-size: var(--sl-text-sm);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--sl-color-gray-2);
+		margin: 0.75rem 0 0.25rem;
+	}
+	.digest-verdict ul {
+		margin: 0;
+		padding-inline-start: 1.2rem;
+	}
+	.dv-meta {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+		border-top: 1px solid var(--sl-color-gray-5);
+		margin: 1rem 0 0;
+		padding-top: 0.6rem;
+	}
+</style>

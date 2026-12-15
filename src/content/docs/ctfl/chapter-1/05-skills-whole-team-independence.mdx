@@ -1,0 +1,130 @@
+---
+title: 'Lesson 5 — Essential Skills, Whole Team Approach and Independence of Testing'
+description: The generic skills testers need, why communication matters, the whole team approach, and the benefits and drawbacks of independence of testing.
+sidebar:
+  label: '5. Skills, whole team & independence'
+  order: 5
+lesson:
+  certification: ctfl
+  number: 5
+  chapter: 1
+  los: ['FL-1.5.1', 'FL-1.5.2', 'FL-1.5.3']
+  sections: ['1.5']
+  minutes: 30
+  keywords:
+    - testing
+    - quality
+    - defect
+    - failure
+---
+
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Good testing depends on people. This lesson covers three ideas:
+
+- **Skills:** what makes someone good at testing. Communication matters as much as technical knowledge, because testers often deliver bad news.
+- **Whole team approach:** everyone on the team is responsible for quality, and testers work closely with developers and business representatives.
+- **Independence of testing:** a tester who did not write the code sees things the author misses. Too much independence has costs, though, so most projects mix several levels.
+
+## 1.5 Essential skills and good practices in testing
+
+A **skill** is the ability to do something well that comes from knowledge, practice and aptitude. Good testers should be **effective team players** and should be able to test at **different levels of independence**.
+
+### 1.5.1 Generic skills required for testing
+
+| Skill | Why it matters for testing |
+|---|---|
+| **Testing knowledge** | Increases the **effectiveness** of testing (e.g., by using test techniques) |
+| **Thoroughness, carefulness, curiosity, attention to detail, being methodical** | Helps identify defects, **especially those that are difficult to find** |
+| **Good communication skills, active listening, being a team player** | To interact effectively with all stakeholders, convey information, be understood, and **report and discuss defects** |
+| **Analytical thinking, critical thinking, creativity** | Increases the **effectiveness** of testing |
+| **Technical knowledge** | Increases the **efficiency** of testing (e.g., by using appropriate test tools) |
+| **Domain knowledge** | To understand and communicate with **end users and business representatives** |
+
+:::caution[Exam pitfall: effectiveness vs. efficiency]
+The syllabus links **testing knowledge** and **analytical/critical thinking and creativity** to **effectiveness** (finding the right defects). It links **technical knowledge** (e.g., tools) to **efficiency** (doing it with less effort).
+:::
+
+#### Why communication is crucial
+
+- Testers are often the **bearers of bad news**, and people tend to **blame the bearer** of bad news.
+- Test results may be perceived as **criticism of the product and of its author**.
+- **Confirmation bias** can make it hard to accept information that disagrees with what people already believe.
+- Some people see testing as a **destructive activity**, even though it contributes greatly to project success and product quality.
+- So information about defects and failures should be communicated **in a constructive way**.
+
+### 1.5.2 Whole team approach
+
+The **whole team approach** is a practice that comes from **Extreme Programming** (XP). It builds on the ability to work effectively in a team.
+
+- **Any team member** with the necessary knowledge and skills can perform **any task**.
+- **Everyone is responsible for quality.**
+- Team members share the **same workspace (physical or virtual)**, because co-location makes communication and interaction easier.
+
+**Advantages:**
+
+- improves **team dynamics**
+- enhances **communication and collaboration** within the team
+- creates **synergy** by leveraging the various skill sets of the team for the benefit of the project
+
+**What testers do in a whole team:**
+
+- collaborate with **business representatives** to help them create suitable **acceptance tests**
+- work with **developers** to agree on the **test strategy** and decide on **test automation approaches**
+- **transfer testing knowledge** to other team members and influence the development of the product
+
+**When it may not be appropriate:** depending on the context. For example, in some **safety-critical** situations a **high level of test independence** may be needed.
+
+### 1.5.3 Independence of testing
+
+A certain degree of independence makes the tester **more effective at finding defects**, because the author's and the tester's **cognitive biases are different**. Independence is **not a replacement for familiarity**, though: developers can efficiently find many defects in their own code.
+
+#### Levels of independence
+
+| Who tests the work product | Level of independence |
+|---|---|
+| The **author** | **No** independence |
+| The author's **peers from the same team** | **Some** independence |
+| Testers **from outside the author's team but within the organization** | **High** independence |
+| Testers **from outside the organization** | **Very high** independence |
+
+For most projects, it is usually best to test with **multiple levels of independence**. For example:
+
+- **developers** perform component testing and component integration testing,
+- the **test team** performs system testing and system integration testing,
+- **business representatives** perform acceptance testing.
+
+#### Benefits and drawbacks
+
+| Benefits | Drawbacks |
+|---|---|
+| Independent testers are likely to recognize **different kinds of failures and defects** than developers, thanks to different backgrounds, technical perspectives and biases | Independent testers may be **isolated** from the development team, leading to **lack of collaboration**, **communication problems** or an **adversarial relationship** |
+| An independent tester can **verify, challenge or disprove assumptions** made by stakeholders during specification and implementation | **Developers may lose a sense of responsibility for quality** |
+| | Independent testers may be seen as a **bottleneck** or **blamed for delays** in release |
+
+:::caution[Exam pitfalls]
+- **More independence is not always better.** The syllabus recommends **multiple levels** of independence, not "the maximum possible".
+- **Developers testing their own code is valid.** It is "no independence", but developers can still find many defects efficiently.
+- **"Developers may lose a sense of responsibility for quality" is a drawback.** Don't confuse it with a benefit.
+- **The whole team approach and independence can conflict.** In safety-critical contexts, high independence may be preferred.
+:::
+
+## Key takeaways
+
+- Key tester skills: **testing knowledge**, **thoroughness and curiosity**, **communication**, **analytical and critical thinking**, **technical knowledge** and **domain knowledge**.
+- Communicate defects **constructively**. Testers are often the bearers of bad news, and confirmation bias is real.
+- **Whole team approach** (from XP): everyone is responsible for quality, the team shares a workspace, and it improves dynamics, communication and synergy. It is not always appropriate, for example in safety-critical contexts.
+- **Independence levels:** author (none) → peers (some) → other team in the organization (high) → outside the organization (very high). Use **multiple levels**.
+- Independence brings **different perspectives** but risks **isolation**, **loss of developer responsibility** and **bottleneck** perceptions.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-5" />
+
+<LessonComplete />

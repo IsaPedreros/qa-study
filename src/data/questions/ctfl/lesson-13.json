@@ -1,0 +1,120 @@
+{
+  "certification": "ctfl",
+  "lesson": 13,
+  "questions": [
+    {
+      "id": "ctfl-l13-q1",
+      "lo": "FL-4.2.3",
+      "k": "K3",
+      "stem": "A business rule for a travel booking site depends on three Boolean conditions: *frequent flyer*, *booking made more than 30 days in advance* and *weekend departure*. All combinations are feasible.\n\nHow many columns does the **full** limited-entry decision table have?",
+      "options": {
+        "a": "3",
+        "b": "6",
+        "c": "8",
+        "d": "9"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "3 is the number of conditions, not the number of combinations.",
+        "b": "6 would be 3 × 2. The number of combinations grows exponentially, not linearly.",
+        "c": "A full decision table covers every combination of conditions. With 3 Boolean conditions there are 2³ = 8 combinations, so 8 columns.",
+        "d": "9 would be 3², which is not how Boolean combinations are counted."
+      }
+    },
+    {
+      "id": "ctfl-l13-q2",
+      "lo": "FL-4.2.3",
+      "k": "K3",
+      "stem": "A decision table has 8 columns. Two of them contain infeasible combinations of conditions. The executed test cases exercise 4 different feasible columns.\n\nWhat decision table coverage has been achieved?",
+      "options": {
+        "a": "50%",
+        "b": "67%",
+        "c": "75%",
+        "d": "100%"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This divides by all 8 columns. Infeasible columns are not coverage items, so the denominator must be 6.",
+        "b": "The coverage items are the 6 feasible columns. 4 ÷ 6 ≈ 67%.",
+        "c": "This would be 6 ÷ 8 or 3 ÷ 4. Neither matches the coverage formula.",
+        "d": "Two feasible columns have not been exercised."
+      }
+    },
+    {
+      "id": "ctfl-l13-q3",
+      "lo": "FL-4.2.3",
+      "k": "K3",
+      "stem": "A streaming service uses the following minimized decision table to decide the price shown to a user:\n\n- Rule 1: Student = T, Annual plan = T → price 4 EUR\n- Rule 2: Student = T, Annual plan = F → price 6 EUR\n- Rule 3: Student = F, Annual plan = – → price 10 EUR\n\nA non-student chooses the annual plan. What is the expected price?",
+      "options": {
+        "a": "4 EUR",
+        "b": "6 EUR",
+        "c": "10 EUR",
+        "d": "The table does not define this combination."
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "Rule 1 requires the user to be a student.",
+        "b": "Rule 2 requires the user to be a student and **not** on the annual plan.",
+        "c": "For non-students, Rule 3 applies. \"–\" means that the annual-plan condition is irrelevant, so the price is 10 EUR whatever plan is chosen.",
+        "d": "The combination is covered by Rule 3, because \"–\" covers both values of the condition."
+      }
+    },
+    {
+      "id": "ctfl-l13-q4",
+      "lo": "FL-4.2.3",
+      "k": "K3",
+      "stem": "A shop applies these rules:\n\n- Rule 1: VIP customer = T, Coupon = T → 25% discount\n- Rule 2: VIP customer = T, Coupon = F → 15% discount\n- Rule 3: VIP customer = F, Coupon = T → 10% discount\n- Rule 4: VIP customer = F, Coupon = F → no discount\n\nThe following test cases have been executed:\n\n- TC1: VIP with coupon\n- TC2: non-VIP with coupon\n- TC3: VIP with coupon, different product\n\nWhich additional test cases are needed to achieve 100% decision table coverage?",
+      "options": {
+        "a": "Only a test case for a VIP customer without a coupon",
+        "b": "A test case for a VIP customer without a coupon and a test case for a non-VIP customer without a coupon",
+        "c": "Only a test case for a non-VIP customer without a coupon",
+        "d": "No additional test cases are needed, because three test cases have been executed"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This covers Rule 2, but Rule 4 (non-VIP, no coupon) would still be missing.",
+        "b": "TC1 and TC3 both exercise Rule 1, and TC2 exercises Rule 3. Rules 2 and 4 are not yet exercised, so two more test cases are needed.",
+        "c": "This covers Rule 4, but Rule 2 (VIP, no coupon) would still be missing.",
+        "d": "Coverage counts exercised columns, not test cases. Only 2 of 4 rules have been exercised (50%)."
+      }
+    },
+    {
+      "id": "ctfl-l13-q5",
+      "lo": "FL-4.2.3",
+      "k": "K2",
+      "stem": "In a decision table, what does the symbol \"–\" in a condition row mean?",
+      "options": {
+        "a": "The condition is infeasible for this rule.",
+        "b": "The value of the condition is irrelevant for the action outcome.",
+        "c": "The action should not occur.",
+        "d": "The condition has not been analyzed yet."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Infeasible conditions are marked \"N/A\".",
+        "b": "\"–\" means that the value of the condition is irrelevant for the outcome. Columns can be merged using it when minimizing a table.",
+        "c": "A blank in an **action** row means the action should not occur.",
+        "d": "There is no such meaning in the notation described in the syllabus."
+      }
+    },
+    {
+      "id": "ctfl-l13-q6",
+      "lo": "FL-4.2.3",
+      "k": "K2",
+      "stem": "Which statement about decision table testing is CORRECT?",
+      "options": {
+        "a": "The number of decision rules grows linearly with the number of conditions, so it scales well to many conditions.",
+        "b": "In limited-entry decision tables, conditions can take ranges of numbers or equivalence partitions as values.",
+        "c": "It provides a systematic approach to identify all combinations of conditions and helps to find gaps or contradictions in the requirements.",
+        "d": "Infeasible columns must be exercised to achieve 100% coverage."
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "The number of rules grows **exponentially**, which is the main limitation of the technique.",
+        "b": "That describes **extended-entry** decision tables. Limited-entry tables use Boolean values only.",
+        "c": "These are the strengths of decision table testing described in the syllabus.",
+        "d": "Coverage items are only the columns with **feasible** combinations of conditions."
+      }
+    }
+  ]
+}

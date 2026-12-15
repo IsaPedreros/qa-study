@@ -1,0 +1,111 @@
+---
+title: 'Lesson 18 — Test Plan, Release and Iteration Planning, Entry and Exit Criteria'
+description: The purpose and content of a test plan, how testers contribute to release and iteration planning, and the difference between entry criteria and exit criteria.
+sidebar:
+  label: '18. Test plan & entry/exit criteria'
+  order: 18
+lesson:
+  certification: ctfl
+  number: 18
+  chapter: 5
+  los: ['FL-5.1.1', 'FL-5.1.2', 'FL-5.1.3']
+  sections: ['5.1.1', '5.1.2', '5.1.3']
+  minutes: 35
+  keywords:
+    - test plan
+    - test planning
+    - test strategy
+    - test approach
+    - entry criteria
+    - exit criteria
+---
+
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Before testing starts, someone has to decide **what** will be tested, **how**, by **whom**, **when** and with **what budget**. That thinking is captured in a **test plan**.
+
+In iterative projects, planning happens at two levels: for the whole **release** and for each **iteration**. Testers add value in both.
+
+Finally, every activity needs clear rules for **when it can start** (**entry criteria**) and **when it is done** (**exit criteria**). In Agile these are called the **Definition of Ready** and the **Definition of Done**.
+
+## 5.1 Test planning
+
+### 5.1.1 Purpose and content of a test plan
+
+A **test plan** describes the **test objectives, resources and processes** for a test project.
+
+**Purpose.** A test plan:
+
+- documents the **means and schedule** for achieving the test objectives,
+- helps ensure that the test activities will **meet the established criteria**,
+- serves as a **means of communication** with team members and other stakeholders,
+- demonstrates that testing will **adhere to the existing test policy and test strategy**, or explains why it will deviate from them.
+
+Test planning also **guides the testers' thinking** and forces them to **confront future challenges** related to risks, schedules, people, tools, costs, effort, etc. **Preparing** the plan is itself a useful way to think through the effort needed.
+
+**Typical content:**
+
+| Section | Examples |
+|---|---|
+| **Context of testing** | Test scope, test objectives, test basis |
+| **Assumptions and constraints** | Of the test project |
+| **Stakeholders** | Roles, responsibilities, relevance to testing, hiring and training needs |
+| **Communication** | Forms and frequency of communication, documentation templates |
+| **Risk register** | Product risks, project risks |
+| **Test approach** | Test levels, test types, test techniques, test deliverables, **entry and exit criteria**, independence of testing, metrics to collect, test data requirements, test environment requirements, deviations from the test policy and test strategy |
+| **Budget and schedule** | — |
+
+More details: ISO/IEC/IEEE 29119-3.
+
+### 5.1.2 Tester's contribution to iteration and release planning
+
+In **iterative SDLCs**, two kinds of planning typically occur:
+
+| | Release planning | Iteration planning |
+|---|---|---|
+| Looks ahead to | The **release** of a product | The **end of a single iteration** |
+| Works on | Defines and re-defines the **product backlog**. May refine larger user stories into smaller ones. Is the basis for the **test approach and test plan across all iterations** | The **iteration backlog** |
+| What testers do | Write **testable user stories and acceptance criteria**. Take part in **project and quality risk analyses**. **Estimate test effort** for user stories. Determine the **test approach**. **Plan the testing** for the release | Take part in the **detailed risk analysis of user stories**. Determine the **testability** of user stories. **Break down user stories into tasks** (especially testing tasks). **Estimate test effort** for all testing tasks. **Identify and refine functional and non-functional aspects** of the test object |
+
+:::caution[Exam pitfall: release vs. iteration]
+"Breaking user stories into testing tasks" and "determining testability" are **iteration** planning. "Defining the test approach and plan for the release" and "writing testable user stories" are **release** planning. **Estimating test effort** appears in **both**: for user stories in release planning, for tasks in iteration planning.
+:::
+
+### 5.1.3 Entry criteria and exit criteria
+
+| | Entry criteria | Exit criteria |
+|---|---|---|
+| Define | The **preconditions** for undertaking an activity | What must be **achieved to declare an activity completed** |
+| If not met | The activity is likely to be **more difficult, time-consuming, costly and riskier** | The activity is not complete |
+| Typical examples | **Availability of resources** (people, tools, environments, test data, budget, time). **Availability of testware** (test basis, testable requirements, user stories, test cases). **Initial quality level** of the test object (e.g., all **smoke tests** passed) | **Measures of thoroughness** (achieved coverage, number of unresolved defects, defect density, number of failed test cases). **Binary "yes/no" criteria** (planned tests executed, static testing performed, all defects found are reported, all regression tests automated) |
+| Agile name | **Definition of Ready** (what a user story must fulfill to start development and/or testing) | **Definition of Done** (the team's objective metrics for a releasable item) |
+
+- Entry and exit criteria should be defined **for each test level**, and they **differ based on the test objectives**.
+- **Running out of time or budget** can also be a **valid exit criterion**. It can be acceptable to end testing even if other exit criteria are not satisfied, **if the stakeholders have reviewed and accepted the risk** of going live without further testing.
+
+:::caution[Exam pitfalls]
+- **"All smoke tests have passed"** is an **entry** criterion (initial quality of the test object), not an exit criterion.
+- **Coverage achieved** and **defect density** are **exit** criteria (measures of thoroughness).
+- **Out of time or budget** *can* be a valid exit criterion, but **only if the stakeholders accept the risk**.
+- **Definition of Ready = entry. Definition of Done = exit.**
+:::
+
+## Key takeaways
+
+- A **test plan** describes objectives, resources and processes. It documents the means and schedule, communicates, and shows alignment with the **test policy and test strategy**.
+- Content: **context, assumptions and constraints, stakeholders, communication, risk register, test approach, budget and schedule**.
+- **Release planning:** testable stories, risk analysis, effort estimation, test approach and plan for the release. **Iteration planning:** detailed risk analysis, testability, task breakdown, task estimation.
+- **Entry criteria** = preconditions (resources, testware, initial quality). **Exit criteria** = thoroughness measures and yes/no criteria. Agile: **Definition of Ready / Definition of Done**.
+- Running out of time or budget can be a valid exit criterion **if the stakeholders accept the risk**.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-18" />
+
+<LessonComplete />

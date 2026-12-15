@@ -1,0 +1,80 @@
+---
+/**
+ * List of all published article digests, newest source first, with their verdict at a glance.
+ * Usage in MDX: <DigestList />
+ */
+import { getCollection } from 'astro:content';
+import { Badge } from '@astrojs/starlight/components';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Drafts (e.g. digests still waiting for the author's permission) are only listed in development
+const digests = (
+	await getCollection('docs', (e) => Boolean(e.data.digest) && !(import.meta.env.PROD && e.data.draft))
+).sort(
+	(a, b) => b.data.digest!.source.published.getTime() - a.data.digest!.source.published.getTime(),
+);
+const status = {
+	current: { text: '✓ Current', variant: 'success' },
+	'partly-outdated': { text: '⚠ Partly outdated', variant: 'caution' },
+	outdated: { text: '✗ Outdated', variant: 'danger' },
+} as const;
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+
+<div class="digest-list not-content">
+	{digests.length === 0 && <p>No digests yet. The first ones are on their way.</p>}
+	{
+		digests.map((e) => {
+			const d = e.data.digest!;
+			return (
+				<a class="digest-card" href={`${base}/${e.id}/`}>
+					<span class="dc-title">{e.data.title}</span>
+					<span class="dc-tldr">{d.tldr}</span>
+					<span class="dc-meta">
+						<Badge text={status[d.status].text} variant={status[d.status].variant} />
+						<span>
+							{d.source.author} · {fmt(d.source.published)} · {d.readingMinutes.original} min →{' '}
+							{d.readingMinutes.digest} min
+						</span>
+					</span>
+				</a>
+			);
+		})
+	}
+</div>
+
+<style>
+	.digest-list {
+		display: grid;
+		gap: 1rem;
+		margin-top: 1rem;
+	}
+	.digest-card {
+		display: grid;
+		gap: 0.35rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 1rem 1.25rem;
+		color: inherit;
+		text-decoration: none;
+	}
+	.digest-card:hover {
+		border-color: var(--sl-color-accent);
+	}
+	.dc-title {
+		font-size: var(--sl-text-lg);
+		font-weight: 600;
+		color: var(--sl-color-white);
+	}
+	.dc-tldr {
+		color: var(--sl-color-gray-2);
+	}
+	.dc-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0.6rem;
+		align-items: baseline;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+</style>

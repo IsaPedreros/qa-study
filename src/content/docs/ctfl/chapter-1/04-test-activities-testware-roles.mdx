@@ -1,0 +1,166 @@
+---
+title: 'Lesson 4 — Test Activities, Testware, Traceability and Test Roles'
+description: The seven groups of test activities, how context shapes the test process, the testware each activity produces, why traceability matters, and the two principal test roles.
+sidebar:
+  label: '4. Test activities, testware & roles'
+  order: 4
+lesson:
+  certification: ctfl
+  number: 4
+  chapter: 1
+  los: ['FL-1.4.1', 'FL-1.4.2', 'FL-1.4.3', 'FL-1.4.4', 'FL-1.4.5']
+  sections: ['1.4']
+  minutes: 45
+  keywords:
+    - test process
+    - test planning
+    - test monitoring
+    - test control
+    - test analysis
+    - test design
+    - test implementation
+    - test execution
+    - test completion
+    - test basis
+    - test condition
+    - test case
+    - test procedure
+    - test data
+    - test result
+    - testware
+    - traceability
+    - coverage
+---
+
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Testing is not one single task. It is a **test process** made of groups of activities: you plan, analyze *what* to test, design *how* to test it, prepare everything, run the tests and wrap up. Monitoring and control run alongside all of them.
+
+Each activity produces work products, called **testware**. Connecting the testware back to the requirements (**traceability**) tells you what is covered and what a change will affect. Finally, the syllabus defines two roles: one that **manages** testing and one that **does** the technical testing work.
+
+This is one of the densest lessons of chapter 1. Take your time with the activities table: many exam questions ask "in which activity does X happen?".
+
+## 1.4 Test activities, testware and test roles
+
+Testing is context dependent, but at a high level there are **common sets of test activities**. Without them, testing is less likely to achieve its test objectives. These sets of activities form a **test process**.
+
+- The test process can be **tailored** to the situation.
+- **Which** activities are included, **how** they are implemented and **when** they occur is normally decided during **test planning**.
+
+### 1.4.1 Test activities and tasks
+
+Although the activities may look like a sequence, they are **often implemented iteratively or in parallel**, and they usually need to be **tailored** to the system and the project.
+
+| Activity | Main idea | Key tasks |
+|---|---|---|
+| **Test planning** | Define the **test objectives** and select an **approach** that best achieves them within the constraints of the context | Defining objectives and approach (section 5.1) |
+| **Test monitoring** and **test control** | **Monitoring:** ongoing checking of all test activities and comparison of **actual progress against the plan**. **Control:** taking the **actions necessary** to meet the test objectives | Run throughout the process (section 5.3) |
+| **Test analysis** | Answers **"what to test?"** in terms of measurable coverage criteria | Analyze the **test basis** to identify **testable features**. Define and **prioritize test conditions** (taking risks into account). Evaluate the test basis and test object to find defects and assess **testability** |
+| **Test design** | Answers **"how to test?"** | Elaborate test conditions into **test cases** and other testware (e.g., **test charters**). Identify **coverage items**. Define **test data requirements**. Design the **test environment** and identify infrastructure and tools |
+| **Test implementation** | Create or acquire **everything needed for execution** | Create testware such as **test data**. Organize test cases into **test procedures** and assemble them into **test suites**. Create **manual and automated test scripts**. Prioritize and arrange procedures in a **test execution schedule**. **Build and verify the test environment** |
+| **Test execution** | Run the tests | Run tests according to the schedule (**test runs**), manually or automated, including continuous testing or pair testing. **Compare actual and expected results**. **Log** the test results. **Analyze anomalies** and report them based on the observed failures |
+| **Test completion** | Wrap up, usually at **project milestones** (release, end of iteration, test level completion) | Create **change requests or product backlog items** for unresolved defects. **Archive or hand over** reusable testware. **Shut down the test environment** to an agreed state. Identify **lessons learned**. Create and communicate the **test completion report** |
+
+:::tip[Memory hook]
+**Analysis = WHAT** to test (test conditions). **Design = HOW** to test (test cases, coverage items). **Implementation = get READY** (procedures, suites, scripts, data, environment, schedule). **Execution = RUN** and compare.
+:::
+
+:::caution[Exam pitfall: neighbouring activities]
+The most common confusions:
+- **Test conditions** are defined in **analysis**. **Test cases** are created in **design**.
+- **Coverage items** are identified in **design**. **Test data requirements** are defined in **design**, but the actual **test data** is created in **implementation**.
+- The test environment is **designed** in design, and **built and verified** in implementation.
+- The **test execution schedule** is created in **implementation**, not in planning.
+- **Archiving testware** and **creating change requests for unresolved defects** happen in **completion**.
+:::
+
+### 1.4.2 Test process in context
+
+Testing is **not performed in isolation**. It is an integral part of the development processes, it is funded by stakeholders, and its final goal is to help fulfill the stakeholders' **business needs**. So the way testing is carried out depends on **contextual factors**:
+
+| Factor | Examples |
+|---|---|
+| **Stakeholders** | Needs, expectations, requirements, willingness to cooperate |
+| **Team members** | Skills, knowledge, level of experience, availability, training needs |
+| **Business domain** | Criticality of the test object, identified risks, market needs, specific legal regulations |
+| **Technical factors** | Type of software, product architecture, technology used |
+| **Project constraints** | Scope, time, budget, resources |
+| **Organizational factors** | Organizational structure, existing policies, practices used |
+| **Software development lifecycle** | Engineering practices, development methods |
+| **Tools** | Availability, usability, compliance |
+
+These factors **affect many test-related issues**, including the **test strategy**, the **test techniques** used, the **degree of test automation**, the **required level of coverage**, the **level of detail of testware** and **test reporting**.
+
+### 1.4.3 Testware
+
+**Testware** is the set of **output work products** of the test activities. Organizations vary a lot in how they produce, name, organize and manage these work products. Proper **configuration management** (section 5.4) ensures their consistency and integrity.
+
+| Activity | Typical testware (not an exhaustive list) |
+|---|---|
+| **Test planning** | Test plan, test schedule, **risk register**, entry criteria and exit criteria. The schedule, risk register and criteria are often **part of the test plan** |
+| **Test monitoring and control** | **Test progress reports**, documentation of **control directives**, information about risks |
+| **Test analysis** | (Prioritized) **test conditions** (e.g., acceptance criteria), **defect reports about defects in the test basis** (if not fixed directly) |
+| **Test design** | (Prioritized) **test cases**, **test charters**, **coverage items**, **test data requirements**, **test environment requirements** |
+| **Test implementation** | **Test procedures**, manual and automated **test scripts**, **test suites**, **test data**, **test execution schedule**, **test environment items** (e.g., stubs, drivers, simulators, service virtualizations) |
+| **Test execution** | **Test logs**, **defect reports** |
+| **Test completion** | **Test completion report**, action items for improvement, documented **lessons learned**, **change requests** (e.g., as product backlog items) |
+
+A **risk register** is a list of risks together with their likelihood, impact and information about risk mitigation.
+
+:::caution[Exam pitfall: "requirements" vs. the real thing]
+**Test data requirements** and **test environment requirements** are design work products. The actual **test data** and **test environment items** (stubs, drivers…) are implementation work products.
+:::
+
+### 1.4.4 Traceability between the test basis and testware
+
+To implement effective test monitoring and test control, establish and maintain **traceability** throughout the test process between:
+
+**test basis elements** ⟷ **testware** (test conditions, risks, test cases) ⟷ **test results** ⟷ **defects**
+
+Why traceability is valuable:
+
+- **Coverage evaluation.** It helps a lot if **measurable coverage criteria** are defined in the test basis. These criteria can act as **key performance indicators** showing to what extent the test objectives have been achieved. For example:
+  - Traceability of **test cases to requirements** verifies that the **requirements are covered** by test cases.
+  - Traceability of **test results to risks** helps evaluate the level of **residual risk** in a test object.
+- **Impact analysis:** it makes it possible to determine the **impact of changes**.
+- **Audits and governance:** it facilitates **audits** and helps meet **IT governance** criteria.
+- **Understandable reporting:** it makes **test progress reports** and **test completion reports** easier to understand by including the status of test basis elements. It also helps communicate technical aspects of testing to stakeholders.
+- **Assessment:** it provides information to assess **product quality**, **process capability** and **project progress** against business goals.
+
+### 1.4.5 Roles in testing
+
+The syllabus covers two principal roles. The activities assigned to each depend on the project and product context, the skills of the people and the organization.
+
+| | Test management role | Testing role |
+|---|---|---|
+| Overall responsibility | The **test process**, the **test team** and **leadership** of the test activities | The **engineering (technical)** aspect of testing |
+| Main focus | Test **planning**, test **monitoring**, test **control**, test **completion** | Test **analysis**, test **design**, test **implementation**, test **execution** |
+
+- The way the test management role is carried out **varies with the context**. In Agile development, some test management tasks may be handled by the **Agile team**. Tasks that span several teams or the whole organization may be done by **test managers outside the development team**.
+- **Different people** may take on these roles at different times. The test management role can be performed by a team leader, a test manager, a development manager, etc.
+- **One person can take on both roles at the same time.**
+
+:::caution[Exam pitfall: roles are not job titles]
+A "role" is a set of responsibilities, not a person or a job title. Options claiming that "only a person with the title Test Manager can perform the test management role" or that "the two roles must always be held by different people" are wrong.
+:::
+
+## Key takeaways
+
+- The test process has seven groups of activities: **planning, monitoring and control, analysis, design, implementation, execution, completion**. They are often iterative or parallel.
+- **Analysis = what** to test (test conditions). **Design = how** (test cases, coverage items). **Implementation = prepare** (procedures, suites, scripts, data, environment, schedule).
+- **Context factors** (stakeholders, team, domain, technology, constraints, organization, SDLC, tools) shape strategy, techniques, automation, coverage, testware detail and reporting.
+- Every activity produces **testware**. Know which work products belong to which activity.
+- **Traceability** supports coverage evaluation, impact analysis, audits, governance and understandable reporting.
+- **Test management role:** planning, monitoring, control, completion. **Testing role:** analysis, design, implementation, execution. One person can hold both.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-4" />
+
+<LessonComplete />

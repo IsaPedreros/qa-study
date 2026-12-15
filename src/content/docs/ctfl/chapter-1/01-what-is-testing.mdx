@@ -1,0 +1,140 @@
+---
+title: 'Lesson 1 — What Is Testing?'
+description: What software testing is (and is not), the typical test objectives, and how testing differs from debugging.
+sidebar:
+  label: '1. What is testing?'
+  order: 1
+lesson:
+  certification: ctfl
+  number: 1
+  chapter: 1
+  los: ['FL-1.1.1', 'FL-1.1.2']
+  sections: ['1.1']
+  minutes: 25
+  keywords:
+    - testing
+    - test object
+    - test objective
+    - verification
+    - validation
+    - debugging
+    - defect
+    - failure
+---
+
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Software that does not work as expected can cost money, time and reputation. In extreme cases it can even cause injury or death. **Testing** helps by finding defects and by evaluating quality, so that the risk of failures in operation goes down.
+
+This first lesson clears up what testing really is. It is much more than "running the software and checking the results". Then it lists **why** we test (the test objectives). Finally, it separates testing from **debugging**: two activities that people often mix up.
+
+## 1.1 What is testing?
+
+### Definition
+
+**Testing** is a set of activities to **discover defects** and **evaluate the quality** of software work products. A work product that is being tested is called a **test object**.
+
+Testing assesses software quality and helps to **reduce the risk of software failure in operation**.
+
+### Two common misconceptions
+
+| Misconception | Reality according to the syllabus |
+|---|---|
+| "Testing is just executing tests." | Testing also includes **other activities** (planning, analysis, design and more, see lesson 4) and must be aligned with the software development lifecycle. |
+| "Testing is just checking the specification." | Testing involves **verification** *and* **validation**. |
+
+- **Verification:** checking whether the system **meets specified requirements**.
+- **Validation:** checking whether the system **meets users' and other stakeholders' needs** in its operational environment.
+
+:::tip[Memory hook]
+**Verification** asks "Did we build the product **right**?" (does it match the spec?). **Validation** asks "Did we build the **right** product?" (does it meet the real needs?).
+:::
+
+### Static and dynamic testing
+
+| | Dynamic testing | Static testing |
+|---|---|---|
+| Executes the software? | **Yes** | **No** |
+| Examples | Tests derived with test techniques and test approaches (chapter 4) | Reviews and static analysis (chapter 3) |
+
+### Testing is more than a technical activity
+
+- Testing must be **planned, managed, estimated, monitored and controlled** (chapter 5).
+- Testers use tools (chapter 6), but testing is **largely an intellectual activity**. It requires specialized knowledge, analytical skills, **critical thinking** and **systems thinking**.
+
+### 1.1.1 Test objectives
+
+The **typical test objectives** are:
+
+1. **Evaluating work products** such as requirements, user stories, designs and code
+2. **Causing failures and finding defects**
+3. **Ensuring required coverage** of a test object
+4. **Reducing the risk level** of inadequate software quality
+5. **Verifying** whether specified requirements have been fulfilled
+6. **Verifying compliance** with contractual, legal and regulatory requirements
+7. **Providing information to stakeholders** so they can make informed decisions
+8. **Building confidence** in the quality of the test object
+9. **Validating** whether the test object is complete and works as the stakeholders expect
+
+Test objectives **vary with the context**:
+
+- the work product being tested
+- the test level
+- risks
+- the SDLC being followed
+- business factors, such as corporate structure, competitive considerations or time to market
+
+:::caution[Exam pitfall: things that are NOT test objectives]
+Watch for options that sound plausible but are not test objectives:
+- **"Proving that the software has no defects."** Testing cannot prove the absence of defects (principle 1, lesson 3).
+- **"Fixing defects."** That is debugging, not testing.
+- **"Finding who caused the defect."** Testing is not about blame.
+:::
+
+### 1.1.2 Testing and debugging
+
+**Testing and debugging are separate activities.**
+
+- **Testing** can **trigger failures** caused by defects (dynamic testing) or **directly find defects** in the test object (static testing).
+- **Debugging** is concerned with **finding the causes** of failures (defects), **analyzing** them and **eliminating** them.
+
+#### After dynamic testing triggers a failure
+
+| Step | Activity | Who/what |
+|---|---|---|
+| 1 | **Reproduction** of the failure | Debugging |
+| 2 | **Diagnosis**: finding the defect | Debugging |
+| 3 | **Fixing** the defect | Debugging |
+| 4 | **Confirmation testing**: checks whether the fix resolved the problem. *Preferably done by the same person who performed the initial test.* | Testing |
+| 5 | **Regression testing** (optional): checks whether the fix caused failures in other parts of the test object | Testing |
+
+#### After static testing finds a defect
+
+Debugging only needs to **remove** the defect. There is **no need for reproduction or diagnosis**, because static testing finds defects directly and **cannot cause failures**.
+
+:::caution[Exam pitfall: who does what]
+- Testing **finds** (static) or **triggers** (dynamic). Debugging **diagnoses and fixes**. If an option says "testing fixes the defect" or "debugging finds failures by executing tests", it mixes them up.
+- Confirmation testing is **preferably** done by the person who ran the original test, not necessarily by the developer who fixed it.
+- Static testing never involves reproducing a failure: there is no failure to reproduce.
+:::
+
+## Key takeaways
+
+- Testing **discovers defects** and **evaluates quality**. The work product under test is the **test object**.
+- Testing is **not only test execution** and **not only verification**. It also includes validation.
+- **Dynamic testing** executes the software. **Static testing** does not.
+- Know the **nine typical test objectives**. They vary with context.
+- **Debugging** (reproduce → diagnose → fix) is separate from testing. It is followed by **confirmation testing** and possibly **regression testing**.
+- Defects found by static testing only need to be **removed**: no reproduction, no diagnosis.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-1" />
+
+<LessonComplete />

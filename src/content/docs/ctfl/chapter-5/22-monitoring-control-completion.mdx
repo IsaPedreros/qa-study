@@ -1,0 +1,122 @@
+---
+title: 'Lesson 22 — Test Monitoring, Test Control and Test Completion'
+description: Test monitoring and control directives, common test metrics, test progress and test completion reports, and the ways to communicate the status of testing.
+sidebar:
+  label: '22. Monitoring, control & completion'
+  order: 22
+lesson:
+  certification: ctfl
+  number: 22
+  chapter: 5
+  los: ['FL-5.3.1', 'FL-5.3.2', 'FL-5.3.3']
+  sections: ['5.3']
+  minutes: 35
+  keywords:
+    - test monitoring
+    - test control
+    - test progress report
+    - test completion report
+---
+
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Once testing is underway, three questions keep coming up:
+
+- **"How are we doing?"** → **test monitoring** gathers information and **metrics**.
+- **"What do we change?"** → **test control** turns that information into **control directives** (reprioritize, add resources, adjust the schedule).
+- **"What did we achieve?"** → **test completion** consolidates the results at milestones.
+
+All of it has to be **communicated**: regularly with **test progress reports**, and at the end with a **test completion report**. The format depends on the audience, from a quick chat with the team to a formal report for management.
+
+## 5.3 Test monitoring, test control and test completion
+
+| Activity | What it does |
+|---|---|
+| **Test monitoring** | **Gathers information** about testing. Used to assess **test progress** and to measure whether the **exit criteria** (or the related test tasks) are satisfied, e.g., targets for coverage of product risks, requirements or acceptance criteria |
+| **Test control** | Uses the monitoring information to provide guidance and the necessary **corrective actions**, in the form of **control directives**, to achieve the most effective and efficient testing |
+| **Test completion** | **Collects data** from completed test activities to **consolidate experience, testware and other relevant information** |
+
+**Examples of control directives:**
+
+- **reprioritizing tests** when an identified risk becomes an issue,
+- **re-evaluating** whether a test item meets **entry or exit criteria** because of rework,
+- **adjusting the test schedule** to address a delay in the delivery of the test environment,
+- **adding new resources** when and where needed.
+
+**Test completion happens at project milestones,** such as when:
+
+- a **test level** is completed,
+- an **agile iteration** is finished,
+- a **test project** is completed (or **cancelled**),
+- a **software system is released**,
+- a **maintenance release** is completed.
+
+### 5.3.1 Metrics used in testing
+
+Test metrics show **progress against the planned schedule and budget**, the **current quality of the test object**, and the **effectiveness of the test activities** with respect to the test objectives or an iteration goal. Test monitoring gathers them to support test control and test completion.
+
+| Category | Examples |
+|---|---|
+| **Project progress** metrics | Task completion, resource usage, test effort |
+| **Test progress** metrics | Test case implementation progress, test environment preparation progress, number of test cases run/not run and passed/failed, test execution time |
+| **Product quality** metrics | Availability, response time, mean time to failure |
+| **Defect** metrics | Number and priorities of defects found/fixed, defect density, defect detection percentage |
+| **Risk** metrics | Residual risk level |
+| **Coverage** metrics | Requirements coverage, code coverage |
+| **Cost** metrics | Cost of testing, organizational cost of quality |
+
+:::caution[Exam pitfall: metric categories]
+- "Number of test cases passed/failed" is a **test progress** metric, not a defect metric.
+- "Mean time to failure" and "response time" are **product quality** metrics.
+- "Defect detection percentage" and "defect density" are **defect** metrics.
+:::
+
+### 5.3.2 Purpose, content and audience for test reports
+
+**Test reporting** summarizes and communicates test information **during and after** testing.
+
+| | Test progress report | Test completion report |
+|---|---|---|
+| When | **During** test monitoring and control, **on a regular basis** (e.g., daily, weekly) | During **test completion**, when a project, test level or test type is complete and, ideally, its **exit criteria have been met** |
+| Purpose | Support **ongoing test control**. Provide enough information to **modify the schedule, resources or test plan** when needed | **Summarize** a specific test activity (test level, cycle, iteration) and give information for **subsequent testing** |
+| Typical content | Testing **period**. Test **progress** (ahead or behind schedule), including notable deviations. **Impediments** and their workarounds. Test **metrics**. **New and changed risks** in the period. Testing **planned for the next period** | Test **summary**. Testing and product quality **evaluation based on the original test plan** (objectives and exit criteria). **Deviations from the test plan** (schedule, duration, effort). Impediments and workarounds. Test **metrics** based on progress reports. **Unmitigated risks**, **defects not fixed**. **Lessons learned** |
+| Formality and frequency | Within the team, often **frequent and informal** | Follows a **set template** and occurs **only once** |
+
+- **Different audiences** need different information, and they influence the **degree of formality** and the **frequency** of reporting.
+- ISO/IEC/IEEE 29119-3 includes templates for test progress reports (called **test status reports**) and test completion reports.
+
+### 5.3.3 Communicating the status of testing
+
+The best way to communicate test status depends on test management concerns, organizational test strategies, regulatory standards or, in self-organizing teams, the team itself.
+
+**Options** (one or more can be used):
+
+- **verbal communication** with team members and other stakeholders,
+- **dashboards** (e.g., CI/CD dashboards, task boards, burn-down charts),
+- **electronic communication channels** (e.g., email, chat),
+- **online documentation**,
+- **formal test reports**.
+
+**Guidelines:**
+
+- **More formal communication** may be more appropriate for **distributed teams**, where face-to-face communication is not always possible because of distance or time differences.
+- **Different stakeholders** are interested in **different information**, so communication should be **tailored** to them.
+
+## Key takeaways
+
+- **Monitoring** gathers information. **Control** issues **control directives** (reprioritize, re-evaluate criteria, adjust the schedule, add resources). **Completion** consolidates experience and testware at **milestones**.
+- Metric categories: **project progress, test progress, product quality, defect, risk, coverage, cost**.
+- **Progress reports:** regular, support control, include the period, progress, impediments, metrics, new risks and next steps. **Completion reports:** once, set template, evaluation against the plan, deviations, unmitigated risks, unfixed defects, lessons learned.
+- Status can be communicated verbally, through dashboards, chat or email, online documentation or formal reports. **Tailor** it to the audience, and use **more formality for distributed teams**.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-22" />
+
+<LessonComplete />

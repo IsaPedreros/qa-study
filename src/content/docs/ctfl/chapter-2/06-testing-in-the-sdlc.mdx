@@ -1,0 +1,174 @@
+---
+title: 'Lesson 6 — Testing in the Context of an SDLC'
+description: How the chosen software development lifecycle shapes testing, good practices for any SDLC, test-first approaches (TDD, ATDD, BDD), DevOps, shift left and retrospectives.
+sidebar:
+  label: '6. Testing in the SDLC'
+  order: 6
+lesson:
+  certification: ctfl
+  number: 6
+  chapter: 2
+  los: ['FL-2.1.1', 'FL-2.1.2', 'FL-2.1.3', 'FL-2.1.4', 'FL-2.1.5', 'FL-2.1.6']
+  sections: ['2.1']
+  minutes: 45
+  keywords:
+    - shift left
+    - test level
+    - test type
+    - regression testing
+---
+
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Testing never happens in a vacuum. It lives inside a **software development lifecycle (SDLC)**: waterfall, iterative, Agile, DevOps… The SDLC decides *when* you can test, *how much* you document and *how much* you automate.
+
+This lesson covers:
+
+- how each kind of SDLC changes testing,
+- four good practices that apply to **every** SDLC,
+- development approaches where **tests come first** (TDD, ATDD, BDD),
+- what **DevOps** brings to testing,
+- **shift left** (testing earlier),
+- **retrospectives** as a way to keep improving.
+
+Most LOs here are K1/K2, but there are six of them, so it is a long lesson. Split it over two sessions if you prefer.
+
+## 2.1 Testing in the context of a software development lifecycle
+
+An **SDLC model** is an abstract, high-level representation of the software development process. It defines how the development phases and types of activities relate to each other, **logically and chronologically**.
+
+| Category | Examples |
+|---|---|
+| **Sequential** development models | Waterfall model, V-model |
+| **Iterative** development models | Spiral model, prototyping |
+| **Incremental** development models | Unified Process |
+
+Some activities can also be described by more detailed **software development methods and Agile practices**: ATDD, BDD, domain-driven design (DDD), extreme programming (XP), feature-driven development (FDD), Kanban, Lean IT, Scrum and TDD.
+
+### 2.1.1 Impact of the software development lifecycle on testing
+
+Testing **must be adapted to the SDLC** to succeed. The choice of SDLC impacts:
+
+- the **scope and timing** of test activities (e.g., test levels and test types),
+- the **level of detail** of test documentation,
+- the choice of **test techniques and test approach**,
+- the **extent of test automation**,
+- the **role and responsibilities** of a tester.
+
+| SDLC | What it means for testing |
+|---|---|
+| **Sequential** | In the early phases, testers typically take part in **requirement reviews, test analysis and test design**. Executable code is usually created in later phases, so **dynamic testing typically cannot be performed early**. |
+| **Iterative and incremental** | Each iteration is assumed to deliver a working prototype or product increment. So in **each iteration**, both **static and dynamic testing** may be performed **at all test levels**. Frequent delivery requires **fast feedback** and **extensive regression testing**. |
+| **Agile** | Change may occur throughout the project. So Agile favors **lightweight work product documentation** and **extensive test automation** (to make regression testing easier). Most **manual testing** tends to use **experience-based test techniques**, which do not need extensive prior test analysis and design. |
+
+:::caution[Exam pitfall]
+In **sequential** models, testers are **not** idle at the start: they review requirements and do test analysis and design. What usually can't happen early is **dynamic** testing, because there is no executable code yet.
+:::
+
+### 2.1.2 Software development lifecycle and good testing practices
+
+These good practices apply **regardless of the SDLC model**:
+
+1. **Every development activity has a corresponding test activity**, so that all development activities are subject to quality control.
+2. **Different test levels have specific and different test objectives.** Testing can then be appropriately comprehensive while **avoiding redundancy**.
+3. **Test analysis and design for a test level begin during the corresponding development phase**, which follows the principle of **early testing**.
+4. **Testers review work products as soon as drafts are available**, so earlier testing and defect detection can support **shift left**.
+
+### 2.1.3 Testing as a driver for software development
+
+TDD, ATDD and BDD are similar approaches in which **tests are defined as a means of directing development**. All of them:
+
+- implement the principle of **early testing** and follow **shift left**, because **tests are defined before the code is written**,
+- support an **iterative development model**,
+- may keep the tests as **automated tests** to ensure code quality in future adaptations and refactoring.
+
+| | Test-Driven Development (TDD) | Acceptance Test-Driven Development (ATDD) | Behavior-Driven Development (BDD) |
+|---|---|---|---|
+| Core idea | **Directs coding through test cases** (instead of extensive software design) | **Derives tests from acceptance criteria** as part of the system design process | Expresses the **desired behavior** with test cases in a **simple form of natural language** that stakeholders can easily understand |
+| How it works | Tests are written first → code is written to satisfy the tests → **tests and code are refactored** | Tests are written **before** the part of the application is developed to satisfy them | Usually uses the **Given/When/Then** format. Test cases should then be **automatically translated into executable tests** |
+
+:::tip[Memory hook]
+**TDD** → developer's view, **code** level, "red-green-refactor". **ATDD** → **acceptance criteria**, team and business view. **BDD** → **behavior** in **Given/When/Then** natural language.
+:::
+
+### 2.1.4 DevOps and testing
+
+**DevOps** is an **organizational approach** that creates synergy by getting **development (including testing) and operations** to work together toward common goals.
+
+- It requires a **cultural shift** that bridges the gaps between development and operations and treats their functions with **equal value**.
+- It promotes **team autonomy**, **fast feedback**, **integrated toolchains** and technical practices such as **continuous integration (CI)** and **continuous delivery (CD)**.
+- Teams build, test and release high-quality code faster through a **DevOps delivery pipeline**.
+
+| Benefits for testing | Risks and challenges |
+|---|---|
+| **Fast feedback** on code quality and on whether changes adversely affect existing code | The **DevOps delivery pipeline** must be defined and established |
+| **CI promotes shift left**: developers submit high-quality code with component tests and static analysis | **CI/CD tools** must be introduced and maintained |
+| Automated processes like CI/CD help establish **stable test environments** | **Test automation** requires additional resources and may be difficult to establish and maintain |
+| Increased **visibility of non-functional quality characteristics** (e.g., performance efficiency, reliability) | |
+| Automation through a pipeline **reduces the need for repetitive manual testing** | |
+| The **risk of regression is minimized** thanks to the scale and range of automated regression tests | |
+
+:::caution[Exam pitfall]
+DevOps involves a high level of automated testing, but **manual testing, especially from the user's perspective, is still needed**. Options saying that DevOps "eliminates manual testing" are wrong.
+:::
+
+### 2.1.5 Shift left
+
+The principle of **early testing** is sometimes called **shift left**, because testing is performed **earlier in the SDLC**. Testing should not wait for code to be implemented or components to be integrated. But **shift left does not mean that testing later in the SDLC should be neglected**.
+
+Good practices that achieve shift left:
+
+- **Reviewing the specification from the perspective of testers.** These reviews often find potential defects such as **ambiguities, incompleteness and inconsistencies**.
+- **Writing test cases before the code is written**, and running the code in a **test harness** during implementation.
+- **Using CI, and even better CD**, for fast feedback and automated component tests that accompany the source code when it is submitted.
+- **Completing static analysis of source code before dynamic testing**, or as part of an automated process.
+- **Performing non-functional testing starting at the component test level**, where possible. Non-functional tests tend to be done late, when a complete system and a representative environment exist, so starting them earlier is a form of shift left.
+
+Cost and buy-in:
+
+- Shift left **might cost extra training, effort or money early**, but it is expected to **save effort or costs later**.
+- **Stakeholders must be convinced and bought into** the concept.
+
+### 2.1.6 Retrospectives and process improvement
+
+**When:** often at the **end of a project or an iteration**, at a **release milestone**, or **whenever needed**. Timing and organization depend on the SDLC.
+
+**Who:** not only testers, but also developers, architects, the product owner, business analysts, etc.
+
+**What they discuss:**
+
+1. What was **successful** and should be **retained**?
+2. What was **not successful** and could be **improved**?
+3. How to **incorporate the improvements** and **retain the successes** in the future?
+
+The results should be **recorded** and are normally **part of the test completion report**. Retrospectives are critical for **continuous improvement**, and recommended improvements must be **followed up**.
+
+**Typical benefits for testing:**
+
+- increased **test effectiveness and efficiency** (by implementing process improvement suggestions),
+- increased **quality of testware** (by jointly reviewing the test processes),
+- **team bonding and learning** (by raising issues and proposing improvements),
+- improved **quality of the test basis** (by addressing deficiencies in the requirements),
+- **better cooperation between development and testing** (by regularly reviewing collaboration).
+
+## Key takeaways
+
+- The SDLC shapes the **scope and timing**, **documentation detail**, **techniques**, **automation** and **tester role**.
+- **Sequential:** early reviews, analysis and design, late dynamic testing. **Iterative/incremental:** static and dynamic testing in every iteration, lots of regression. **Agile:** light documentation, heavy automation, experience-based manual testing.
+- Four practices for **any** SDLC: a test activity for each development activity, distinct objectives per test level, early analysis and design, and early reviews of drafts.
+- **TDD, ATDD and BDD** write tests **before** code. They support early testing, shift left and iterative development.
+- **DevOps** brings fast feedback, CI/CD, stable environments and less regression risk, but needs a pipeline, tools and automation effort, and **manual testing is still needed**.
+- **Shift left** means testing earlier, **not** neglecting later testing. It needs stakeholder buy-in.
+- **Retrospectives** answer: keep what? improve what? how? Results usually go into the **test completion report**.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-6" />
+
+<LessonComplete />

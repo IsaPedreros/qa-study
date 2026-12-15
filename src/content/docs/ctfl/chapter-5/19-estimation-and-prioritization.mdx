@@ -1,0 +1,147 @@
+---
+title: 'Lesson 19 — Test Effort Estimation and Test Case Prioritization'
+description: How to use ratios, extrapolation, Wideband Delphi and three-point estimation to estimate test effort, and how to prioritize test cases by risk, coverage and requirements.
+sidebar:
+  label: '19. Estimation & prioritization'
+  order: 19
+lesson:
+  certification: ctfl
+  number: 19
+  chapter: 5
+  los: ['FL-5.1.4', 'FL-5.1.5']
+  sections: ['5.1.4', '5.1.5']
+  minutes: 45
+  keywords:
+    - test planning
+    - risk-based testing
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Two very practical questions every test team faces:
+
+1. **"How long will testing take?"** The syllabus gives four **estimation techniques**: two based on data (**ratios** and **extrapolation**) and two based on experts (**Wideband Delphi** and **three-point estimation**).
+2. **"In which order should we run the tests?"** **Prioritization** puts the most important tests first, by **risk**, **coverage** or **requirement priority**, while respecting **dependencies** and **resource availability**.
+
+Both LOs are **K3**. Expect calculations (especially three-point estimation) and ordering exercises.
+
+## 5.1 Test planning (continued)
+
+### 5.1.4 Estimation techniques
+
+**Test effort estimation** predicts the amount of test-related work needed to meet the test objectives.
+
+- Make clear to stakeholders that the estimate is **based on assumptions** and is **always subject to estimation error**.
+- Estimates for **small tasks are usually more accurate** than for large ones. So **decompose** a large task into smaller tasks and estimate those.
+
+| Technique | Type | How it works |
+|---|---|---|
+| **Estimation based on ratios** | **Metrics-based** | Collect figures from **previous projects within the organization** to derive "standard" ratios. The organization's **own historical ratios** are generally the **best source** |
+| **Extrapolation** | **Metrics-based** | Take measurements **as early as possible in the current project**. With enough observations, approximate the remaining effort by **extrapolating** (usually with a mathematical model). **Very suitable in iterative SDLCs** |
+| **Wideband Delphi** | **Expert-based**, iterative | Each expert estimates **in isolation**. If estimates deviate beyond agreed boundaries, the experts **discuss**, then each re-estimates **in isolation**. Repeat until **consensus**. **Planning Poker** is a variant common in Agile (cards with numbers that represent effort size) |
+| **Three-point estimation** | **Expert-based** | Experts give the most **optimistic (a)**, most **likely (m)** and most **pessimistic (b)** estimates. The final estimate is their **weighted arithmetic mean** |
+
+**Three-point estimation formulas** (most popular version):
+
+- **E = (a + 4 × m + b) ÷ 6**
+- **Standard deviation (measurement error): SD = (b − a) ÷ 6**
+- Result: **E ± SD**
+
+:::caution[Exam pitfalls]
+- **Metrics-based vs. expert-based.** Ratios and extrapolation use **data**. Wideband Delphi and three-point estimation use **experts**.
+- **Ratios** come from **previous** projects. **Extrapolation** uses data from the **current** project.
+- **Wideband Delphi:** experts estimate **in isolation** each round. Discussing first and estimating together is not Wideband Delphi.
+- **Three-point:** the most likely value is weighted **×4**, and the divisor is **6**. A common wrong option uses a simple average (a + m + b) ÷ 3.
+:::
+
+### 5.1.5 Test case prioritization
+
+Once test cases and test procedures are assembled into test suites, they are arranged in a **test execution schedule** that defines the order in which they run.
+
+| Strategy | Order of execution |
+|---|---|
+| **Risk-based prioritization** | Based on the results of **risk analysis**. Test cases covering the **most important risks** run first |
+| **Coverage-based prioritization** | Based on **coverage** (e.g., statement coverage). The test cases with the **highest coverage** run first |
+| — variant: **additional coverage prioritization** | The test case with the highest coverage runs first. Each **next** test case is the one that achieves the **highest additional coverage** |
+| **Requirements-based prioritization** | Based on the **priorities of the requirements** traced to the test cases. Requirement priorities are **defined by stakeholders**. Tests for the most important requirements run first |
+
+**Constraints on the ideal order:**
+
+- **Dependencies.** If a higher-priority test case **depends on** a lower-priority one, the **lower-priority test case must run first**.
+- **Resource availability.** The order must consider tools, test environments or people that may only be available in a **specific time window**.
+
+## Worked examples
+
+### Example 1: estimation calculations
+
+<Steps>
+
+1. **Ratios.** In previous similar projects, the development-to-test effort ratio was **5 : 2**. The new project expects **1,000 person-days** of development. Test effort = 1,000 × 2 ÷ 5 = **400 person-days**.
+
+2. **Extrapolation.** The test effort in the last three iterations was 30, 36 and 33 person-days. Using the average as the model, the next iteration is estimated at (30 + 36 + 33) ÷ 3 = **33 person-days**.
+
+3. **Three-point estimation.** For testing a new payment module, the experts estimate a = 10, m = 16 and b = 34 person-hours.
+   - E = (10 + 4 × 16 + 34) ÷ 6 = (10 + 64 + 34) ÷ 6 = 108 ÷ 6 = **18**
+   - SD = (34 − 10) ÷ 6 = 24 ÷ 6 = **4**
+   - Estimate: **18 ± 4 person-hours**, i.e., between 14 and 22 person-hours.
+
+</Steps>
+
+### Example 2: prioritization with a dependency
+
+> Five test cases with priorities (1 = highest) and one dependency: **TC2 needs the customer account created by TC4**.
+>
+> | Test case | Priority | Depends on |
+> |---|---|---|
+> | TC1 | 3 | — |
+> | TC2 | 1 | TC4 |
+> | TC3 | 2 | — |
+> | TC4 | 4 | — |
+> | TC5 | 5 | — |
+
+<Steps>
+
+1. **Ideal order by priority:** TC2, TC3, TC1, TC4, TC5.
+
+2. **Apply the dependency.** TC2 (priority 1) depends on TC4 (priority 4), so **TC4 must run before TC2**.
+
+3. **Resulting schedule:** **TC4, TC2, TC3, TC1, TC5**. TC4 moves up only as far as needed, and the rest keep their priority order.
+
+</Steps>
+
+### Example 3: additional coverage prioritization
+
+> Requirements covered by each test case: TC-A covers R1, R2, R3. TC-B covers R3, R4. TC-C covers R1, R2. TC-D covers R5.
+
+<Steps>
+
+1. **First:** the test case with the highest coverage is **TC-A** (3 requirements).
+
+2. **Next:** compare the **additional** coverage. TC-B adds R4 (+1), TC-C adds nothing (+0), TC-D adds R5 (+1). On a tie, pick either, for example **TC-B**.
+
+3. **Then:** TC-D adds R5 (+1), TC-C adds nothing. So **TC-D**, then **TC-C**.
+
+4. **Order:** TC-A, TC-B, TC-D, TC-C. With plain coverage-based prioritization (no "additional"), TC-C (2 requirements) would have run before TC-B and TC-D.
+
+</Steps>
+
+## Key takeaways
+
+- Estimates are based on **assumptions** and always have **error**. **Decompose** large tasks into smaller ones.
+- **Metrics-based:** **ratios** (previous projects) and **extrapolation** (current project, ideal for iterative SDLCs). **Expert-based:** **Wideband Delphi** (estimate in isolation, discuss, repeat until consensus; Planning Poker is a variant) and **three-point**.
+- **Three-point:** **E = (a + 4m + b) ÷ 6**, **SD = (b − a) ÷ 6**.
+- Prioritization strategies: **risk-based**, **coverage-based** (and **additional coverage**) and **requirements-based**.
+- **Dependencies** and **resource availability** can override the ideal priority order.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-19" />
+
+<LessonComplete />

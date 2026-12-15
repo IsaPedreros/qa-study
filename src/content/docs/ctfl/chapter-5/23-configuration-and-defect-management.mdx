@@ -1,0 +1,142 @@
+---
+title: 'Lesson 23 — Configuration Management and Defect Management'
+description: How configuration management supports testing, the defect management process, and how to prepare a complete defect report.
+sidebar:
+  label: '23. Configuration & defect management'
+  order: 23
+lesson:
+  certification: ctfl
+  number: 23
+  chapter: 5
+  los: ['FL-5.4.1', 'FL-5.5.1']
+  sections: ['5.4', '5.5']
+  minutes: 40
+  keywords:
+    - defect management
+    - defect report
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Two kinds of housekeeping keep testing trustworthy:
+
+- **Configuration management (CM)** makes sure you always know **exactly which version** of everything you tested: the code, the test cases, the environment. Without it, you can't reproduce results or trust traceability.
+- **Defect management** makes sure every anomaly found is **recorded, analyzed, decided on and closed**, following a clear workflow.
+
+The central skill of this lesson is **K3**: **writing a good defect report**, one that gives developers everything they need to reproduce and fix the problem.
+
+## 5.4 Configuration management
+
+In testing, **configuration management (CM)** provides a discipline for **identifying, controlling and tracking** work products as **configuration items**. Examples: test plans, test strategies, test conditions, test cases, test scripts, test results, test logs and test reports.
+
+- For a **complex configuration item** (e.g., a **test environment**), CM records the **items it consists of, their relationships and versions**.
+- If the configuration item is **approved for testing**, it becomes a **baseline** and can only be changed through a **formal change control process**.
+- CM keeps a record of changed configuration items when a **new baseline** is created. It is possible to **revert to a previous baseline** to **reproduce previous test results**.
+
+**To properly support testing, CM ensures that:**
+
+- **all configuration items**, including **test items** (individual parts of the test object), are **uniquely identified**, **version controlled**, **tracked for changes** and **related to other configuration items**, so that **traceability** can be maintained throughout the test process,
+- all identified documentation and software items are **referenced unambiguously in testware**.
+
+CI, continuous delivery, continuous deployment and the associated testing are typically implemented as part of an **automated DevOps pipeline**, which normally includes **automated CM**.
+
+:::caution[Exam pitfall: baselines]
+Once a configuration item is approved for testing, it becomes a **baseline**. It can't be changed freely after that: changes go through **formal change control**. Being able to **revert to a previous baseline** is what makes it possible to **reproduce previous test results**.
+:::
+
+## 5.5 Defect management
+
+Since one of the major test objectives is to find defects, an **established defect management process** is essential.
+
+- The reported anomalies may turn out to be **real defects or something else** (e.g., a **false-positive result** or a **change request**). This is resolved while handling the defect reports.
+- Anomalies may be reported in **any phase** of the SDLC, and the form depends on the SDLC.
+- **At a minimum**, the process includes a **workflow** for handling individual defects or anomalies from **discovery to closure**, and **rules for their classification**.
+- The workflow typically includes: **log** the reported anomalies → **analyze and classify** them → **decide on a response** (e.g., fix it or keep it as it is) → **close** the defect report.
+- The process **must be followed by all involved stakeholders**.
+- It is advisable to handle defects from **static testing** (especially static analysis) **in a similar way**.
+
+### Objectives of a defect report
+
+- Provide those responsible for handling and resolving defects with **sufficient information to resolve the issue**.
+- Provide a means of **tracking the quality** of the work product.
+- Provide **ideas for improvement** of the development and test process.
+
+### Content of a defect report (logged during dynamic testing)
+
+| Field | What it contains |
+|---|---|
+| **Unique identifier** | — |
+| **Title** | A **short summary** of the anomaly |
+| **Date, issuing organization, author** | Including the author's **role** |
+| **Test object and test environment** | Identification of both |
+| **Context** | The test case being run, the test activity, the SDLC phase, and other relevant information such as the test technique, checklist or test data used |
+| **Description of the failure** | Enables **reproduction and resolution**: the **test steps** that detected the anomaly, and relevant test logs, database dumps, screenshots or recordings |
+| **Expected results and actual results** | — |
+| **Severity** | The **degree of impact** on the interests of stakeholders or on requirements |
+| **Priority to fix** | — |
+| **Status** | E.g., open, deferred, duplicate, waiting to be fixed, awaiting confirmation testing, re-opened, closed, rejected |
+| **References** | E.g., to the test case |
+
+Some of this data may be **filled in automatically** by defect management tools (e.g., identifier, date, author, initial status). ISO/IEC/IEEE 29119-3 calls defect reports **incident reports**.
+
+:::caution[Exam pitfalls]
+- **Severity ≠ priority.** **Severity** is the **degree of impact**. **Priority** is **how urgently to fix** it. A typo in the company name on the home page can be low severity but high priority.
+- **Expected AND actual results** are both needed. "It doesn't work" is not an actual result.
+- **The test environment** (browser, OS, build version) is a required piece of information, because many failures depend on it.
+- **An anomaly is not necessarily a defect.** It may be a false positive or a change request.
+:::
+
+## Worked example: preparing a defect report
+
+> **Situation:** on 24 November 2026, tester Ana Ruiz (QA team of Shop Inc.) runs test case TC-CHK-017 on build 3.4.1 in the staging environment (Chrome 131, Windows 11). Steps: log in as `user_basic`, add 2 × "Blue Mug" (12.00 EUR each), apply the code SAVE10 (10% off), go to checkout. The order summary shows **24.00 EUR**. The acceptance criterion says the discount must be applied: **21.60 EUR**. The failure happens every time. The release is planned in 3 days, and the code SAVE10 is part of a marketing campaign starting on release day.
+
+<Steps>
+
+1. **Unique identifier and title.** For example, *DEF-482: "Discount code SAVE10 not applied to the order total at checkout"*. The title is short and specific. "Checkout broken" would be too vague.
+
+2. **Date, organization, author and role:** 2026-11-24, Shop Inc. QA team, Ana Ruiz (tester).
+
+3. **Test object and environment:** build 3.4.1, staging, Chrome 131 on Windows 11.
+
+4. **Context:** test case TC-CHK-017, system testing, test data user `user_basic` and product "Blue Mug".
+
+5. **Description of the failure (steps to reproduce):**
+   1. Log in as `user_basic`.
+   2. Add 2 × "Blue Mug" (12.00 EUR each) to the cart.
+   3. Apply discount code SAVE10.
+   4. Go to checkout and look at the order summary.
+
+   Attach a screenshot of the order summary and the relevant test log. Note that the failure is **reproducible every time**.
+
+6. **Expected vs. actual results:** expected total **21.60 EUR** (10% discount applied), actual total **24.00 EUR** (no discount).
+
+7. **Severity and priority.** **Severity:** for example *major*, because customers are charged more than advertised. **Priority:** *high*, because the campaign that depends on SAVE10 starts on release day in 3 days.
+
+8. **Status and references.** Status *open*. References to TC-CHK-017 and to the user story with the acceptance criterion.
+
+</Steps>
+
+:::note[Severity and priority scales]
+The syllabus does not prescribe values for severity or priority. Organizations define their own scales (e.g., critical/major/minor, or P1–P4). What matters is that **severity reflects impact** and **priority reflects urgency**.
+:::
+
+## Key takeaways
+
+- **CM** identifies, controls and tracks work products as **configuration items**. Approved items become **baselines** and change only through **formal change control**. You can **revert** to reproduce results.
+- CM ensures unique identification, version control, change tracking and **traceability**, and **unambiguous references** in testware. In DevOps, CM is usually **automated** in the pipeline.
+- **Defect management:** a workflow from **discovery to closure** (log → analyze and classify → decide → close) plus **classification rules**, followed by **all stakeholders**. Anomalies may be false positives or change requests.
+- A defect report has three objectives: **resolution information**, **quality tracking** and **process improvement ideas**.
+- Key fields: **ID, title, date/author/role, test object and environment, context, reproduction steps, expected vs. actual, severity, priority, status, references**.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-23" />
+
+<LessonComplete />

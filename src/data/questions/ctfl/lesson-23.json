@@ -1,0 +1,120 @@
+{
+  "certification": "ctfl",
+  "lesson": 23,
+  "questions": [
+    {
+      "id": "ctfl-l23-q1",
+      "lo": "FL-5.4.1",
+      "k": "K2",
+      "stem": "How does configuration management (CM) support testing?",
+      "options": {
+        "a": "It ensures that all configuration items, including test items, are uniquely identified, version controlled, tracked for changes and related to each other, so that traceability can be maintained.",
+        "b": "It decides the priority with which defects should be fixed.",
+        "c": "It replaces the need for test planning by recording all test activities.",
+        "d": "It allows anyone to change a baseline at any time without control."
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "This is what CM ensures in order to properly support testing, according to the syllabus.",
+        "b": "Fix priority is part of defect management, not configuration management.",
+        "c": "CM does not replace test planning.",
+        "d": "Once approved for testing, a configuration item becomes a baseline and can only be changed through a formal change control process."
+      }
+    },
+    {
+      "id": "ctfl-l23-q2",
+      "lo": "FL-5.4.1",
+      "k": "K2",
+      "stem": "A tester needs to reproduce the exact results of a test run from three weeks ago. Which capability of configuration management makes this possible?",
+      "options": {
+        "a": "Reverting to a previous baseline",
+        "b": "Prioritizing test cases by risk",
+        "c": "Automatically closing old defect reports",
+        "d": "Merging all versions of the test object into one"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "CM keeps a record of changed configuration items when a new baseline is created, so it is possible to revert to a previous baseline to reproduce previous test results.",
+        "b": "Prioritization defines the order of test execution. It does not restore earlier versions.",
+        "c": "Closing defect reports is part of defect management and does not help reproduce old results.",
+        "d": "Merging versions would make it impossible to identify exactly what was tested."
+      }
+    },
+    {
+      "id": "ctfl-l23-q3",
+      "lo": "FL-5.5.1",
+      "k": "K3",
+      "stem": "A tester writes the following defect report:\n\n- ID: DEF-210\n- Title: Login fails\n- Steps: open the login page, enter a valid user name and password, click \"Log in\"\n- Actual result: error message \"Unexpected error 500\"\n- Severity: high, Priority: high\n\nWhich important information is MISSING and should be added so the defect can be reproduced and resolved?",
+      "options": {
+        "a": "The name of the developer who probably caused the defect",
+        "b": "The expected result, and the identification of the test object and test environment (e.g., build version, browser)",
+        "c": "A proposal for how to fix the code",
+        "d": "The total number of test cases executed that day"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Defect reports are not about blame. The developer's name is not one of the typical fields.",
+        "b": "A typical defect report includes the expected and actual results and the identification of the test object and test environment. Without them, the failure may not be reproducible.",
+        "c": "Proposing a fix is not part of the typical content. Diagnosing and fixing are debugging activities.",
+        "d": "This is a test progress metric, not information about the defect."
+      }
+    },
+    {
+      "id": "ctfl-l23-q4",
+      "lo": "FL-5.5.1",
+      "k": "K3",
+      "stem": "On the home page of a bank's website, the bank's name is misspelled in the header. It does not affect any functionality, but the marketing launch is tomorrow. How should severity and priority MOST likely be set in the defect report?",
+      "options": {
+        "a": "Severity: low, Priority: high",
+        "b": "Severity: high, Priority: low",
+        "c": "Severity: high, Priority: high, because every visible defect is severe",
+        "d": "Severity and priority are always the same, so they should be equal"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "Severity is the degree of impact: no functionality is affected, so the impact is low. Priority is the urgency to fix: the launch is tomorrow and the error is highly visible, so the priority is high.",
+        "b": "The impact on functionality is low, so a high severity is not justified, and the urgent launch argues for a high priority.",
+        "c": "Severity measures the degree of impact on stakeholders' interests or requirements, not visibility alone.",
+        "d": "Severity and priority are separate fields because they measure different things."
+      }
+    },
+    {
+      "id": "ctfl-l23-q5",
+      "lo": "FL-5.5.1",
+      "k": "K3",
+      "stem": "Which of the following is the BEST title for a defect report?",
+      "options": {
+        "a": "\"Bug in the app\"",
+        "b": "\"Search returns no results for product names containing an apostrophe (e.g., Children's Books)\"",
+        "c": "\"Developer forgot to escape characters again\"",
+        "d": "\"Please fix ASAP!!!\""
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Too vague. The title should be a short summary of the anomaly being reported.",
+        "b": "This title is a short, specific summary of the observed anomaly, including the condition that triggers it.",
+        "c": "This assigns blame and guesses the cause. A defect report describes the observed anomaly and should be constructive.",
+        "d": "This expresses urgency (which belongs in the priority field) but says nothing about the anomaly."
+      }
+    },
+    {
+      "id": "ctfl-l23-q6",
+      "lo": "FL-5.5.1",
+      "k": "K2",
+      "stem": "Which statement about the defect management process is CORRECT?",
+      "options": {
+        "a": "Every reported anomaly is a real defect in the code.",
+        "b": "At a minimum, the process includes a workflow from discovery to closure of anomalies and rules for their classification, and it must be followed by all involved stakeholders.",
+        "c": "Defects found by static testing should never be handled by the defect management process.",
+        "d": "Defect reports are only created during system testing."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Reported anomalies may turn out to be real defects or something else, e.g., a false-positive result or a change request.",
+        "b": "This is the minimum content of the defect management process described in the syllabus.",
+        "c": "It is advisable to handle defects from static testing (especially static analysis) in a similar way.",
+        "d": "Anomalies may be reported during any phase of the SDLC."
+      }
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+---
+/**
+ * All planned lessons of a certification, grouped by chapter, with links to the
+ * published ones and the reader's completion status (from localStorage).
+ * Usage in MDX: <LessonRoadmap certification="ctfl" />
+ */
+import { getCertification, progressStorageKey } from '../lib/certifications';
+import { getPublishedLessons } from '../lib/lesson-index';
+
+interface Props {
+	certification: string;
+}
+
+const cert = getCertification(Astro.props.certification);
+const published = await getPublishedLessons(cert.id);
+---
+
+<div class="roadmap not-content" data-roadmap data-storage-key={progressStorageKey(cert.id)}>
+	<p class="roadmap-progress">
+		Completed: <strong data-roadmap-done>0</strong> / {cert.lessons.length} lessons
+	</p>
+	{
+		cert.chapters.map((chapter) => (
+			<section>
+				<h3>
+					Chapter {chapter.number}: {chapter.title}
+					<span class="roadmap-chapter-meta">
+						{chapter.minutes} min in syllabus · {chapter.examQuestions.total} exam questions
+					</span>
+				</h3>
+				<table>
+					<thead>
+						<tr>
+							<th scope="col">#</th>
+							<th scope="col">Lesson</th>
+							<th scope="col">Learning objectives</th>
+							<th scope="col">Status</th>
+						</tr>
+					</thead>
+					<tbody>
+						{cert.lessons
+							.filter((l) => l.chapter === chapter.number)
+							.map((l) => {
+								const page = published.get(l.number);
+								return (
+									<tr data-lesson={l.number}>
+										<td>{l.number}</td>
+										<td>{page ? <a href={page.href}>{l.title}</a> : <span class="roadmap-soon">{l.title}</span>}</td>
+										<td class="roadmap-los">{l.los.join(', ')}</td>
+										<td data-status>{page ? 'Not started' : 'Coming soon'}</td>
+									</tr>
+								);
+							})}
+					</tbody>
+				</table>
+			</section>
+		))
+	}
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-roadmap]').forEach((root) => {
+		let done: number[] = [];
+		try {
+			done = JSON.parse(localStorage.getItem(root.dataset.storageKey!) ?? '[]');
+		} catch {}
+		root.querySelector('[data-roadmap-done]')!.textContent = String(done.length);
+		root.querySelectorAll<HTMLElement>('tr[data-lesson]').forEach((row) => {
+			if (done.includes(Number(row.dataset.lesson))) {
+				row.querySelector('[data-status]')!.textContent = '✓ Completed';
+				row.classList.add('is-done');
+			}
+		});
+	});
+</script>
+
+<style>
+	.roadmap h3 {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 0.75rem;
+		margin-top: 2rem;
+		font-size: var(--sl-text-h4);
+	}
+	.roadmap-chapter-meta {
+		font-size: var(--sl-text-sm);
+		font-weight: 400;
+		color: var(--sl-color-gray-3);
+	}
+	.roadmap table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--sl-text-sm);
+	}
+	.roadmap th,
+	.roadmap td {
+		border-bottom: 1px solid var(--sl-color-gray-5);
+		padding: 0.4rem 0.5rem;
+		text-align: start;
+		vertical-align: top;
+	}
+	.roadmap td:first-child {
+		width: 2.5rem;
+	}
+	.roadmap td:nth-child(3) {
+		width: 35%;
+	}
+	.roadmap td:last-child {
+		width: 8rem;
+		white-space: nowrap;
+	}
+	.roadmap-los {
+		color: var(--sl-color-gray-2);
+		font-family: var(--__sl-font-mono, monospace);
+		font-size: var(--sl-text-xs);
+	}
+	.roadmap-soon {
+		color: var(--sl-color-gray-3);
+	}
+	.roadmap tr.is-done [data-status] {
+		color: var(--sl-color-green-high);
+		font-weight: 600;
+	}
+</style>

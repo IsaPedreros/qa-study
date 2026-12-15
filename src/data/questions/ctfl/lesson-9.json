@@ -1,0 +1,120 @@
+{
+  "certification": "ctfl",
+  "lesson": 9,
+  "questions": [
+    {
+      "id": "ctfl-l9-q1",
+      "lo": "FL-3.1.1",
+      "k": "K1",
+      "stem": "Which of the following work products is NOT appropriate for static testing, according to the syllabus?",
+      "options": {
+        "a": "A product backlog item",
+        "b": "A contract",
+        "c": "Third-party executable code that should not be analyzed by tools for legal reasons",
+        "d": "A test charter"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "Product backlog items are explicitly listed as work products that can be examined by static testing.",
+        "b": "Contracts are explicitly listed as work products that can be examined by static testing.",
+        "c": "Work products that are difficult for humans to interpret and should not be analyzed by tools, such as third-party executable code (for legal reasons), are not appropriate for static testing.",
+        "d": "Test charters are explicitly listed as work products that can be examined by static testing."
+      }
+    },
+    {
+      "id": "ctfl-l9-q2",
+      "lo": "FL-3.1.1",
+      "k": "K1",
+      "stem": "Which statement about the work products that can be examined by static analysis is CORRECT?",
+      "options": {
+        "a": "Static analysis can be applied to any work product that can be read and understood by a person.",
+        "b": "Static analysis requires work products with a structure against which they can be checked, such as models, code or text with a formal syntax.",
+        "c": "Static analysis can only be applied to executable code.",
+        "d": "Static analysis can only be applied to requirements documents."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This describes the work products suitable for **reviews**, not static analysis.",
+        "b": "For static analysis, work products need a structure against which they can be checked, such as models, code or text with formal syntax.",
+        "c": "Static analysis does not execute anything. It can also check models and structured text, and spelling checkers are an example of static analysis tools.",
+        "d": "Static analysis is largely used on code, but also on other structured work products."
+      }
+    },
+    {
+      "id": "ctfl-l9-q3",
+      "lo": "FL-3.1.2",
+      "k": "K2",
+      "stem": "Which of the following BEST explains the value of static testing?",
+      "options": {
+        "a": "It can detect defects in the earliest phases of the SDLC, including defects that cannot be detected by dynamic testing, such as defects in non-executable work products.",
+        "b": "It replaces dynamic testing, because all defects can be found without executing the code.",
+        "c": "It is always cheaper to implement than dynamic testing, because reviews have no costs.",
+        "d": "It is mainly used to measure performance efficiency before the system is released."
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "Early detection and finding defects that dynamic testing cannot find (e.g., unreachable code, defects in non-executable work products) are key values of static testing.",
+        "b": "Static and dynamic testing are complementary. Some defect types can only be found by dynamic testing.",
+        "c": "Reviews can be costly to implement. The value is that **overall project costs** are usually much lower.",
+        "d": "Performance efficiency depends on executing code, so it is measured with dynamic testing."
+      }
+    },
+    {
+      "id": "ctfl-l9-q4",
+      "lo": "FL-3.1.2",
+      "k": "K2",
+      "stem": "A team is considering whether to involve business representatives, developers and testers in reviewing user stories early in the project. Which argument from the syllabus BEST supports this?",
+      "options": {
+        "a": "Involving many stakeholders makes reviews faster, because each participant reviews a smaller part.",
+        "b": "Static testing performed early can create a shared understanding among stakeholders and improve communication, so a wide variety of stakeholders should be involved.",
+        "c": "Only business representatives can detect defects in user stories.",
+        "d": "Involving many stakeholders removes the need for acceptance testing later."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "The syllabus does not justify stakeholder involvement by review speed.",
+        "b": "Early static testing creates shared understanding and improves communication. For this reason, the syllabus recommends involving a wide variety of stakeholders.",
+        "c": "Testers, developers and business representatives all contribute. Testers in particular explore and challenge user stories by asking the right questions.",
+        "d": "Static testing complements, and does not replace, later dynamic testing such as acceptance testing."
+      }
+    },
+    {
+      "id": "ctfl-l9-q5",
+      "lo": "FL-3.1.3",
+      "k": "K2",
+      "stem": "Which statement CORRECTLY contrasts static testing and dynamic testing?",
+      "options": {
+        "a": "Static testing causes failures, while dynamic testing finds defects directly.",
+        "b": "Static testing can only be applied to executable work products, while dynamic testing can also be applied to non-executable ones.",
+        "c": "Static testing finds defects directly, while dynamic testing causes failures from which the associated defects are determined through subsequent analysis.",
+        "d": "Static testing can measure performance efficiency, while dynamic testing can measure maintainability."
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "This is reversed.",
+        "b": "This is reversed: static testing can be applied to non-executable work products, while dynamic testing needs executable ones.",
+        "c": "This is one of the key differences listed in section 3.1.3.",
+        "d": "This is reversed: static testing measures characteristics independent of execution (e.g., maintainability), while dynamic testing measures those that depend on execution (e.g., performance efficiency)."
+      }
+    },
+    {
+      "id": "ctfl-l9-q6",
+      "lo": "FL-3.1.3",
+      "k": "K2",
+      "stem": "Which of the following defects is typically EASIER or cheaper to find with static testing than with dynamic testing?",
+      "options": {
+        "a": "A response time that is too slow under heavy load",
+        "b": "A mismatch in the number and order of parameters in an interface specification",
+        "c": "A memory leak that appears only after the system has run for several days",
+        "d": "A failure that only occurs on one specific mobile device model"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Response time under load depends on executing the code, so it is found by dynamic (performance) testing.",
+        "b": "Incorrect interface specifications (e.g., mismatched number, type or order of parameters) are listed among the defects that are easier or cheaper to find with static testing.",
+        "c": "A problem that appears after long execution is observed by running the system, i.e., dynamic testing.",
+        "d": "A device-specific failure is observed by executing the software on that device."
+      }
+    }
+  ]
+}

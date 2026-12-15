@@ -1,0 +1,139 @@
+{
+  "certification": "ctfl",
+  "lesson": 19,
+  "questions": [
+    {
+      "id": "ctfl-l19-q1",
+      "lo": "FL-5.1.4",
+      "k": "K3",
+      "stem": "Using three-point estimation, the experts estimate the test effort for a feature as follows: most optimistic **a = 4**, most likely **m = 7**, most pessimistic **b = 16** person-days.\n\nWhat is the final estimate?",
+      "options": {
+        "a": "9 ± 2 person-days",
+        "b": "8 ± 2 person-days",
+        "c": "7 ± 2 person-days",
+        "d": "8 ± 12 person-days"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "9 is the simple average (4 + 7 + 16) ÷ 3. Three-point estimation uses a weighted mean.",
+        "b": "E = (4 + 4 × 7 + 16) ÷ 6 = 48 ÷ 6 = 8. SD = (16 − 4) ÷ 6 = 2. So the estimate is 8 ± 2 person-days.",
+        "c": "7 is only the most likely value. The final estimate must combine all three values.",
+        "d": "E = 8 is correct, but the measurement error is (b − a) ÷ 6 = 2, not b − a = 12."
+      }
+    },
+    {
+      "id": "ctfl-l19-q2",
+      "lo": "FL-5.1.4",
+      "k": "K3",
+      "stem": "In previous similar projects of the organization, the ratio of development effort to test effort was **3 : 1**. The current project expects **900 person-days** of development effort.\n\nUsing estimation based on ratios, what is the estimated test effort?",
+      "options": {
+        "a": "225 person-days",
+        "b": "300 person-days",
+        "c": "450 person-days",
+        "d": "2,700 person-days"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This would correspond to a 4 : 1 ratio.",
+        "b": "Development : test = 3 : 1, so test effort = 900 ÷ 3 = 300 person-days.",
+        "c": "This would correspond to a 2 : 1 ratio.",
+        "d": "This multiplies by 3 instead of dividing. The test effort is the smaller part of the ratio."
+      }
+    },
+    {
+      "id": "ctfl-l19-q3",
+      "lo": "FL-5.1.4",
+      "k": "K2",
+      "stem": "Each expert estimates the test effort in isolation. The estimates are compared, and because some are far apart, the experts discuss their reasons. Then each expert estimates again in isolation. This repeats until consensus is reached. Which estimation technique is this?",
+      "options": {
+        "a": "Estimation based on ratios",
+        "b": "Extrapolation",
+        "c": "Wideband Delphi",
+        "d": "Three-point estimation"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "Ratios are a metrics-based technique using data from previous projects.",
+        "b": "Extrapolation is a metrics-based technique using measurements from the current project.",
+        "c": "Wideband Delphi is an iterative, expert-based technique: estimates in isolation, discussion of deviations, new estimates in isolation, repeated until consensus.",
+        "d": "Three-point estimation uses optimistic, most likely and pessimistic estimates combined with a formula. It does not involve rounds until consensus."
+      }
+    },
+    {
+      "id": "ctfl-l19-q4",
+      "lo": "FL-5.1.4",
+      "k": "K3",
+      "stem": "A Scrum team measured the following test effort in the last three sprints: **20, 26 and 23** person-days. They estimate the next sprint by extrapolating the average of the last three sprints.\n\nWhat is the estimate for the next sprint?",
+      "options": {
+        "a": "20 person-days",
+        "b": "23 person-days",
+        "c": "26 person-days",
+        "d": "69 person-days"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This is the minimum of the three values, not the average.",
+        "b": "(20 + 26 + 23) ÷ 3 = 69 ÷ 3 = 23 person-days. Extrapolation is very suitable in iterative SDLCs.",
+        "c": "This is the maximum of the three values, not the average.",
+        "d": "This is the sum of the three sprints, not the average."
+      }
+    },
+    {
+      "id": "ctfl-l19-q5",
+      "lo": "FL-5.1.5",
+      "k": "K3",
+      "stem": "The following test cases must be scheduled (priority 1 = highest):\n\n- TC1: priority 2\n- TC2: priority 1, depends on TC5\n- TC3: priority 3\n- TC4: priority 4\n- TC5: priority 5\n\nWhich execution order follows the priorities while respecting the dependency?",
+      "options": {
+        "a": "TC2, TC1, TC3, TC4, TC5",
+        "b": "TC5, TC2, TC1, TC3, TC4",
+        "c": "TC1, TC3, TC4, TC5, TC2",
+        "d": "TC5, TC4, TC3, TC1, TC2"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "TC2 runs before TC5, but it depends on TC5.",
+        "b": "TC2 has the highest priority but depends on TC5, so TC5 must run first. Then TC2, and the rest in priority order: TC1, TC3, TC4.",
+        "c": "TC2, the highest-priority test case, is run last although it only needs TC5 to run before it.",
+        "d": "This is close to the reverse of the priority order."
+      }
+    },
+    {
+      "id": "ctfl-l19-q6",
+      "lo": "FL-5.1.5",
+      "k": "K3",
+      "stem": "Four test cases cover the following requirements:\n\n- TC-A: R1, R2, R3, R4\n- TC-B: R1, R2\n- TC-C: R5, R6\n- TC-D: R3, R5\n\nUsing **additional coverage** prioritization, which test case should be executed SECOND?",
+      "options": {
+        "a": "TC-B",
+        "b": "TC-C",
+        "c": "TC-D",
+        "d": "Any of them, because all have already been covered by TC-A"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "TC-B adds no new requirements after TC-A (R1 and R2 are already covered).",
+        "b": "TC-A runs first (highest coverage: 4). After that, TC-C adds R5 and R6 (+2), TC-D adds only R5 (+1) and TC-B adds nothing. So TC-C is second.",
+        "c": "TC-D adds only R5 (+1), less than TC-C (+2).",
+        "d": "TC-C and TC-D still add requirements that TC-A does not cover (R5 and R6)."
+      }
+    },
+    {
+      "id": "ctfl-l19-q7",
+      "lo": "FL-5.1.5",
+      "k": "K2",
+      "stem": "Which statement about test case prioritization is CORRECT?",
+      "options": {
+        "a": "In requirements-based prioritization, the testers define the priorities of the requirements.",
+        "b": "In risk-based prioritization, the test cases covering the most important risks are executed first.",
+        "c": "The priority order must always be followed, regardless of dependencies.",
+        "d": "Resource availability is not relevant to the order of test execution."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Requirement priorities are defined by **stakeholders**.",
+        "b": "In risk-based prioritization, the order of test execution is based on the results of risk analysis, and the most important risks are covered first.",
+        "c": "If a higher-priority test case depends on a lower-priority one, the lower-priority test case must be executed first.",
+        "d": "The order must take into account the availability of resources, such as tools, environments or people available only in certain time windows."
+      }
+    }
+  ]
+}

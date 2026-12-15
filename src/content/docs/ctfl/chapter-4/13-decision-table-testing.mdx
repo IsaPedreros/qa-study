@@ -1,0 +1,160 @@
+---
+title: 'Lesson 13 — Decision Table Testing'
+description: How to build decision tables from business rules, read their notation, simplify them, and derive test cases that achieve decision table coverage.
+sidebar:
+  label: '13. Decision table testing'
+  order: 13
+lesson:
+  certification: ctfl
+  number: 13
+  chapter: 4
+  los: ['FL-4.2.3']
+  sections: ['4.2.3']
+  minutes: 40
+  keywords:
+    - decision table testing
+    - coverage item
+    - coverage
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Some requirements are about **combinations**: "if the customer is a member **and** the order is over 100, **then** give free shipping **and** a discount". Combinations are easy to forget.
+
+A **decision table** lists every combination of conditions in a grid, together with what the system should do in each case. Each column becomes a test case. As a bonus, building the table often exposes **gaps or contradictions** in the requirements, before any test is run.
+
+This is a **K3** lesson. Practice reading and building tables until the notation (T, F, –, N/A, X) is automatic.
+
+## 4.2.3 Decision table testing
+
+### When to use it
+
+Decision tables are used to test the implementation of requirements that specify **how different combinations of conditions result in different outcomes**. They are an effective way of recording **complex logic, such as business rules**.
+
+### Structure
+
+- **Rows:** the **conditions** and the resulting **actions** of the system.
+- **Columns:** each column is a **decision rule**, a **unique combination of conditions** together with the associated actions.
+
+| Kind of table | Values |
+|---|---|
+| **Limited-entry** decision table | All condition and action values are **Boolean** (true/false), except irrelevant or infeasible ones |
+| **Extended-entry** decision table | Some or all conditions and actions can take **multiple values** (e.g., ranges of numbers, equivalence partitions, discrete values) |
+
+### Notation
+
+| Symbol | In a condition row | | Symbol | In an action row |
+|---|---|---|---|---|
+| **T** | The condition is satisfied (true) | | **X** | The action **should occur** |
+| **F** | The condition is not satisfied (false) | | *(blank)* | The action **should not occur** |
+| **–** | The value is **irrelevant** for the outcome | | | |
+| **N/A** | The condition is **infeasible** for this rule | | | |
+
+Other notations may also be used.
+
+### Full, simplified and minimized tables
+
+- A **full decision table** has enough columns to cover **every combination of conditions**. With *n* Boolean conditions, that is **2ⁿ columns**.
+- It can be **simplified** by **deleting columns with infeasible combinations** of conditions.
+- It can be **minimized** by **merging columns** in which some conditions do not affect the outcome into a single column (using "–").
+- Decision table **minimization algorithms are out of scope** of the syllabus.
+
+### Coverage
+
+- **Coverage items:** the **columns containing feasible combinations** of conditions.
+- **100% coverage:** test cases exercise **all these columns**.
+- **Coverage** = exercised columns ÷ total feasible columns × 100%.
+
+### Strengths and limitations
+
+| Strengths | Limitations |
+|---|---|
+| A **systematic approach** to identify **all combinations** of conditions, some of which might otherwise be overlooked | With many conditions, exercising all rules may be **time consuming**: the number of rules **grows exponentially** with the number of conditions |
+| Helps find **gaps or contradictions in the requirements** | To reduce the number of rules, use a **minimized decision table** or a **risk-based approach** |
+
+:::caution[Exam pitfalls]
+- **"–" vs. "N/A".** "–" = **irrelevant** (either value gives the same result). "N/A" = **infeasible** (this combination cannot happen).
+- **Blank action** = the action does **not** occur. It does not mean "unknown".
+- **Infeasible columns are not coverage items.** Only **feasible** columns count, both in the numerator and in the denominator.
+- **Exponential growth:** 3 conditions → 8 columns, 4 → 16. Not 3 × 2 = 6.
+- **Limited-entry = Boolean only.** Ranges or partitions mean **extended-entry**.
+:::
+
+## Worked examples
+
+### Example 1: building a full table
+
+> **Business rule:** registered customers get a **10% discount**. Orders of **100 EUR or more** get **free shipping**. Both benefits can apply together.
+
+<Steps>
+
+1. **Identify the conditions:** C1 *Registered customer?* and C2 *Order total ≥ 100 EUR?* Two Boolean conditions give 2² = **4 columns**.
+
+2. **Identify the actions:** A1 *Apply 10% discount* and A2 *Free shipping*.
+
+3. **Fill in every combination and its actions:**
+
+   | | R1 | R2 | R3 | R4 |
+   |---|---|---|---|---|
+   | C1: Registered customer? | T | T | F | F |
+   | C2: Order total ≥ 100? | T | F | T | F |
+   | A1: 10% discount | X | X | | |
+   | A2: Free shipping | X | | X | |
+
+4. **Derive one test case per column.** For example, R3 becomes "a guest customer orders 150 EUR → no discount, free shipping". Four test cases give **100% decision table coverage**.
+
+</Steps>
+
+### Example 2: minimizing and simplifying
+
+> **Business rule for a loan application:** applicants **under 18** are always rejected. Adult applicants are approved only if their **income is verified**.
+
+<Steps>
+
+1. **Full table** (C1 *Applicant ≥ 18?*, C2 *Income verified?*):
+
+   | | R1 | R2 | R3 | R4 |
+   |---|---|---|---|---|
+   | C1: Applicant ≥ 18? | T | T | F | F |
+   | C2: Income verified? | T | F | T | F |
+   | A1: Approve | X | | | |
+   | A2: Reject | | X | X | X |
+
+2. **Spot columns where a condition does not matter.** R3 and R4 have the same actions and differ only in C2. For minors, income is **irrelevant**.
+
+3. **Merge them into one column using "–":**
+
+   | | R1 | R2 | R3' |
+   |---|---|---|---|
+   | C1: Applicant ≥ 18? | T | T | F |
+   | C2: Income verified? | T | F | – |
+   | A1: Approve | X | | |
+   | A2: Reject | | X | X |
+
+   The minimized table has **3 columns**, so **3 test cases** achieve 100% coverage of this table.
+
+4. **Infeasible combinations.** If a table had both "Age < 18?" and "Age ≥ 65?" as conditions, the column where both are T is impossible. Mark it **N/A** and **delete** it. It is not a coverage item.
+
+</Steps>
+
+## Key takeaways
+
+- Decision tables test **combinations of conditions** that lead to different **actions**, typically **business rules**.
+- **Rows** = conditions and actions. **Columns** = decision rules. Notation: **T / F / – (irrelevant) / N/A (infeasible)**. For actions: **X** = occurs, **blank** = does not occur.
+- **Limited-entry** = Boolean. **Extended-entry** = multiple values.
+- A full table has **2ⁿ** columns for *n* Boolean conditions. **Simplify** by deleting infeasible columns and **minimize** by merging columns.
+- **Coverage items = feasible columns.** Coverage = exercised ÷ feasible columns.
+- Strength: finds overlooked combinations and **gaps or contradictions** in requirements. Limitation: **exponential growth**.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-13" />
+
+<LessonComplete />

@@ -1,0 +1,139 @@
+{
+  "certification": "ctfl",
+  "lesson": 15,
+  "questions": [
+    {
+      "id": "ctfl-l15-q1",
+      "lo": "FL-4.3.1",
+      "k": "K2",
+      "stem": "A set of test cases achieves 100% statement coverage of a function. Which statement is CORRECT?",
+      "options": {
+        "a": "All executable statements have been exercised at least once, but data-dependent defects such as a division by zero may still remain undetected.",
+        "b": "All branches of the function have been exercised.",
+        "c": "The function contains no defects.",
+        "d": "All possible paths through the function have been executed."
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "100% statement coverage ensures that every executable statement was exercised at least once. However, exercising a statement does not detect all defects, e.g., a division by zero that only fails with a zero denominator.",
+        "b": "100% statement coverage does not ensure that all decision logic has been tested. It may not exercise all branches.",
+        "c": "No coverage level can prove the absence of defects.",
+        "d": "Statement coverage says nothing about covering all paths. Even branch coverage does not guarantee this."
+      }
+    },
+    {
+      "id": "ctfl-l15-q2",
+      "lo": "FL-4.3.1",
+      "k": "K2",
+      "stem": "A function contains 10 executable statements. A test case exercises 8 of them. What does this mean?",
+      "options": {
+        "a": "Branch coverage is 80%.",
+        "b": "Statement coverage is 80%.",
+        "c": "Statement coverage is 100%, because the remaining statements are probably unreachable.",
+        "d": "Statement coverage cannot be measured without knowing the number of branches."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "The number of exercised branches is unknown. Statement and branch coverage are measured with different coverage items.",
+        "b": "Statement coverage = statements exercised ÷ total executable statements = 8 ÷ 10 = 80%.",
+        "c": "Nothing in the scenario says the statements are unreachable. Coverage is measured, not assumed.",
+        "d": "Statement coverage only needs the number of executable statements exercised and the total."
+      }
+    },
+    {
+      "id": "ctfl-l15-q3",
+      "lo": "FL-4.3.2",
+      "k": "K2",
+      "stem": "Which statement about the relationship between branch coverage and statement coverage is CORRECT?",
+      "options": {
+        "a": "100% statement coverage guarantees 100% branch coverage.",
+        "b": "100% branch coverage guarantees 100% statement coverage.",
+        "c": "Branch coverage and statement coverage are always equal.",
+        "d": "Branch coverage only considers conditional branches, so it is unrelated to statement coverage."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This is the wrong direction. Statement coverage can be 100% while some decision outcomes are never taken.",
+        "b": "Branch coverage subsumes statement coverage: any set of test cases achieving 100% branch coverage also achieves 100% statement coverage (but not vice versa).",
+        "c": "They are measured with different coverage items and are often different.",
+        "d": "Branch coverage includes unconditional and conditional branches, and it subsumes statement coverage."
+      }
+    },
+    {
+      "id": "ctfl-l15-q4",
+      "lo": "FL-4.3.2",
+      "k": "K2",
+      "stem": "Consider the following code:\n\n`if (age >= 65) { discount = 20 }`\n`if (member) { discount = discount + 5 }`\n\nWhich set of test cases achieves 100% branch coverage?",
+      "options": {
+        "a": "(age = 70, member = true)",
+        "b": "(age = 70, member = true) and (age = 80, member = true)",
+        "c": "(age = 70, member = true) and (age = 30, member = false)",
+        "d": "(age = 30, member = true) and (age = 40, member = true)"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "This takes only the true outcome of both decisions. It achieves 100% statement coverage, but not 100% branch coverage.",
+        "b": "Both test cases take the true outcome of both decisions. The false outcomes are never exercised.",
+        "c": "The first test case takes both true outcomes and the second takes both false outcomes, so every branch is exercised.",
+        "d": "Both test cases take the false outcome of the first decision and the true outcome of the second. The other two outcomes are missing."
+      }
+    },
+    {
+      "id": "ctfl-l15-q5",
+      "lo": "FL-4.3.3",
+      "k": "K2",
+      "stem": "The specification of a legacy module is outdated and incomplete. Why can white-box testing be particularly valuable in this situation?",
+      "options": {
+        "a": "Because white-box testing takes the entire software implementation into account, so defects can be detected even when the specification is vague, outdated or incomplete.",
+        "b": "Because white-box testing can detect requirements that were never implemented.",
+        "c": "Because white-box testing does not need any knowledge of the code.",
+        "d": "Because white-box testing proves that the module behaves as the users expect."
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "This is the fundamental strength of all white-box techniques described in the syllabus.",
+        "b": "This is the opposite: white-box testing may **not** detect defects of omission (unimplemented requirements).",
+        "c": "White-box testing is based on the internal structure, so it needs knowledge of the code.",
+        "d": "White-box coverage does not prove that user expectations are met. That is validation."
+      }
+    },
+    {
+      "id": "ctfl-l15-q6",
+      "lo": "FL-4.3.3",
+      "k": "K2",
+      "stem": "Which of the following is a benefit of white-box testing that black-box testing alone does NOT provide?",
+      "options": {
+        "a": "Tests that remain useful when the implementation changes but the behavior stays the same",
+        "b": "An objective measurement of actual code coverage, which helps generate additional tests to increase coverage",
+        "c": "Detection of requirements that are missing from the implementation",
+        "d": "Test cases that can be designed before any code exists"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This is a characteristic of **black-box** test cases (lesson 11).",
+        "b": "Performing only black-box testing does not provide a measure of actual code coverage. White-box coverage measures provide an objective measurement and information to add tests.",
+        "c": "Missing requirements (defects of omission) are a weakness of white-box testing.",
+        "d": "White-box test cases depend on the design or implementation. Black-box test cases can be designed from the specification."
+      }
+    },
+    {
+      "id": "ctfl-l15-q7",
+      "lo": "FL-4.3.3",
+      "k": "K2",
+      "stem": "Which statement about white-box test techniques is CORRECT?",
+      "options": {
+        "a": "They can only be used in dynamic testing, because the code must be executed.",
+        "b": "They can be used in static testing, e.g., during dry runs of code or reviews of pseudocode that can be modeled with a control flow graph.",
+        "c": "They are only applicable at the component test level.",
+        "d": "They replace the need for black-box testing once 100% branch coverage is achieved."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "The syllabus states that white-box techniques can be used in static testing.",
+        "b": "White-box techniques are well suited to reviewing code not yet ready for execution, pseudocode and other logic that can be modeled with a control flow graph, e.g., during dry runs.",
+        "c": "White-box testing can be applied at all test levels (e.g., API testing at higher levels), even though the syllabus focuses on code-related techniques.",
+        "d": "White-box testing cannot detect defects of omission, so black-box testing is still needed."
+      }
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "certification": "ctfl",
+  "lesson": 11,
+  "questions": [
+    {
+      "id": "ctfl-l11-q1",
+      "lo": "FL-4.1.1",
+      "k": "K2",
+      "stem": "Which of the following statements BEST describes black-box test techniques?",
+      "options": {
+        "a": "They are based on an analysis of the internal structure of the test object, so test cases can only be created after the design or implementation exists.",
+        "b": "They are based on an analysis of the specified behavior of the test object, so the test cases remain useful if the implementation changes but the required behavior stays the same.",
+        "c": "Their effectiveness depends heavily on the skills of the tester, who uses knowledge of typical defects to design the test cases.",
+        "d": "They are mainly used to detect defects that the other test techniques miss, which is why they complement the other test techniques."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This describes **white-box** (structure-based) test techniques. Black-box techniques do not refer to the internal structure.",
+        "b": "Black-box (specification-based) techniques are based on the specified behavior without reference to the internal structure. The test cases are therefore independent of the implementation and stay useful when only the implementation changes.",
+        "c": "This describes **experience-based** test techniques, whose effectiveness depends heavily on the tester's skills.",
+        "d": "This is also a characteristic of **experience-based** test techniques. They can find defects missed by black-box and white-box techniques and are complementary to them."
+      }
+    },
+    {
+      "id": "ctfl-l11-q2",
+      "lo": "FL-4.1.1",
+      "k": "K2",
+      "stem": "A team will completely rewrite the internal design of a payment module. The required behavior of the module, as described in its specification, will NOT change.\n\nWhich existing test cases are MOST likely to remain useful without changes?",
+      "options": {
+        "a": "Test cases designed to achieve 100% branch coverage of the current code.",
+        "b": "Test cases derived from the business rules in the payment module's specification.",
+        "c": "Test cases designed after analyzing the module's current internal processing and data flow.",
+        "d": "None of them. All test cases must be redesigned whenever the implementation changes."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Branch coverage is a **white-box** criterion. These test cases depend on the structure of the current code, which is being rewritten, so they will probably need to change.",
+        "b": "These are black-box (specification-based) test cases. They do not depend on how the software is implemented, so they remain useful when the implementation changes but the required behavior stays the same.",
+        "c": "Test cases based on the internal processing are **white-box** test cases. They depend on the current design, which is being replaced.",
+        "d": "This is false. The syllabus explicitly states that black-box test cases are still useful if the implementation changes but the required behavior stays the same."
+      }
+    },
+    {
+      "id": "ctfl-l11-q3",
+      "lo": "FL-4.2.1",
+      "k": "K3",
+      "stem": "A hotel booking form has a field *number of nights* that accepts whole numbers only.\n\n- 1 to 6 nights: standard rate\n- 7 to 14 nights: weekly discount\n- Any other value is rejected\n\nWhich set of test inputs achieves 100% equivalence partitioning coverage with the MINIMUM number of test cases?",
+      "options": {
+        "a": "0, 3, 10, 15",
+        "b": "1, 6, 7, 14",
+        "c": "-1, 3, 8, 12",
+        "d": "0, 5, 9, 14, 20"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "There are 4 partitions: ≤ 0 (invalid), 1–6 (valid), 7–14 (valid) and ≥ 15 (invalid). The values 0, 3, 10 and 15 exercise one value of each, so 4 test cases give 100% coverage, which is the minimum.",
+        "b": "These are all valid values: 1 and 6 are in 1–6, and 7 and 14 are in 7–14. Only 2 of the 4 partitions are exercised (50%). Both invalid partitions are missing. These values look like boundary values, but this question is about EP.",
+        "c": "−1 covers ≤ 0 and 3 covers 1–6, but 8 and 12 are both in 7–14. The partition ≥ 15 is not exercised, so coverage is 3 of 4 (75%).",
+        "d": "These values do exercise all 4 partitions (100% coverage), but 5 test cases are not the minimum. 9 and 14 are in the same partition, so one of them is redundant for EP."
+      }
+    },
+    {
+      "id": "ctfl-l11-q4",
+      "lo": "FL-4.2.1",
+      "k": "K3",
+      "stem": "A checkout page accepts a promotion code. The valid codes are NONE, STUDENT, SENIOR and EMPLOYEE, and each one is processed differently. Any other text is rejected as invalid. The tester identifies one partition for each valid code and one invalid partition.\n\nThe following test cases were executed:\n\n- TC1: STUDENT\n- TC2: SENIOR\n- TC3: XYZ123\n- TC4: STUDENT (with a different shopping cart)\n\nWhat equivalence partitioning coverage has been achieved?",
+      "options": {
+        "a": "50%",
+        "b": "60%",
+        "c": "75%",
+        "d": "80%"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This counts only the valid partitions (2 of 4 valid codes exercised) and ignores the invalid partition. Invalid partitions are coverage items too.",
+        "b": "There are 5 partitions (4 valid + 1 invalid). Exercised: STUDENT, SENIOR and the invalid partition (XYZ123). TC4 repeats the STUDENT partition and adds no coverage. 3 ÷ 5 = 60%.",
+        "c": "This counts 3 exercised partitions but divides by 4, as if the invalid partition were covered but not part of the total. The denominator must include all identified partitions.",
+        "d": "This counts test cases instead of partitions (4 test cases ÷ 5 partitions). Coverage is the number of partitions exercised by at least one test case, not the number of test cases."
+      }
+    },
+    {
+      "id": "ctfl-l11-q5",
+      "lo": "FL-4.2.1",
+      "k": "K3",
+      "stem": "A car rental price depends on three inputs, each with its own set of valid partitions:\n\n- Driver age group: 18–24, 25–69, 70+\n- Car type: Economy, Compact, SUV, Van\n- Insurance: Basic, Full\n\nConsidering only these valid partitions, what is the MINIMUM number of test cases needed to achieve 100% Each Choice coverage?",
+      "options": {
+        "a": "3",
+        "b": "4",
+        "c": "9",
+        "d": "24"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "3 is the number of parameters (sets of partitions), not the number of partitions to cover. With only 3 test cases, at least one car type would never be exercised.",
+        "b": "Each Choice coverage requires every partition of every set to be exercised at least once. Each test case covers one partition from each set, so the largest set (car type, 4 partitions) sets the minimum: 4 test cases. The other partitions can be distributed among them.",
+        "c": "9 is the sum of all partitions (3 + 4 + 2). A single test case covers one partition of every set at the same time, so the sets do not need to be added together.",
+        "d": "24 is the number of all combinations (3 × 4 × 2). Each Choice coverage explicitly does not take combinations of partitions into account."
+      }
+    },
+    {
+      "id": "ctfl-l11-q6",
+      "lo": "FL-4.2.1",
+      "k": "K2",
+      "stem": "Which of the following statements about equivalence partitioning is CORRECT?",
+      "options": {
+        "a": "Partitions may overlap if the values in the overlapping part are processed in a similar way.",
+        "b": "Equivalence partitioning can only be applied to the input fields of the test object.",
+        "c": "To achieve 100% coverage, every valid partition must be exercised. Invalid partitions are optional.",
+        "d": "A partition can be unordered, such as the set of payment methods supported by an online shop."
+      },
+      "answer": ["d"],
+      "rationale": {
+        "a": "Partitions must not overlap and must be non-empty sets.",
+        "b": "Partitions can be identified for any data element: inputs, outputs, configuration items, internal values, time-related values and interface parameters.",
+        "c": "100% EP coverage requires all identified partitions to be exercised, including invalid partitions.",
+        "d": "Partitions may be continuous or discrete, ordered or unordered, finite or infinite. A set of payment methods is a discrete, unordered set."
+      }
+    },
+    {
+      "id": "ctfl-l11-q7",
+      "lo": "FL-4.2.1",
+      "k": "K3",
+      "stem": "A smart thermostat displays a message based on the measured room temperature, a whole number in °C:\n\n- Below 18: \"Too cold\"\n- 18 to 24: \"Comfortable\"\n- Above 24: \"Too warm\"\n\nThe tester decides to partition the **output** messages. Which set of temperatures exercises ALL output partitions?",
+      "options": {
+        "a": "10, 20, 30",
+        "b": "17, 18, 24",
+        "c": "18, 24, 25",
+        "d": "5, 15, 35"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "10 → \"Too cold\", 20 → \"Comfortable\", 30 → \"Too warm\". All three output partitions are exercised.",
+        "b": "17 → \"Too cold\", but 18 and 24 both produce \"Comfortable\". The \"Too warm\" output is never exercised.",
+        "c": "18 and 24 both produce \"Comfortable\" and 25 → \"Too warm\". The \"Too cold\" output is never exercised.",
+        "d": "5 and 15 both produce \"Too cold\" and 35 → \"Too warm\". The \"Comfortable\" output is never exercised."
+      }
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+---
+title: 'Lesson 7 — Test Levels and Test Types'
+description: The five test levels, the four test types, the ISO 25010 non-functional quality characteristics, and the difference between confirmation testing and regression testing.
+sidebar:
+  label: '7. Test levels & test types'
+  order: 7
+lesson:
+  certification: ctfl
+  number: 7
+  chapter: 2
+  los: ['FL-2.2.1', 'FL-2.2.2', 'FL-2.2.3']
+  sections: ['2.2']
+  minutes: 40
+  keywords:
+    - test level
+    - component testing
+    - component integration testing
+    - integration testing
+    - system testing
+    - system integration testing
+    - acceptance testing
+    - test type
+    - functional testing
+    - non-functional testing
+    - black-box testing
+    - white-box testing
+    - confirmation testing
+    - regression testing
+    - test object
+---
+
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Two different ways of slicing testing are easy to confuse:
+
+- **Test levels** answer **"at which stage of building the software are we testing?"** They go from a single component up to the whole system and its acceptance by users.
+- **Test types** answer **"what quality are we checking?"** For example, what the system does (functional), how well it does it (non-functional), or how it is built (white-box).
+
+Any test type can be used at any test level. Finally, after any change you need two kinds of re-testing: **confirmation testing** (is the defect really fixed?) and **regression testing** (did the change break anything else?).
+
+## 2.2 Test levels and test types
+
+- **Test levels** are groups of test activities that are **organized and managed together**. Each test level is an **instance of the test process**, performed on software at a given phase of development, from individual components to complete systems or **systems of systems**.
+- Test levels relate to other SDLC activities. In **sequential** models, the **exit criteria of one level** are often part of the **entry criteria of the next**. In some iterative models this may not apply. Development activities may span several test levels, and test levels **may overlap in time**.
+- **Test types** are groups of test activities related to **specific quality characteristics**. Most of these activities can be performed **at every test level**.
+
+### 2.2.1 Test levels
+
+| Test level | Also known as | Focus | Notes |
+|---|---|---|---|
+| **Component testing** | Unit testing | Testing **components in isolation** | Often needs **test harnesses or unit test frameworks**. Normally done by **developers** in their development environments |
+| **Component integration testing** | Unit integration testing | **Interfaces and interactions between components** | Heavily dependent on the **integration strategy**: bottom-up, top-down or big-bang |
+| **System testing** | — | **Overall behavior and capabilities** of an entire system or product | Often includes **functional testing of end-to-end tasks** and **non-functional testing**. Some non-functional characteristics are best tested on a **complete system in a representative environment** (e.g., usability). Simulations of sub-systems are possible. May be done by an **independent test team**. Related to **system specifications** |
+| **System integration testing** | — | **Interfaces between the system under test and other systems and external services** | Requires suitable test environments, **preferably similar to the operational environment** |
+| **Acceptance testing** | — | **Validation** and demonstrating **readiness for deployment**: the system fulfills the user's **business needs** | Ideally performed by the **intended users** |
+
+**Main forms of acceptance testing:**
+
+- user acceptance testing (**UAT**)
+- **operational** acceptance testing
+- **contractual** acceptance testing
+- **regulatory** acceptance testing
+- **alpha** testing
+- **beta** testing
+
+**Attributes that distinguish test levels** (non-exhaustive), used to avoid overlapping test activities:
+
+- test object
+- test objectives
+- test basis
+- defects and failures
+- approach and responsibilities
+
+:::caution[Exam pitfall: the two "integration" levels]
+- **Component** integration testing covers interfaces **between components inside** the system.
+- **System** integration testing covers interfaces **between the system and other systems or external services** (e.g., a payment provider).
+
+If the scenario mentions an external API, a third-party service or another application, think *system integration testing*.
+:::
+
+### 2.2.2 Test types
+
+| Test type | What it evaluates | Main objective |
+|---|---|---|
+| **Functional testing** | The **functions** the component or system should perform: **"what"** the test object should do | Check **functional completeness, functional correctness and functional appropriateness** |
+| **Non-functional testing** | Attributes **other than functional** characteristics: **"how well"** the system behaves | Check the **non-functional quality characteristics** |
+| **Black-box testing** | Behavior derived from documentation **not related to the internal structure** (specification-based) | Check the system's **behavior against its specifications** |
+| **White-box testing** | Tests derived from the **implementation or internal structure** (code, architecture, work flows, data flows), structure-based | **Cover the underlying structure** to an acceptable level |
+
+**Non-functional quality characteristics** (classification of ISO/IEC 25010):
+
+- **Performance efficiency**
+- **Compatibility**
+- **Usability** (also known as **interaction capability**)
+- **Reliability**
+- **Security**
+- **Maintainability**
+- **Portability** (also known as **flexibility**)
+- **Safety**
+
+:::note[Why two names?]
+The 2023 version of ISO/IEC 25010 renamed *usability* to *interaction capability* and *portability* to *flexibility*, and added *safety*. The syllabus keeps the original names and mentions the new ones, so you may see either in the exam.
+:::
+
+More about **non-functional testing**:
+
+- It is sometimes appropriate to **start it early** in the SDLC (e.g., in reviews or component testing).
+- Many non-functional tests are **derived from functional tests**. They use the same functional tests but check that a non-functional constraint is satisfied while the function runs (e.g., the function responds within a specified time, or can be ported to a new platform).
+- The **late discovery of non-functional defects can seriously threaten** the success of a project.
+- It sometimes needs a **very specific test environment**, such as a **usability lab** for usability testing.
+
+**All four test types can be applied at all test levels**, although the focus differs at each level. Different test techniques can be used to derive test conditions and test cases for all of them.
+
+:::caution[Exam pitfall: level vs. type]
+"Performance testing at component level" is a **non-functional test type** applied at the **component test level**. Exam options sometimes mix up the two dimensions, for example "system testing is a non-functional test type". That is wrong: system testing is a **level**.
+:::
+
+### 2.2.3 Confirmation testing and regression testing
+
+Changes are made to **enhance** a component or system (a new feature) or to **fix** it (remove a defect). Testing should then include **both** confirmation testing and regression testing.
+
+| | Confirmation testing | Regression testing |
+|---|---|---|
+| Purpose | Confirms that an **original defect has been successfully fixed** | Confirms that **no adverse consequences** have been caused by a change, including a fix that has already been confirmation-tested |
+| What is run | Depending on risk: **all tests that previously failed** because of the defect, and/or **new tests** that cover the changes made for the fix. If time or money is short: just the **test steps that reproduce the failure**, checking that it no longer occurs | Tests of the **same component**, **other components** of the same system, or even **other connected systems**. It may also concern the **environment**, not only the test object |
+| Good practice | — | First perform an **impact analysis** to decide the extent of regression testing (which parts could be affected) |
+| Automation | — | Regression suites run **many times** and **grow** with each iteration or release, so they are **strong candidates for automation**. Automation should **start early**. With **CI** (e.g., in DevOps), include **automated regression tests**, possibly at different test levels |
+
+Both are needed **at all test levels** where defects are fixed or changes are made.
+
+:::tip[Memory hook]
+**Confirmation:** "Is **this** bug really gone?" **Regression:** "Did the change break **something else**?"
+:::
+
+## Key takeaways
+
+- **Five test levels:** component (unit), component integration, system, system integration, acceptance. Know the **focus** of each.
+- Acceptance testing focuses on **validation** and **readiness for deployment**. Its forms are UAT, operational, contractual, regulatory, alpha and beta.
+- Levels are distinguished by **test object, objectives, test basis, defects and failures, approach and responsibilities**.
+- **Four test types:** functional (what), non-functional (how well), black-box (against the specification), white-box (structure coverage). All can be applied at **all levels**.
+- Know the **eight ISO 25010 characteristics**, including the alternative names *interaction capability* and *flexibility*.
+- **Confirmation testing** checks the fix. **Regression testing** checks for side effects, ideally guided by **impact analysis**, and is a strong candidate for **automation**.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-7" />
+
+<LessonComplete />

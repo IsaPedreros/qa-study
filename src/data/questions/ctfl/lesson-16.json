@@ -1,0 +1,120 @@
+{
+  "certification": "ctfl",
+  "lesson": 16,
+  "questions": [
+    {
+      "id": "ctfl-l16-q1",
+      "lo": "FL-4.4.1",
+      "k": "K2",
+      "stem": "A tester creates a list of typical failures seen in other e-commerce applications (e.g., negative quantities accepted, coupon applied twice, wrong rounding of totals) and designs tests to provoke each of them. Which technique is the tester using?",
+      "options": {
+        "a": "Fault attacks, a way to implement error guessing",
+        "b": "Checklist-based testing with automated checks",
+        "c": "Session-based exploratory testing",
+        "d": "Decision table testing"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "Fault attacks implement error guessing. The tester creates or acquires a list of possible errors, defects and failures and designs tests to expose them or cause the failures.",
+        "b": "Checklist-based testing covers test conditions from a checklist. The scenario specifically targets known failure types in order to provoke them, which is a fault attack. Also, nothing indicates automated checks.",
+        "c": "Exploratory testing designs and executes tests simultaneously while learning about the test object, usually guided by a charter. A predefined list of failures to provoke is not described.",
+        "d": "Decision table testing is a black-box technique for combinations of conditions."
+      }
+    },
+    {
+      "id": "ctfl-l16-q2",
+      "lo": "FL-4.4.1",
+      "k": "K2",
+      "stem": "On which of the following is error guessing based?",
+      "options": {
+        "a": "The structure of the source code and its control flow graph",
+        "b": "The tester's knowledge, such as the types of errors developers tend to make and failures that occurred in similar applications",
+        "c": "The acceptance criteria written in Given/When/Then format",
+        "d": "The equivalence partitions of the input data"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "This is the basis of white-box techniques.",
+        "b": "Error guessing anticipates errors, defects and failures based on the tester's knowledge: how the application worked in the past, typical developer errors and failures in similar applications.",
+        "c": "Acceptance criteria are the basis of collaboration-based approaches such as ATDD.",
+        "d": "Equivalence partitions are the basis of EP, a black-box technique."
+      }
+    },
+    {
+      "id": "ctfl-l16-q3",
+      "lo": "FL-4.4.2",
+      "k": "K2",
+      "stem": "A team must test a new feature with almost no written specification and only two days left before the release. Which technique is MOST suitable, according to the syllabus?",
+      "options": {
+        "a": "Exploratory testing, because it is useful when specifications are few or inadequate and when there is significant time pressure",
+        "b": "Statement testing, because it does not require knowledge of the code",
+        "c": "Decision table testing, because it requires no specification",
+        "d": "Checklist-based testing with a checklist containing only exit criteria"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "The syllabus states that exploratory testing is useful when there are few or inadequate specifications or significant time pressure.",
+        "b": "Statement testing is a white-box technique and does require knowledge of the code.",
+        "c": "Decision tables are built from requirements that specify combinations of conditions, so they need a specification.",
+        "d": "Checklists should not contain items that are better suited as exit criteria."
+      }
+    },
+    {
+      "id": "ctfl-l16-q4",
+      "lo": "FL-4.4.2",
+      "k": "K2",
+      "stem": "Which of the following elements is characteristic of session-based exploratory testing?",
+      "options": {
+        "a": "Detailed test scripts written before the session starts",
+        "b": "A defined time box, a test charter with test objectives, and a debriefing after the session",
+        "c": "A requirement that no other test techniques are used during the session",
+        "d": "Coverage items that must be identified before the session and cannot change"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "In exploratory testing, tests are designed, executed and evaluated simultaneously. Detailed scripts are not prepared in advance.",
+        "b": "In session-based testing, exploratory testing is performed within a defined time box, guided by a test charter, and usually followed by a debriefing.",
+        "c": "Exploratory testing can incorporate other test techniques, e.g., equivalence partitioning.",
+        "d": "Coverage items are identified and exercised **during** the test session."
+      }
+    },
+    {
+      "id": "ctfl-l16-q5",
+      "lo": "FL-4.4.3",
+      "k": "K2",
+      "stem": "A test team is creating a checklist for testing a mobile banking app. Which of the following items is MOST appropriate for the checklist?",
+      "options": {
+        "a": "\"Is the app good?\"",
+        "b": "\"Does the transfer screen show an error message when the amount exceeds the account balance?\"",
+        "c": "\"Does the code compile without warnings?\" (checked by the CI pipeline on every commit)",
+        "d": "\"Have all critical defects been fixed before release?\""
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Checklist items should not be too general. This one cannot be checked separately and directly.",
+        "b": "This item is phrased as a question, refers to a specific test condition, and can be checked separately and directly.",
+        "c": "Checklists should not contain items that can be checked automatically.",
+        "d": "This item is better suited as an exit criterion, which should not be in a checklist."
+      }
+    },
+    {
+      "id": "ctfl-l16-q6",
+      "lo": "FL-4.4.3",
+      "k": "K2",
+      "stem": "Which statement about checklist-based testing is CORRECT?",
+      "options": {
+        "a": "Checklists never need updating once they have been created.",
+        "b": "Checklists should be regularly updated based on defect analysis, because some entries become less effective over time.",
+        "c": "High-level checklists give maximum repeatability of the testing.",
+        "d": "Checklists can only support functional testing."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Entries become less effective as developers learn to avoid the same errors, and new high-severity defects may require new entries.",
+        "b": "The syllabus states that checklists should be regularly updated based on defect analysis, while avoiding letting them become too long.",
+        "c": "High-level checklists lead to some variability: potentially greater coverage but **less** repeatability.",
+        "d": "Checklists can support functional and non-functional testing, e.g., usability heuristics."
+      }
+    }
+  ]
+}

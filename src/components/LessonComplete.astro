@@ -1,0 +1,83 @@
+---
+/**
+ * "Mark as complete" toggle for the current lesson. Stores progress in localStorage.
+ * Reads the `lesson` frontmatter of the current page, so it takes no props.
+ */
+import { progressStorageKey } from '../lib/certifications';
+
+const lesson = Astro.locals.starlightRoute.entry.data.lesson;
+if (!lesson) throw new Error(`<LessonComplete /> used on a page without "lesson" frontmatter`);
+---
+
+<div
+	class="lesson-complete not-content"
+	data-lesson-complete
+	data-storage-key={progressStorageKey(lesson.certification)}
+	data-lesson={lesson.number}
+>
+	<button type="button" aria-pressed="false">
+		<span data-label>Mark lesson {lesson.number} as complete</span>
+	</button>
+	<p class="lesson-complete-note">Progress is saved only in this browser.</p>
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-lesson-complete]').forEach((root) => {
+		const key = root.dataset.storageKey!;
+		const lesson = Number(root.dataset.lesson);
+		const button = root.querySelector('button')!;
+		const label = root.querySelector<HTMLElement>('[data-label]')!;
+
+		const read = (): number[] => {
+			try {
+				return JSON.parse(localStorage.getItem(key) ?? '[]');
+			} catch {
+				return [];
+			}
+		};
+		const render = () => {
+			const done = read().includes(lesson);
+			button.setAttribute('aria-pressed', String(done));
+			root.classList.toggle('is-done', done);
+			label.textContent = done ? `✓ Lesson ${lesson} completed (click to undo)` : `Mark lesson ${lesson} as complete`;
+		};
+
+		button.addEventListener('click', () => {
+			const set = new Set(read());
+			if (set.has(lesson)) set.delete(lesson);
+			else set.add(lesson);
+			localStorage.setItem(key, JSON.stringify([...set].sort((a, b) => a - b)));
+			render();
+			// Lets other components (e.g. the sidebar) refresh their progress indicators
+			window.dispatchEvent(new CustomEvent('qa-study:progress'));
+		});
+		render();
+	});
+</script>
+
+<style>
+	.lesson-complete {
+		margin-top: 2.5rem;
+		text-align: center;
+	}
+	.lesson-complete button {
+		font: inherit;
+		font-weight: 600;
+		color: var(--sl-color-black);
+		background: var(--sl-color-accent);
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 999px;
+		padding: 0.6rem 1.4rem;
+		cursor: pointer;
+	}
+	.lesson-complete.is-done button {
+		color: var(--sl-color-green-high);
+		background: var(--sl-color-green-low);
+		border-color: var(--sl-color-green);
+	}
+	.lesson-complete-note {
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+		margin-top: 0.5rem;
+	}
+</style>

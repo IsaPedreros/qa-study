@@ -1,0 +1,82 @@
+{
+  "certification": "ctfl",
+  "lesson": 8,
+  "questions": [
+    {
+      "id": "ctfl-l8-q1",
+      "lo": "FL-2.3.1",
+      "k": "K2",
+      "stem": "A company's payroll application is being moved from an on-premise server to a new cloud platform. Employee data from the old HR application will also be loaded into it. Which maintenance testing is MOST relevant?",
+      "options": {
+        "a": "Testing of data archiving and of restore and retrieval procedures",
+        "b": "Tests associated with the new environment and the changed software, and tests of data conversion",
+        "c": "Only confirmation testing of the last defect fixed before the migration",
+        "d": "No testing is needed, because the application code has not been modified"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Data archiving and restore and retrieval testing relate to the **retirement** of a system.",
+        "b": "An upgrade or migration of the operational environment requires tests associated with the new environment and the changed software, and data conversion tests when data from another application is migrated.",
+        "c": "Confirmation testing of a single fix does not address the risks of a platform migration and data conversion.",
+        "d": "Migration of the operational environment is a trigger for maintenance testing even when the code is unchanged."
+      }
+    },
+    {
+      "id": "ctfl-l8-q2",
+      "lo": "FL-2.3.1",
+      "k": "K2",
+      "stem": "A legacy customer system will be switched off at the end of the year. By law, its data must be kept for 10 years. Which testing is MOST likely to be required?",
+      "options": {
+        "a": "Testing of data archiving, and of restore and retrieval procedures after archiving",
+        "b": "Component integration testing of the new features",
+        "c": "No testing, because retired systems are no longer in operation",
+        "d": "Usability testing of the user interface"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "Retirement is a trigger for maintenance testing. When long data retention periods are required, data archiving must be tested, and restore and retrieval procedures may also need testing.",
+        "b": "No new features are being developed. The system is being retired.",
+        "c": "Retirement is explicitly listed as a trigger for maintenance testing.",
+        "d": "Usability of a system that is being switched off is not the main concern."
+      }
+    },
+    {
+      "id": "ctfl-l8-q3",
+      "lo": "FL-2.3.1",
+      "k": "K2",
+      "stem": "Which factors typically determine the scope of maintenance testing?",
+      "options": {
+        "a": "The degree of risk of the change, the size of the existing system and the size of the change",
+        "b": "The number of testers available, the age of the system and the programming language",
+        "c": "The number of open defects, the release date and the test tool used",
+        "d": "Only the size of the change, because unchanged parts do not need testing"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "These are the three factors listed in the syllabus.",
+        "b": "These factors are not the ones listed in the syllabus for the scope of maintenance testing.",
+        "c": "These factors are not the ones listed in the syllabus for the scope of maintenance testing.",
+        "d": "Maintenance testing also checks for regressions in the unchanged parts, which are usually most of the system."
+      }
+    },
+    {
+      "id": "ctfl-l8-q4",
+      "lo": "FL-2.3.1",
+      "k": "K2",
+      "stem": "Which statement about maintenance testing is CORRECT?",
+      "options": {
+        "a": "Maintenance testing only evaluates whether the change was implemented successfully.",
+        "b": "Impact analysis may be performed before a change is made, to help decide whether the change should be made.",
+        "c": "Hot fixes are excluded from maintenance testing because they are unplanned.",
+        "d": "Maintenance testing is only performed for corrective changes."
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "It also checks for possible regressions in the parts of the system that remain unchanged.",
+        "b": "The syllabus states that impact analysis may be done before a change is made, based on its potential consequences, to help decide whether to make it.",
+        "c": "Maintenance can involve planned and unplanned releases (hot fixes). Hot fixes are listed among modifications that trigger maintenance testing.",
+        "d": "Maintenance can also be adaptive or aimed at performance or maintainability, and triggers include migrations and retirement."
+      }
+    }
+  ]
+}

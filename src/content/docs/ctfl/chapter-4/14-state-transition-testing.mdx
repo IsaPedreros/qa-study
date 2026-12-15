@@ -1,0 +1,187 @@
+---
+title: 'Lesson 14 — State Transition Testing'
+description: How to model behavior with state diagrams and state tables, and derive test cases for all states, valid transitions and all transitions coverage.
+sidebar:
+  label: '14. State transition testing'
+  order: 14
+lesson:
+  certification: ctfl
+  number: 14
+  chapter: 4
+  los: ['FL-4.2.4']
+  sections: ['4.2.4']
+  minutes: 45
+  keywords:
+    - state transition testing
+    - coverage item
+    - coverage
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Many systems behave differently depending on **what happened before**. An order that is already shipped cannot be cancelled. A card is blocked after three wrong PINs. **State transition testing** models these systems as **states** (where the system is) and **transitions** (how it moves from one state to another when an event occurs).
+
+From the model you derive **sequences of events** as test cases. The syllabus defines three coverage criteria, from weakest to strongest: **all states**, **valid transitions** and **all transitions** (which also tries the invalid ones).
+
+This is a **K3** lesson: expect to count states and transitions, and to pick test sequences that reach a coverage target.
+
+## 4.2.4 State transition testing
+
+### State diagrams
+
+A **state diagram** models the behavior of a system by showing its possible **states** and **valid state transitions**.
+
+- A **transition** is initiated by an **event**, which may be further qualified by a **guard condition**.
+- Transitions are assumed to be **instantaneous** and may sometimes cause the software to take an **action**.
+- Common transition label syntax: **`event [guard condition] / action`**. Guard conditions and actions can be omitted if they don't exist or are irrelevant for the tester.
+
+### State tables
+
+A **state table** is a model **equivalent to a state diagram**.
+
+| Element | Represents |
+|---|---|
+| Rows | **States** |
+| Columns | **Events** (together with guard conditions, if they exist) |
+| Cells | **Transitions**: the target state and the resulting actions, if defined |
+| **Empty cells** | **Invalid transitions** |
+
+Unlike the state diagram, the state table **explicitly shows invalid transitions**.
+
+### Test cases
+
+A test case based on a state diagram or table is usually a **sequence of events**, which results in a **sequence of state changes** (and actions, if needed). **One test case may, and usually will, cover several transitions.**
+
+### Three coverage criteria
+
+| Criterion | Coverage items | 100% coverage requires | Coverage formula |
+|---|---|---|---|
+| **All states coverage** | **States** | Exercising **all states** | exercised states ÷ total states |
+| **Valid transitions coverage** (also called **0-switch coverage**) | **Single valid transitions** | Exercising **all valid transitions** | exercised valid transitions ÷ total valid transitions |
+| **All transitions coverage** | **All transitions shown in a state table** (valid and invalid) | Exercising all valid transitions **and attempting** all invalid transitions | (valid exercised + invalid attempted) ÷ (total valid + invalid) |
+
+**How they relate:**
+
+- **All states** coverage is **weaker** than valid transitions coverage, because it can typically be achieved **without exercising all transitions**.
+- **Valid transitions coverage is the most widely used** criterion.
+- Full **valid transitions** coverage **guarantees** full **all states** coverage.
+- Full **all transitions** coverage **guarantees both** full all states coverage and full valid transitions coverage. It should be a **minimum requirement for mission-critical and safety-critical software**.
+
+**Defect masking:** for all transitions coverage, test **only one invalid transition per test case**. Otherwise one defect could prevent the detection of another.
+
+:::caution[Exam pitfalls]
+- **Count each arrow once.** Each arrow (an event taking the system from one state to another) is one valid transition, including transitions that return to the same state.
+- **Invalid transitions only appear in the state table** (empty cells). Number of cells = states × events. Invalid transitions = cells − valid transitions (if each valid transition occupies one cell).
+- **The relationship goes one way.** Valid transitions → all states. Not the other way round.
+- **0-switch coverage = valid transitions coverage.** Same thing, different name.
+:::
+
+## Worked examples
+
+### The model: an online order
+
+<figure style={{ margin: '1.5rem 0' }}>
+	<svg viewBox="-14 0 760 230" role="img" aria-labelledby="order-sd-title order-sd-desc" style={{ width: '100%', height: 'auto', maxWidth: '760px' }}>
+		<title id="order-sd-title">State diagram of an online order</title>
+		<desc id="order-sd-desc">Initial state Created. Created goes to Paid on event pay. Paid goes to Shipped on event ship. Shipped goes to Delivered on event deliver. Created goes to Cancelled on event cancel. Paid goes to Cancelled on event cancel with action refund.</desc>
+		<defs>
+			<marker id="order-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+				<path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" />
+			</marker>
+		</defs>
+		<g fill="none" stroke="currentColor" stroke-width="1.5">
+			<circle cx="-4" cy="52" r="6" fill="currentColor" />
+			<line x1="2" y1="52" x2="18" y2="52" marker-end="url(#order-arrow)" />
+			<rect x="20" y="30" width="130" height="44" rx="10" />
+			<rect x="210" y="30" width="130" height="44" rx="10" />
+			<rect x="400" y="30" width="130" height="44" rx="10" />
+			<rect x="590" y="30" width="140" height="44" rx="10" />
+			<rect x="115" y="160" width="130" height="44" rx="10" />
+			<line x1="150" y1="52" x2="208" y2="52" marker-end="url(#order-arrow)" />
+			<line x1="340" y1="52" x2="398" y2="52" marker-end="url(#order-arrow)" />
+			<line x1="530" y1="52" x2="588" y2="52" marker-end="url(#order-arrow)" />
+			<line x1="85" y1="74" x2="150" y2="158" marker-end="url(#order-arrow)" />
+			<line x1="275" y1="74" x2="210" y2="158" marker-end="url(#order-arrow)" />
+		</g>
+		<g fill="currentColor" font-size="15" text-anchor="middle" font-family="inherit">
+			<text x="85" y="57">Created</text>
+			<text x="275" y="57">Paid</text>
+			<text x="465" y="57">Shipped</text>
+			<text x="660" y="57">Delivered</text>
+			<text x="180" y="187">Cancelled</text>
+			<text x="180" y="44" font-size="13">pay</text>
+			<text x="370" y="44" font-size="13">ship</text>
+			<text x="560" y="44" font-size="13">deliver</text>
+			<text x="88" y="125" font-size="13">cancel</text>
+			<text x="300" y="125" font-size="13">cancel / refund</text>
+		</g>
+	</svg>
+	<figcaption style={{ fontSize: 'var(--sl-text-sm)', textAlign: 'center' }}>State diagram of an online order (5 states, 5 valid transitions).</figcaption>
+</figure>
+
+| # | Transition |
+|---|---|
+| T1 | Created —**pay**→ Paid |
+| T2 | Created —**cancel**→ Cancelled |
+| T3 | Paid —**ship**→ Shipped |
+| T4 | Paid —**cancel / refund**→ Cancelled |
+| T5 | Shipped —**deliver**→ Delivered |
+
+### Example 1: all states and valid transitions coverage
+
+Every test case starts in the initial state **Created**.
+
+<Steps>
+
+1. **All states coverage (5 states).** One sequence cannot reach both final states (Delivered and Cancelled), so at least **2 test cases** are needed:
+   - TC1: pay → ship → deliver (Created, Paid, Shipped, Delivered)
+   - TC2: cancel (Created, Cancelled)
+
+   Together they exercise all 5 states, which gives **100% all states coverage**.
+
+2. **Check valid transitions coverage with the same two tests.** TC1 exercises T1, T3, T5 and TC2 exercises T2. **T4 is missing**, so valid transitions coverage is 4 ÷ 5 = **80%**. This shows why all states coverage is **weaker**.
+
+3. **Valid transitions coverage (5 transitions).** Add TC3: pay → cancel (T1, T4). Now TC1 + TC2 + TC3 exercise all 5 valid transitions, which gives **100% valid transitions coverage**. Three test cases is the minimum here: from Paid there are two different outgoing transitions, and from Created two more, and each test case is a single path.
+
+</Steps>
+
+### Example 2: the state table and all transitions coverage
+
+<Steps>
+
+1. **Build the state table** (5 states × 4 events = 20 cells):
+
+   | State \ Event | pay | ship | deliver | cancel |
+   |---|---|---|---|---|
+   | **Created** | Paid | | | Cancelled |
+   | **Paid** | | Shipped | | Cancelled / refund |
+   | **Shipped** | | | Delivered | |
+   | **Delivered** | | | | |
+   | **Cancelled** | | | | |
+
+2. **Count the coverage items for all transitions coverage:** 5 valid transitions plus **15 empty cells (invalid transitions)** = **20** coverage items.
+
+3. **Design tests for the invalid transitions,** for example "Shipped + cancel → the order must stay Shipped and an error must be shown". Put **only one invalid transition in each test case** to avoid defect masking.
+
+</Steps>
+
+## Key takeaways
+
+- **State diagram:** states plus valid transitions, labeled `event [guard] / action`. **State table:** rows = states, columns = events, **empty cells = invalid transitions**.
+- A test case is a **sequence of events** and usually covers **several transitions**.
+- **All states** (weakest) → **valid transitions / 0-switch** (most widely used) → **all transitions** (includes invalid ones, minimum for safety- and mission-critical software).
+- Full valid transitions coverage **guarantees** all states coverage. Full all transitions coverage guarantees **both**.
+- Test **one invalid transition per test case** to avoid **defect masking**.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-14" />
+
+<LessonComplete />

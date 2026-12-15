@@ -1,0 +1,147 @@
+---
+title: 'Lesson 12 — Boundary Value Analysis'
+description: How to use 2-value and 3-value boundary value analysis to derive test cases, identify coverage items and measure coverage.
+sidebar:
+  label: '12. Boundary value analysis'
+  order: 12
+lesson:
+  certification: ctfl
+  number: 12
+  chapter: 4
+  los: ['FL-4.2.2']
+  sections: ['4.2.2']
+  minutes: 40
+  keywords:
+    - boundary value analysis
+    - equivalence partitioning
+    - coverage item
+    - coverage
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import LessonHeader from '../../../../components/LessonHeader.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import LessonComplete from '../../../../components/LessonComplete.astro';
+
+<LessonHeader />
+
+## In a nutshell
+
+Developers often get the **edges** of ranges wrong. They write `<` instead of `≤`, or place a limit one step too high or too low. **Boundary value analysis (BVA)** targets exactly these edges.
+
+You start from the equivalence partitions (lesson 11) and test the values **at and around** the point where one partition ends and the next begins. The syllabus covers two versions:
+
+- **2-value BVA:** each boundary value plus its closest neighbor on the other side.
+- **3-value BVA:** each boundary value plus **both** of its neighbors. It is more rigorous.
+
+This is a **K3** lesson, so work through the examples carefully: the exam will ask you to pick or count test values.
+
+## 4.2.2 Boundary value analysis
+
+### The basics
+
+- BVA is a technique based on exercising the **boundaries of equivalence partitions**.
+- So BVA can **only be used for ordered partitions**.
+- The **minimum and maximum values** of a partition are its **boundary values**.
+- In BVA, if two elements belong to the same partition, **all elements between them** must also belong to that partition.
+
+**Why boundaries?** Developers are more likely to make errors with boundary values. Typical defects found by BVA are boundaries that are **misplaced** (above or below their intended position) or **omitted altogether**.
+
+### 2-value BVA
+
+- For **each boundary value** there are **two coverage items**: the **boundary value** itself and its **closest neighbor belonging to the adjacent partition**.
+- **100% coverage:** test cases exercise **all identified boundary values**.
+- **Coverage** = boundary values exercised ÷ total identified boundary values × 100%.
+
+### 3-value BVA
+
+- For **each boundary value** there are **three coverage items**: the **boundary value** and **both its neighbors**.
+- So in 3-value BVA, **some coverage items may not be boundary values**.
+- **100% coverage:** test cases exercise all identified boundary values **and their neighbors**.
+- **Coverage** = boundary values and neighbors exercised ÷ total boundary values and neighbors × 100%.
+
+### Why 3-value BVA is more rigorous
+
+3-value BVA may detect defects that 2-value BVA misses. The syllabus example:
+
+| | Value |
+|---|---|
+| Intended decision | `if (x ≤ 10)` |
+| Wrong implementation | `if (x = 10)` |
+| 2-value BVA test data | x = 10 and x = 11. **Both give the same result** with the wrong and the correct code, so the defect is **not detected** |
+| 3-value BVA adds | **x = 9**. The correct code accepts it, the wrong code rejects it, so the defect is **likely detected** |
+
+:::caution[Exam pitfalls in BVA questions]
+- **BVA needs ordered partitions.** Unordered sets (colors, payment methods) cannot be used with BVA, only with EP.
+- **Find the partitions first.** Read "between", "up to", "more than" and "at least" very carefully. One word moves a boundary by one.
+- **Mind the step size.** For whole numbers the neighbor of 10 is 9 or 11. For prices with cents it is 9.99 or 10.01.
+- **Coverage is counted per coverage item**, not per test case. A test value that is a coverage item for two boundaries counts once.
+- **2-value neighbors are in the adjacent partition.** For the lower boundary 18 of "18–65", the 2-value neighbor is 17, not 19.
+:::
+
+## Worked examples
+
+### Example 1: 2-value BVA
+
+> **Specification:** a password must be **8 to 16 characters** long. Shorter or longer passwords are rejected.
+
+<Steps>
+
+1. **Identify the ordered partitions** (length in characters):
+
+   | Partition | Lengths | Valid? |
+   |---|---|---|
+   | P1 | ≤ 7 | Invalid |
+   | P2 | 8 – 16 | Valid |
+   | P3 | ≥ 17 | Invalid |
+
+2. **Identify the boundary values** where the partitions meet: **7** (max of P1), **8** (min of P2), **16** (max of P2), **17** (min of P3).
+
+3. **Apply 2-value BVA.** Each boundary value plus its closest neighbor in the adjacent partition:
+   - 7 → neighbor in P2 is 8
+   - 8 → neighbor in P1 is 7
+   - 16 → neighbor in P3 is 17
+   - 17 → neighbor in P2 is 16
+
+   Coverage items: **7, 8, 16, 17**. That is **4 coverage items**.
+
+4. **Write the test cases.** Lengths 7 (rejected), 8 (accepted), 16 (accepted), 17 (rejected). Four test cases give **100% 2-value BVA coverage**.
+
+5. **Check a partial set.** Testing only lengths 8 and 16 covers 2 of 4 coverage items, so **50%** coverage.
+
+</Steps>
+
+### Example 2: 3-value BVA on the same specification
+
+<Steps>
+
+1. **Start from the same boundary values:** 7, 8, 16 and 17.
+
+2. **Add both neighbors of each boundary value:**
+   - 7 → 6, 7, 8
+   - 8 → 7, 8, 9
+   - 16 → 15, 16, 17
+   - 17 → 16, 17, 18
+
+3. **Merge duplicates.** Coverage items: **6, 7, 8, 9, 15, 16, 17, 18**. Values 6, 9, 15 and 18 are **neighbors that are not boundary values**.
+
+4. **Compare with 2-value BVA.** The new values (9 and 15 inside the valid range, 6 and 18 outside it) are what make 3-value BVA more rigorous. For example, a developer who wrote `length == 8` instead of `length >= 8` would be caught by length 9.
+
+</Steps>
+
+:::note[About counting 3-value coverage items]
+The syllabus defines the coverage items per **boundary value**, and the boundary values are the minimum and maximum of **every** ordered partition, including invalid ones. That is how Example 2 counts them. Exam questions are usually designed so that the answer does not depend on edge cases of the counting. Focus on (1) finding the right partitions, (2) the boundary values, and (3) adding the right neighbors.
+:::
+
+## Key takeaways
+
+- BVA exercises the **boundaries of ordered equivalence partitions**, where developers often make errors (misplaced or omitted boundaries).
+- **Boundary values** are the **minimum and maximum** of each partition.
+- **2-value BVA:** boundary value + closest neighbor in the **adjacent partition**. Coverage = boundary values exercised ÷ total.
+- **3-value BVA:** boundary value + **both neighbors**. Some coverage items are not boundary values. It is **more rigorous** and can catch defects like `x = 10` instead of `x ≤ 10`.
+
+## Practice questions
+
+<Quiz set="ctfl/lesson-12" />
+
+<LessonComplete />

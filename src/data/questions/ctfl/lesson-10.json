@@ -1,0 +1,158 @@
+{
+  "certification": "ctfl",
+  "lesson": 10,
+  "questions": [
+    {
+      "id": "ctfl-l10-q1",
+      "lo": "FL-3.2.1",
+      "k": "K1",
+      "stem": "Which of the following is a benefit of early and frequent stakeholder feedback?",
+      "options": {
+        "a": "It prevents misunderstandings about requirements and ensures that changes to requirements are understood and implemented earlier.",
+        "b": "It removes the need for test levels later in the SDLC.",
+        "c": "It guarantees that the requirements will not change during the project.",
+        "d": "It allows the team to postpone decisions about which features to build."
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "Frequent stakeholder feedback can prevent misunderstandings about requirements and ensure that changes are understood and implemented earlier.",
+        "b": "Feedback does not replace testing at later levels.",
+        "c": "Feedback helps handle changes earlier. It cannot prevent requirements from changing.",
+        "d": "Feedback helps the team focus on the features with the most value. It does not mean postponing decisions."
+      }
+    },
+    {
+      "id": "ctfl-l10-q2",
+      "lo": "FL-3.2.2",
+      "k": "K2",
+      "stem": "During a review, the participants discuss each logged anomaly and decide its status, ownership and required actions. Which review process activity is this?",
+      "options": {
+        "a": "Planning",
+        "b": "Individual review",
+        "c": "Communication and analysis",
+        "d": "Fixing and reporting"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "Planning defines the scope, purpose, exit criteria, effort and timeframes of the review.",
+        "b": "In individual review, each reviewer identifies and logs anomalies, recommendations and questions. The decisions are made later.",
+        "c": "In communication and analysis, all anomalies are analyzed and discussed, and a decision is made on each one's status, ownership and required actions, typically in a review meeting.",
+        "d": "Fixing and reporting creates defect reports, checks the exit criteria and reports the review results."
+      }
+    },
+    {
+      "id": "ctfl-l10-q3",
+      "lo": "FL-3.2.2",
+      "k": "K2",
+      "stem": "In which review process activity are the purpose, the quality characteristics to be evaluated and the exit criteria of the review defined?",
+      "options": {
+        "a": "Planning",
+        "b": "Review initiation",
+        "c": "Individual review",
+        "d": "Communication and analysis"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "During planning, the scope of the review is defined: purpose, work product, quality characteristics, focus areas, exit criteria, supporting information, effort and timeframes.",
+        "b": "Review initiation makes sure that everyone and everything is prepared: access to the work product, understanding of roles and the necessary materials.",
+        "c": "Individual review is when each reviewer assesses the work product.",
+        "d": "Communication and analysis discusses the anomalies and decides on follow-up actions."
+      }
+    },
+    {
+      "id": "ctfl-l10-q4",
+      "lo": "FL-3.2.3",
+      "k": "K1",
+      "stem": "Which review role is responsible for ensuring the effective running of review meetings, including mediation, time management and a safe environment in which everyone can speak freely?",
+      "options": {
+        "a": "Review leader",
+        "b": "Moderator",
+        "c": "Manager",
+        "d": "Scribe"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "The review leader takes overall responsibility for the review, deciding who is involved and organizing when and where it takes place.",
+        "b": "The moderator (also known as the facilitator) ensures the effective running of review meetings, including mediation, time management and a safe review environment.",
+        "c": "The manager decides what is to be reviewed and provides resources.",
+        "d": "The scribe (recorder) collates anomalies and records review information."
+      }
+    },
+    {
+      "id": "ctfl-l10-q5",
+      "lo": "FL-3.2.3",
+      "k": "K1",
+      "stem": "Which review role decides what is to be reviewed and provides resources such as staff and time?",
+      "options": {
+        "a": "Author",
+        "b": "Reviewer",
+        "c": "Manager",
+        "d": "Review leader"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "The author creates and fixes the work product under review.",
+        "b": "The reviewer performs reviews.",
+        "c": "The manager decides what is to be reviewed and provides resources, such as staff and time for the review.",
+        "d": "The review leader decides **who** will be involved and organizes when and where, but does not decide what is reviewed or provide resources."
+      }
+    },
+    {
+      "id": "ctfl-l10-q6",
+      "lo": "FL-3.2.4",
+      "k": "K2",
+      "stem": "A review is led by the author of a design document. Its objectives include educating the reviewers, gaining consensus and generating new ideas. The reviewers may, but do not have to, perform an individual review beforehand. Which review type is this?",
+      "options": {
+        "a": "Informal review",
+        "b": "Walkthrough",
+        "c": "Technical review",
+        "d": "Inspection"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "An informal review does not follow a defined process, and its main objective is detecting anomalies. Being led by the author with these objectives is specific to walkthroughs.",
+        "b": "A walkthrough is led by the author and can serve many objectives, including educating reviewers, gaining consensus and generating new ideas. Individual review beforehand is not required.",
+        "c": "A technical review is led by a moderator and performed by technically qualified reviewers.",
+        "d": "In an inspection, the author cannot act as the review leader, and the complete generic process is followed."
+      }
+    },
+    {
+      "id": "ctfl-l10-q7",
+      "lo": "FL-3.2.4",
+      "k": "K2",
+      "stem": "Which statement about inspections is CORRECT?",
+      "options": {
+        "a": "Inspections do not follow a defined process and have no formal documented output.",
+        "b": "Inspections are led by the author, who also acts as the scribe.",
+        "c": "Inspections are the most formal review type. Their main objective is to find the maximum number of anomalies, and metrics are collected to improve the SDLC.",
+        "d": "The main objective of an inspection is to reach consensus on a technical problem."
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "This describes an informal review.",
+        "b": "In inspections, the author cannot act as the review leader or scribe.",
+        "c": "Inspections are the most formal type, follow the complete generic process, aim to find the maximum number of anomalies, and collect metrics to improve the SDLC, including the inspection process.",
+        "d": "Gaining consensus and making decisions on a technical problem is the main objective of a technical review."
+      }
+    },
+    {
+      "id": "ctfl-l10-q8",
+      "lo": "FL-3.2.5",
+      "k": "K1",
+      "stem": "Which of the following is a success factor for reviews?",
+      "options": {
+        "a": "Using the review results to evaluate the performance of the participants",
+        "b": "Reviewing the entire work product in one long session, to keep the overall picture",
+        "c": "Performing reviews on small chunks, so that reviewers do not lose concentration",
+        "d": "Keeping management out of the review process to avoid pressure"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "The syllabus states that evaluating the participants should **never** be an objective of a review.",
+        "b": "This is the opposite of the success factor: reviews should be performed on small chunks.",
+        "c": "Reviewing small chunks so that reviewers do not lose concentration is a success factor listed in the syllabus.",
+        "d": "Support from management for the review process is a success factor."
+      }
+    }
+  ]
+}
