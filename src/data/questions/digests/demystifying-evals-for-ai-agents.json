@@ -1,0 +1,95 @@
+{
+  "digest": "demystifying-evals-for-ai-agents",
+  "questions": [
+    {
+      "id": "dg-evals-q1",
+      "idea": 2,
+      "stem": "A travel-booking agent ends a trial with the message \"Your flight has been booked\". According to the article, what should the grader check to decide whether the task succeeded?",
+      "options": {
+        "a": "That the final message confirms the booking in a friendly tone",
+        "b": "That a reservation actually exists in the booking database",
+        "c": "That the agent called the booking tools in the expected order",
+        "d": "That the transcript contains no error messages"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "The message is part of the transcript: it is what the agent says, not proof of what happened.",
+        "b": "Success is judged on the outcome, the final state of the environment. The article's own example: what matters is whether the reservation exists in the database.",
+        "c": "The article warns against grading a fixed sequence of steps, because agents often find valid routes nobody planned.",
+        "d": "A clean transcript doesn't prove the booking was made."
+      }
+    },
+    {
+      "id": "dg-evals-q2",
+      "idea": 6,
+      "stem": "A customer-support agent succeeds on a task 80% of the time, and every run is independent. The team needs it to succeed every time a customer asks. What is its pass^2 for that task?",
+      "options": {
+        "a": "40%",
+        "b": "64%",
+        "c": "80%",
+        "d": "96%"
+      },
+      "answer": ["b"],
+      "rationale": {
+        "a": "Halving the success rate has no basis in the definition of pass^k.",
+        "b": "pass^k is the probability that all k trials succeed: 0.8 × 0.8 = 0.64.",
+        "c": "80% is the success rate of a single trial (k = 1). With two trials that must both succeed, the probability falls.",
+        "d": "96% is pass@2, the probability that at least one of two trials succeeds (1 − 0.2 × 0.2). That is the wrong metric when every run must work."
+      }
+    },
+    {
+      "id": "dg-evals-q3",
+      "idea": 7,
+      "stem": "A new eval task fails in all 100 trials of a frontier model. According to the article, what is the most likely explanation, and what should the team do first?",
+      "options": {
+        "a": "The model can't do this kind of task: switch to a stronger model",
+        "b": "Random variation: run another 100 trials",
+        "c": "The task or its grader is probably broken: read the transcripts and check that a reference solution passes",
+        "d": "The task is a good capability eval: leave it as it is"
+      },
+      "answer": ["c"],
+      "rationale": {
+        "a": "The article says a 0% pass rate across many trials most often signals a broken task, not an incapable agent.",
+        "b": "Zero out of 100 is not noise. More trials won't explain why every one failed.",
+        "c": "A task that nobody passes is usually ambiguous or badly graded. A reference solution proves the task is solvable and the graders work, and the transcripts show what went wrong.",
+        "d": "Capability evals should start with a low pass rate, but the task must still be solvable. It should be fixed before it is trusted."
+      }
+    },
+    {
+      "id": "dg-evals-q4",
+      "idea": 4,
+      "stem": "Since the last release, a capability eval for your agent has passed at close to 100%. What does the article recommend?",
+      "options": {
+        "a": "Graduate it into the regression suite and add harder capability tasks",
+        "b": "Delete it, because it no longer finds problems",
+        "c": "Keep it as a capability eval to show stakeholders the high score",
+        "d": "Lower the grading threshold so it stays useful"
+      },
+      "answer": ["a"],
+      "rationale": {
+        "a": "A saturated capability eval now answers \"can we still do this reliably?\", which is the job of a regression eval. New, harder tasks are needed to measure further progress.",
+        "b": "It still protects against regressions: if the score drops, something broke.",
+        "c": "A saturated eval gives no signal about improvement, so as a capability measure it is misleading.",
+        "d": "A lower threshold would make the eval easier still, the opposite of what saturation needs."
+      }
+    },
+    {
+      "id": "dg-evals-q5",
+      "idea": 7,
+      "stem": "A grader requires the agent to call exactly: search, then read, then edit, then test. The agent fixes the bug correctly with a different valid sequence, and the grader fails it. What does the article advise?",
+      "options": {
+        "a": "Keep the grader: following the expected process matters more than the result",
+        "b": "Add the agent's sequence as a second accepted sequence",
+        "c": "Replace the grader with a human reviewer for this task",
+        "d": "Grade the outcome (for example, the tests now pass) instead of the exact path"
+      },
+      "answer": ["d"],
+      "rationale": {
+        "a": "The article calls rigid step-sequence checks too brittle, because agents find valid approaches the designers didn't anticipate.",
+        "b": "Listing accepted paths one by one is still a path check. It will break again with the next valid approach.",
+        "c": "The article reserves human graders for validation and calibration, because they are slow and expensive. A deterministic outcome check fits here.",
+        "d": "\"Grade the output, not the path\": check the end result, such as the failing test now passing."
+      }
+    }
+  ]
+}

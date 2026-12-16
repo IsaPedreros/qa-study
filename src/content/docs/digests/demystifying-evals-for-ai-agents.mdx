@@ -1,0 +1,227 @@
+---
+title: 'Demystifying evals for AI agents'
+description: Digest of Anthropic's guide to evaluating AI agents, with graders, pass@k vs pass^k, and a step-by-step roadmap, read with a tester's eyes.
+sidebar:
+  label: 'Demystifying evals for AI agents'
+  order: 1
+digest:
+  source:
+    title: 'Demystifying evals for AI agents'
+    author: Mikaela Grace, Jeremy Hadfield, Rodrigo Olivares and Jiri De Jonghe (Anthropic)
+    platform: Anthropic's website
+    url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+    published: 2026-01-09
+  readingMinutes:
+    original: 22
+    digest: 10
+  tldr: An "eval" is an automated test for an AI agent. Agents act over many steps and don't give the same answer twice, so testing them needs extra ideas. The article covers grading the end state rather than the path, mixing code, model and human graders, measuring consistency over many runs, and building the suite from real failures. It also gives an eight-step roadmap from zero evals to a living test suite.
+  forWho:
+    - are a tester moving into products that include AI agents
+    - ship an agent and only find its problems when users complain
+    - want the vocabulary (task, trial, grader, transcript, pass^k) to talk about agent quality
+  notFor:
+    - want code or a tool tutorial. The article explains the method; its appendix only names frameworks
+    - only test classic, deterministic software with no AI component
+  takeaways:
+    - Grade the outcome (the end state of the environment), not the exact steps the agent took
+    - Combine code, model and human graders, and calibrate the model graders against human experts
+    - Start with 20–50 tasks taken from real failures, each with a reference solution
+    - Use pass@k when one success is enough, and pass^k when the agent must succeed every time
+    - Read the transcripts before you trust any score
+  status: current
+  checked: 2026-12-16
+  statusNote: Published on 9 Jan 2026. The method holds up well. The benchmark scores it quotes are snapshots of early-2026 models, so read them as illustrations, not current standings.
+  topics: [ai-agents, evals, test-automation]
+---
+
+import Quiz from '../../../components/Quiz.astro';
+import DigestVerdict from '../../../components/DigestVerdict.astro';
+import DigestSource from '../../../components/DigestSource.astro';
+
+<DigestVerdict />
+
+## In a nutshell
+
+An AI agent doesn't just answer a question: it **acts over many turns**. It calls tools, changes files or databases, and adapts to what it finds. That makes it useful and hard to test, for three reasons:
+
+- **Mistakes compound.** One wrong step early can derail everything after it.
+- **It's non-deterministic.** The same task can pass on one run and fail on the next.
+- **It's creative.** A capable agent may solve the task in a way the test designer never imagined, and a rigid test marks it as a failure.
+
+Teams without automated tests for their agent (**evals**) end up in a reactive loop. Users complain, the team reproduces the problem and fixes it, and hopes nothing else broke. The article explains how to break that loop: what an eval is made of, how to grade it, how to measure an agent that varies between runs, and how to build and maintain an eval suite step by step.
+
+:::tip[QA lens]
+Most of this is classic testing applied to a new kind of system: test cases, oracles, regression suites, test harnesses. If you know the CTFL syllabus, you already know half the vocabulary. The "QA lens" boxes on this page map the article's ideas to it. Those mappings are **ours**, not the article's.
+:::
+
+## Key ideas
+
+### 1. Why build evals at all
+
+Early on, a team can go far with manual testing and intuition. The breaking point comes once the agent is in production. Users say it "feels worse", and the team cannot tell a real regression from noise. Nobody can check a change against hundreds of scenarios.
+
+Evals pay off at every stage:
+
+- **Early**, they force the team to **define what success means**. Two engineers reading the same spec can disagree on edge cases; an eval settles it.
+- **When a new model comes out**, a team with evals can measure it and upgrade in days instead of weeks of manual checks.
+- **For free**, they give baselines: latency, token usage, cost per task and error rate on a fixed set of tasks.
+
+The cost of evals is visible up front, while their value **accumulates later**. That is why teams tend to postpone them.
+
+:::tip[QA lens]
+This is the principle "early testing saves time and money" (CTFL 1.3), and the reason test design improves the requirements themselves. See [Lesson 3](../../ctfl/chapter-1/03-seven-testing-principles/).
+:::
+
+### 2. The anatomy of an eval
+
+| Term | Meaning | Closest testing term (our mapping) |
+|---|---|---|
+| **Task** | One test with defined inputs and success criteria (also called problem or test case) | Test case |
+| **Trial** | One attempt at a task. Several trials are run because results vary | One test execution |
+| **Grader** | Logic that scores one aspect of the result. A task can have several; each can hold several checks (assertions) | Test oracle / assertions |
+| **Transcript** | The full record of a trial: outputs, tool calls, reasoning, intermediate results (also trace or trajectory) | Execution log |
+| **Outcome** | The **final state of the environment** after the trial | Actual result |
+| **Evaluation harness** | The infrastructure that runs tasks, records the steps, grades and aggregates the results | Test harness / test runner |
+| **Agent harness** | The system that lets a model act as an agent (also scaffold). You always test **model + harness together** | The test object |
+| **Evaluation suite** | A set of tasks with a shared goal, e.g. refunds, cancellations and escalations for a support agent | Test suite |
+
+The difference between **transcript** and **outcome** matters most. The agent may *say* "Your flight has been booked". The outcome is whether a reservation **actually exists in the database**.
+
+### 3. Three kinds of graders
+
+| | Code-based | Model-based (an LLM as judge) | Human |
+|---|---|---|---|
+| **Examples** | Exact or regex match, unit tests, static analysis, checking the end state, checking which tools were called | Rubric scoring, natural-language assertions, comparing two outputs, multiple judges | Expert review, spot checks, A/B tests |
+| **Strengths** | Fast, cheap, objective, reproducible | Flexible, handles open-ended answers and nuance | The gold standard, used to calibrate the other two |
+| **Weaknesses** | Brittle: rejects valid answers that don't match exactly | Non-deterministic, costs more, **must be calibrated against humans** | Slow and expensive |
+
+A task's score can be **binary** (every grader must pass), **weighted** (the combined score must reach a threshold) or a **hybrid** of both.
+
+### 4. Capability evals vs regression evals
+
+- **Capability evals** ask "what can the agent do?". They start with a **low pass rate**, on tasks the agent still struggles with: a hill to climb.
+- **Regression evals** ask "does it still do what it used to?". They should pass at **close to 100%**; any drop signals that something broke.
+
+When a capability eval reaches a high pass rate, it **graduates** into the regression suite. The question changes from "can we do this at all?" to "can we still do it reliably?".
+
+:::tip[QA lens]
+It's the same split as testing new features versus regression testing after a change (CTFL 2.2.3). See [Lesson 7](../../ctfl/chapter-2/07-test-levels-and-test-types/).
+:::
+
+### 5. Different agents, different graders
+
+| Agent type | What to check | Typical graders | Benchmarks mentioned |
+|---|---|---|---|
+| **Coding** | Does the code run, do the tests pass, without breaking existing tests? | Unit tests first, then an LLM rubric for code quality, static analysis | SWE-bench Verified, Terminal-Bench |
+| **Conversational** (support, sales) | Was the problem solved, within limits, with the right tone? | End-state check + a turn limit + an LLM rubric for tone. A **second LLM plays the user** | τ-bench, τ²-bench |
+| **Research** | Are the claims backed by the sources found? Are the key facts covered? Are the sources good? | Groundedness, coverage and source-quality checks; exact match for objective facts | BrowseComp |
+| **Computer use** (clicks and screenshots) | Did the intended thing really happen, e.g. the order was actually placed? | Checks on page state, the backend, files and app settings | WebArena, OSWorld |
+
+The article's support example scores a refund conversation in several ways at once. The ticket must be resolved and the refund processed (end-state check). The agent must use the required tools: verify identity, process a refund of at most 100, send a confirmation. It must finish in under 10 turns, and an LLM rubric checks empathy and whether its answers rely on the refund policy.
+
+### 6. Measuring an agent that varies: pass@k vs pass^k
+
+Because each run can differ, you measure **how often** the agent succeeds over **k** trials:
+
+| Metric | Question it answers | Grows or falls as k grows? | Use it when… |
+|---|---|---|---|
+| **pass@k** | Did **at least one** of k trials succeed? | Grows (more shots on goal) | One good result is enough (e.g. a developer picks the working solution) |
+| **pass^k** | Did **all** k trials succeed? | Falls | Every run must work (e.g. a customer-facing agent) |
+
+Example: an agent that succeeds 75% of the time has a pass^3 of 0.75 × 0.75 × 0.75 ≈ **42%**. At k = 1 both metrics are equal. By k = 10, pass@k approaches 100% and pass^k approaches 0%.
+
+:::tip[QA lens]
+pass^k is a precise way to talk about **flakiness**: a test that "usually passes" is not a reliable product.
+:::
+
+### 7. From zero to one: the roadmap
+
+The article's eight steps (numbered from 0), grouped by stage.
+
+**Collect the tasks**
+
+0. **Start early and small.** 20–50 simple tasks taken from real failures are a great start. Early on, changes have large effects, so small samples are enough. The longer you wait, the harder it gets to reconstruct what "correct" means.
+1. **Start with what you already test by hand**: pre-release checks, common user tasks, the bug tracker and the support queue. Prioritize by user impact.
+2. **Write unambiguous tasks with a reference solution.** A good task is one where two experts would independently reach the same pass/fail verdict. A **reference solution** (a known output that passes every grader) proves that the task can be solved and the graders are set up correctly. If a frontier model scores 0% across many trials, the task is usually broken, not the agent.
+3. **Balance the set.** Test both when a behavior **should** happen and when it **should not**. Otherwise you optimize one side: an agent tested only on "should search the web" cases learns to search for everything.
+
+**Build the harness and graders**
+
+4. **Use a stable, isolated environment.** Every trial starts clean. Leftover files or caches make trials depend on each other. In one of Anthropic's internal evals, Claude got an unfair advantage by reading the git history left by earlier trials.
+5. **Design graders carefully:**
+   - Prefer deterministic graders. Use LLM graders where you need flexibility, and humans to validate.
+   - **Grade the outcome, not the path.** Checking the exact sequence of tool calls is brittle, because agents find valid routes nobody planned.
+   - Give **partial credit**. An agent that verified the customer but failed the refund is better than one that failed at once.
+   - Use one isolated LLM judge per rubric dimension, and give it a way out ("Unknown") to reduce invented verdicts.
+   - Make graders hard to game: passing must require really solving the task.
+
+**Maintain the suite**
+
+6. **Read the transcripts.** Only transcripts show whether the agent made a real mistake or the grader rejected a valid answer. Failures should look fair.
+7. **Watch for saturation.** A capability eval at 100% no longer tells you whether the agent is improving. Replace it with harder tasks.
+8. **Make the suite a shared, owned asset.** A dedicated team owns the infrastructure, while domain experts and product people contribute tasks. Maintaining evals should be as routine as maintaining unit tests. In **eval-driven development**, you write the eval for a capability *before* the agent can do it.
+
+The article gives two cautionary tales about trusting scores too soon:
+
+- **Too-strict grading.** On CORE-Bench, an answer of "96.12" was rejected because the expected value was "96.124991…". After the grading bugs were fixed, the score rose from 42% to 95%.
+- **A grader that contradicted its task.** In some tasks the instruction said to *reach* a score threshold, but the grader required *exceeding* it. Agents that followed the instruction were penalized.
+
+:::tip[QA lens]
+- **Step 2** is about testable acceptance criteria and expected results.
+- **Step 3** is about covering both valid and invalid partitions ([Lesson 11](../../ctfl/chapter-4/11-techniques-overview-and-equivalence-partitioning/)).
+- **Step 6** is about **false positives**: a reported failure that is the test's fault, not the product's.
+- **Step 7** echoes "tests wear out" ([Lesson 3](../../ctfl/chapter-1/03-seven-testing-principles/)).
+- **Step 8** echoes test-first approaches like TDD and ATDD ([Lesson 6](../../ctfl/chapter-2/06-testing-in-the-sdlc/)).
+:::
+
+### 8. Evals are one layer of many
+
+Automated evals are not enough by themselves. The article compares them with other methods:
+
+| Method | Best at | Limitation |
+|---|---|---|
+| **Automated evals** | Fast, reproducible, can run on every commit, no user impact | Need maintenance; false confidence if they don't match real use |
+| **Production monitoring** | Real behavior at scale | Reactive: users hit the problem first |
+| **A/B testing** | Measures real outcomes such as retention | Slow; needs traffic; shows little of the "why" |
+| **User feedback** | Surfaces problems nobody anticipated | Sparse, skewed to severe cases |
+| **Manual transcript review** | Builds intuition for subtle failures | Doesn't scale |
+| **Systematic human studies** | Gold-standard judgments; calibrate LLM graders | Expensive and slow |
+
+The **Swiss cheese model** from safety engineering applies: every layer has holes, but stacking layers catches what one alone misses. The strongest teams combine automated evals (speed), production monitoring (ground truth) and periodic human review (calibration).
+
+:::tip[QA lens]
+Same reasoning as combining test levels and types instead of relying on one (CTFL 2.2), and as the test pyramid ([Lesson 20](../../ctfl/chapter-5/20-test-pyramid-and-testing-quadrants/)).
+:::
+
+## Concepts
+
+| Term | Meaning in this article |
+|---|---|
+| **Eval** | An automated test for an AI system: an input plus grading logic applied to the result |
+| **Saturation** | An eval the agent always passes: it can catch regressions but no longer shows improvement |
+| **Reference solution** | A known output that passes every grader, proving the task is solvable |
+| **LLM-as-judge** | Using a language model as a grader, with a rubric, calibrated against human experts |
+| **Eval frameworks** | Tools named in the appendix to run evals without building everything yourself: Harbor, Braintrust, LangSmith, Langfuse and Arize (Phoenix/AX). The article's warning: a framework is only as good as the tasks you put in it |
+
+## Fact check
+
+Checked on 16 Dec 2026:
+
+| Claim in the article | Source | Verdict |
+|---|---|---|
+| pass^k measures reliability: the probability that **all** k trials succeed | τ-bench paper, Yao et al., arXiv 2406.12045 (Jun 2024) | ✓ Supported. The paper proposed the metric "to evaluate the reliability of agent behavior over multiple trials" and reported pass^8 below 25% for gpt-4o in its retail domain |
+| An agent with 75% per-trial success has a pass^3 of about 42% | Arithmetic | ✓ Correct: 0.75³ = 0.4219 |
+| SWE-bench Verified scores rose quickly and are nearing saturation above 80% | The article itself | ⚠ **Inconsistent.** One section says scores went from 40% to over 80% in a year, another says they started at 30% that year. The trend is clear; the starting figure is not |
+| CORE-Bench: Opus 4.5 went from 42% to 95% once the grading bugs were fixed | An X post by Sayash Kapoor, cited by the article | ? **Not verified.** We could not access the original post |
+| METR found time-horizon tasks whose grader contradicted the instruction | An X post by METR, cited by the article | ? **Not verified** for the same reason |
+| Descript, Bolt and Qodo experiences | Reported by Anthropic | Case reports, not independent evidence. Read them as examples |
+
+**Who is writing.** The authors work at Anthropic, which builds AI models and agent tools (Claude, Claude Code). The examples use its products, but the method is vendor-neutral, and the frameworks listed are third-party tools.
+
+**Overall:** the method (outcome-based grading, mixed graders, consistency metrics, starting from real failures, reading transcripts) is sound and matches established testing practice. The specific benchmark numbers will age fastest.
+
+## Check yourself
+
+<Quiz set="digests/demystifying-evals-for-ai-agents" />
+
+<DigestSource />

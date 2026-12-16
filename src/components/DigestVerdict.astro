@@ -17,12 +17,14 @@ const status = {
 	outdated: { text: '✗ Outdated', variant: 'danger' },
 } as const;
 const { source } = digest;
+// "Ana, Bo and Cy" → several authors
+const authors = /,| and /.test(source.author) ? 'authors' : 'author';
 ---
 
 <section class="digest-verdict not-content" aria-label="Should you read it?">
 	<p class="dv-credit">
 		Study notes on <a href={source.url} rel="noopener noreferrer" target="_blank">an article by {source.author}{source.handle && ` (${source.handle})`}</a>{' '}
-		on {source.platform}. All credit for the original ideas goes to the author. This summary and its questions are
+		on {source.platform}. All credit for the original ideas goes to the {authors}. This summary and its questions are
 		our own. <a href={source.url} rel="noopener noreferrer" target="_blank">Read the original →</a>
 	</p>
 	<h2 class="dv-title">Should you read it?</h2>
